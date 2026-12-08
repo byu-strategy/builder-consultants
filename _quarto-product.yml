@@ -1,9 +1,41 @@
 # Flavor: MSB 341 / MBA 693R Product Management
+# Chapters under chapters/ are shared. Chapters under product/ appear only in this flavor.
 project:
   output-dir: _book/product
 book:
   title: "Product Management"
   subtitle: "MSB 341 and MBA 693R"
+  chapters:
+    - index.qmd
+    - product/00-what-is-product-management.qmd
+    - part: "Part I. The job"
+      chapters:
+        - chapters/01-builder-consultants.qmd
+        - product/02-product-interviews.qmd
+        - chapters/03-working-with-a-coding-agent.qmd
+    - part: "Part II. Find the right problem"
+      chapters:
+        - chapters/04-diagnose-before-you-define.qmd
+        - chapters/05-first-principles-issue-trees.qmd
+        - chapters/06-hypotheses-and-riskiest-assumption.qmd
+        - chapters/07-plan-the-work.qmd
+    - part: "Part III. Answer it"
+      chapters:
+        - chapters/08-case-math-and-estimation.qmd
+        - chapters/09-analysis-with-data-and-an-agent.qmd
+        - chapters/10-synthesis.qmd
+    - part: "Part IV. Design and build the solution"
+      chapters:
+        - chapters/11-designing-the-solution.qmd
+        - chapters/12-prototype-and-test.qmd
+        - chapters/13-how-software-works.qmd
+    - part: "Part V. Get it used"
+      chapters:
+        - chapters/14-pyramid-principle.qmd
+        - chapters/15-client-hands.qmd
+        - product/16-landing-the-role.qmd
 format:
   html:
     theme: [cosmo, theme.scss, theme-product.scss]
+# Words that change with the flavor. Use in text as {{< meta client >}}.
+client: "user and customer"

@@ -1,38 +1,11 @@
 # One book, two builds. Shared content and structure live here.
+# Each flavor lists its own chapters in _quarto-<profile>.yml.
 # Build a flavor with: quarto render --profile consulting  (or --profile product)
 project:
   type: book
 
 book:
   author: "Scott Murff"
-  chapters:
-    - index.qmd
-    - part: "Part I. The job"
-      chapters:
-        - 01-builder-consultants.qmd
-        - 02-case-interviews.qmd
-        - 03-working-with-a-coding-agent.qmd
-    - part: "Part II. Find the right problem"
-      chapters:
-        - 04-diagnose-before-you-define.qmd
-        - 05-first-principles-issue-trees.qmd
-        - 06-hypotheses-and-riskiest-assumption.qmd
-        - 07-plan-the-work.qmd
-    - part: "Part III. Answer it"
-      chapters:
-        - 08-case-math-and-estimation.qmd
-        - 09-analysis-with-data-and-an-agent.qmd
-        - 10-synthesis.qmd
-    - part: "Part IV. Design and build the solution"
-      chapters:
-        - 11-designing-the-solution.qmd
-        - 12-prototype-and-test.qmd
-        - 13-how-software-works.qmd
-    - part: "Part V. Get it used"
-      chapters:
-        - 14-pyramid-principle.qmd
-        - 15-client-hands.qmd
-        - 16-landing-the-role.qmd
 
 format:
   html:

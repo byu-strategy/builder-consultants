@@ -1,0 +1,13 @@
+# What consulting is
+
+::: {.callout-note}
+Draft. Outline only.
+:::
+
+## Who hires a consultant, and why
+
+## The kinds of firms: strategy, operations, technology, boutique, in-house
+
+## A week in the work
+
+## Where software now fits in a consulting deliverable

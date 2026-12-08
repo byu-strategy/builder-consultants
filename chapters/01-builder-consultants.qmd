@@ -17,9 +17,19 @@ product manager. The work is the same.
 | Consultant | The client | A recommendation, an analysis, a process, often working software |
 | Product manager | The user (and the customer who pays) | A product the users adopt |
 
+## Who has the problem
+
+::: {.content-visible when-profile="consulting"}
+{{< include ../consulting/_01-the-job.qmd >}}
+:::
+
+::: {.content-visible when-profile="product"}
+{{< include ../product/_01-the-job.qmd >}}
+:::
+
 ## Consultants and product managers need the same skills
 
-![Problem-solving rigor and influence demanded by 894 U.S. occupations. Source: O*NET 30.2.](images/career-rigor-map-onet.png){#fig-onet fig-alt="Scatter plot of 894 occupations by problem-solving rigor and influence. Management consultant and product manager sit near each other in the high-rigor, high-influence corner."}
+![Problem-solving rigor and influence demanded by 894 U.S. occupations. Source: O*NET 30.2.](../images/career-rigor-map-onet.png){#fig-onet fig-alt="Scatter plot of 894 occupations by problem-solving rigor and influence. Management consultant and product manager sit near each other in the high-rigor, high-influence corner."}
 
 | Role | Problem-solving rigor | Influence and collaboration | Reasoning | Technical |
 |---|---:|---:|---:|---:|
@@ -39,10 +49,10 @@ Computer and Information Systems Managers, Marketing Managers, and Operations Re
 
 ## Where freed hours go
 
-![](images/one-project-timeline-slide-deck.svg){fig-alt="Timeline of one slide deck before and with a coding agent."}
+![](../images/one-project-timeline-slide-deck.svg){fig-alt="Timeline of one slide deck before and with a coding agent."}
 
-![](images/total-addressable-work.svg){fig-alt="Four nested circles: imaginable work, total addressable work, net new work, baseline work."}
+![](../images/total-addressable-work.svg){fig-alt="Four nested circles: imaginable work, total addressable work, net new work, baseline work."}
 
 ## How to learn judgment
 
-![](images/three-ways-to-learn-judgment.svg){fig-alt="Three rows of judgment calls over a semester, by learning model."}
+![](../images/three-ways-to-learn-judgment.svg){fig-alt="Three rows of judgment calls over a semester, by learning model."}

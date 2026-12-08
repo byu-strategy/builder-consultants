@@ -1,0 +1,3 @@
+For a product manager, the person with the problem is the {{< meta client >}}: the user who adopts
+the product, and the customer who pays for it. The engagement does not end; the product keeps
+shipping.
