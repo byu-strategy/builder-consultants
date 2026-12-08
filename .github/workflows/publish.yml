@@ -1,0 +1,37 @@
+name: Publish both flavors
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.8.25"
+      - name: Render Management Consulting
+        run: quarto render --profile consulting
+      - name: Render Product Management
+        run: quarto render --profile product
+      - name: Landing page
+        run: cp landing.html _book/index.html
+      - uses: actions/configure-pages@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _book
+      - id: deployment
+        uses: actions/deploy-pages@v4

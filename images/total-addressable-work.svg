@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Imaginable work, total addressable work, net new work, baseline work</title>
+<desc>Four nested circles, bottom-aligned. Imaginable work, the outermost, dashed: every analysis that could change the answer, including ones where the needed data or tools do not exist yet. Total addressable work: every analysis that could change the answer that today's data and tools can do, at any cost. Net new work, the ring inside it: analyses a team can now deliver with coding agents, deeper and wider. Baseline work, the dark core: analyses a team could deliver before coding agents. Illustrative.</desc>
+<rect width="1000" height="660" rx="8" fill="#FAFBFC"/>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5A6672"/></marker></defs>
+<circle cx="330" cy="350" r="290" fill="#F6F7F9" stroke="#AEB6BF" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="330" cy="418" r="222" fill="#E9ECEF" stroke="#AEB6BF" stroke-width="2"/>
+<circle cx="330" cy="488" r="152" fill="#B9D0EA" stroke="#0057B8" stroke-width="2.5"/>
+<circle cx="330" cy="568" r="72" fill="#002E5D"/>
+<text x="650" y="62" font-size="19" font-weight="700" fill="#5A6672" text-anchor="start">Imaginable work</text>
+<text x="650" y="88" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">Every analysis that could change the</text>
+<text x="650" y="112" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">answer, including ones where the needed</text>
+<text x="650" y="136" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">data or tools do not exist yet.</text>
+<path d="M636,70 Q565,70 480,150" fill="none" stroke="#5A6672" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="650" y="196" font-size="19" font-weight="700" fill="#002E5D" text-anchor="start">Total addressable work</text>
+<text x="650" y="222" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">Every analysis that could change the</text>
+<text x="650" y="246" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">answer that today's data and tools can</text>
+<text x="650" y="270" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">do, at any cost.</text>
+<path d="M636,204 Q565,204 480,288" fill="none" stroke="#5A6672" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="650" y="352" font-size="19" font-weight="700" fill="#0057B8" text-anchor="start">Net new work</text>
+<text x="650" y="378" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">Analyses a team can now deliver with coding</text>
+<text x="650" y="402" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">agents: deeper (more segments, more</text>
+<text x="650" y="426" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">assumptions tested) and wider (more</text>
+<text x="650" y="450" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">options, working software).</text>
+<path d="M636,360 Q542,360 435,448" fill="none" stroke="#5A6672" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="650" y="526" font-size="19" font-weight="700" fill="#002E5D" text-anchor="start">Baseline work</text>
+<text x="650" y="552" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">Analyses a team could deliver before</text>
+<text x="650" y="576" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">coding agents.</text>
+<path d="M636,534 Q520,534 390,578" fill="none" stroke="#5A6672" stroke-width="1.5" marker-end="url(#ah)"/>
+</svg>

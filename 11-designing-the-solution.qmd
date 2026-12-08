@@ -1,0 +1,14 @@
+# Designing the solution: processes and software
+
+::: {.callout-note}
+Draft. Outline only.
+:::
+
+## Process design
+
+## Interface and flow
+
+## Specs
+
+## Should this deliverable be software?
+

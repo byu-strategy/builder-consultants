@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" role="img" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Three ways to learn judgment</title>
+<desc>Three ways to learn judgment over a 14-week semester. Each line is one judgment call the student made and then got feedback on, with height showing how long the feedback took and color showing the source: an expert such as a professor, manager or coach (days, tallest), a peer or colleague (hours), the student's own prediction or the data in a tie-out (minutes), or an AI critic working from an expert's answer key (seconds, shortest). Legacy, learning by hand: about 2 calls with feedback a week, mostly from an expert and peers, 28 in the semester. Legacy then AI: by hand for the first half, then the agent loop, 51. AI-native: about 5 a week, adding fast feedback from the student's prediction, the data and an AI critic, while expert and peer review continue, 70. A call counts only when the student made it before seeing the feedback and wrote down why it differed. Illustrative.</desc>
+<rect width="1000" height="690" rx="8" fill="#FAFBFC"/>
+<text x="40.0" y="34.0" font-size="16" font-weight="600" fill="#2C3E50" text-anchor="start">Each line is one judgment call you made and then got feedback on.</text>
+<text x="40.0" y="58.0" font-size="16" font-weight="500" fill="#5A6672" text-anchor="start">Its height shows how long the feedback took; its color shows the source.</text>
+<line x1="46.0" y1="75.0" x2="46.0" y2="95" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<text x="60.0" y="94.0" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">Expert: professor, manager or coach (days)</text>
+<line x1="476.0" y1="79.0" x2="476.0" y2="95" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<text x="490.0" y="94.0" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">Peer or colleague (hours)</text>
+<line x1="46.0" y1="110.6" x2="46.0" y2="123" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<text x="60.0" y="122.0" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">Your prediction, or the data in a tie-out (minutes)</text>
+<line x1="476.0" y1="114.2" x2="476.0" y2="123" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<text x="490.0" y="122.0" font-size="16" font-weight="400" fill="#2C3E50" text-anchor="start">AI critic with an expert's answer key (seconds)</text>
+<text x="40.0" y="184.0" font-size="19" font-weight="700" fill="#002E5D" text-anchor="start">Legacy: learn it by hand</text>
+<text x="40.0" y="208.0" font-size="16" font-weight="400" fill="#5A6672" text-anchor="start">You build by hand; feedback from your professor or manager comes days later.</text>
+<rect x="40.0" y="222.0" width="840.0" height="46" rx="0" fill="#EDF0F3"/>
+<line x1="52.0" y1="234.2" x2="52.0" y2="263" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="70.0" y1="227.0" x2="70.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="79.6" y1="240.7" x2="79.6" y2="263" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="130.0" y1="227.0" x2="130.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="172.0" y1="234.2" x2="172.0" y2="263" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="227.0" x2="190.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="199.6" y1="240.7" x2="199.6" y2="263" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="250.0" y1="227.0" x2="250.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="292.0" y1="234.2" x2="292.0" y2="263" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="310.0" y1="227.0" x2="310.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="319.6" y1="240.7" x2="319.6" y2="263" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="370.0" y1="227.0" x2="370.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="412.0" y1="234.2" x2="412.0" y2="263" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="430.0" y1="227.0" x2="430.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="439.6" y1="240.7" x2="439.6" y2="263" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="490.0" y1="227.0" x2="490.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="532.0" y1="234.2" x2="532.0" y2="263" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="550.0" y1="227.0" x2="550.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="559.6" y1="240.7" x2="559.6" y2="263" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="610.0" y1="227.0" x2="610.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="652.0" y1="234.2" x2="652.0" y2="263" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="670.0" y1="227.0" x2="670.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="679.6" y1="240.7" x2="679.6" y2="263" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="730.0" y1="227.0" x2="730.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="772.0" y1="234.2" x2="772.0" y2="263" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="790.0" y1="227.0" x2="790.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="799.6" y1="240.7" x2="799.6" y2="263" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="850.0" y1="227.0" x2="850.0" y2="263" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<text x="892.0" y="252.0" font-size="18" font-weight="700" fill="#002E5D" text-anchor="start">28 calls</text>
+<text x="40.0" y="320.0" font-size="19" font-weight="700" fill="#002E5D" text-anchor="start">Legacy, then AI: by hand first, the agent later</text>
+<text x="40.0" y="344.0" font-size="16" font-weight="400" fill="#5A6672" text-anchor="start">By hand for the first half of the semester, then the agent loop.</text>
+<rect x="40.0" y="358.0" width="420.0" height="46" rx="0" fill="#EDF0F3"/>
+<line x1="52.0" y1="370.2" x2="52.0" y2="399" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="70.0" y1="363.0" x2="70.0" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="79.6" y1="376.7" x2="79.6" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="130.0" y1="363.0" x2="130.0" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="172.0" y1="370.2" x2="172.0" y2="399" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="363.0" x2="190.0" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="199.6" y1="376.7" x2="199.6" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="250.0" y1="363.0" x2="250.0" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="292.0" y1="370.2" x2="292.0" y2="399" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="310.0" y1="363.0" x2="310.0" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="319.6" y1="376.7" x2="319.6" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="370.0" y1="363.0" x2="370.0" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="412.0" y1="370.2" x2="412.0" y2="399" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="430.0" y1="363.0" x2="430.0" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="439.6" y1="376.7" x2="439.6" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="460.0" y="358.0" width="420.0" height="46" rx="0" fill="#EAF2FB"/>
+<line x1="472.0" y1="376.7" x2="472.0" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="481.6" y1="370.2" x2="481.6" y2="399" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="491.2" y1="383.2" x2="491.2" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="500.8" y1="363.0" x2="500.8" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="511.0" y1="383.2" x2="511.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="520.6" y1="376.7" x2="520.6" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="541.0" y1="383.2" x2="541.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="550.6" y1="363.0" x2="550.6" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="560.2" y1="376.7" x2="560.2" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="571.0" y1="383.2" x2="571.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="592.0" y1="376.7" x2="592.0" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="601.6" y1="370.2" x2="601.6" y2="399" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="611.2" y1="383.2" x2="611.2" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="620.8" y1="363.0" x2="620.8" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="631.0" y1="383.2" x2="631.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="640.6" y1="376.7" x2="640.6" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="661.0" y1="383.2" x2="661.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="670.6" y1="363.0" x2="670.6" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="680.2" y1="376.7" x2="680.2" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="691.0" y1="383.2" x2="691.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="712.0" y1="376.7" x2="712.0" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="721.6" y1="370.2" x2="721.6" y2="399" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="731.2" y1="383.2" x2="731.2" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="740.8" y1="363.0" x2="740.8" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="751.0" y1="383.2" x2="751.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="760.6" y1="376.7" x2="760.6" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="781.0" y1="383.2" x2="781.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="790.6" y1="363.0" x2="790.6" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="800.2" y1="376.7" x2="800.2" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="811.0" y1="383.2" x2="811.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="832.0" y1="376.7" x2="832.0" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="841.6" y1="370.2" x2="841.6" y2="399" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="851.2" y1="383.2" x2="851.2" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="860.8" y1="363.0" x2="860.8" y2="399" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="871.0" y1="383.2" x2="871.0" y2="399" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="880.6" y1="376.7" x2="880.6" y2="399" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<text x="892.0" y="388.0" font-size="18" font-weight="700" fill="#002E5D" text-anchor="start">51 calls</text>
+<text x="40.0" y="456.0" font-size="19" font-weight="700" fill="#0057B8" text-anchor="start">AI-native: you judge, the agent builds, you check</text>
+<text x="40.0" y="480.0" font-size="16" font-weight="400" fill="#5A6672" text-anchor="start">Frame and draft first. Feedback in minutes from your prediction, the data and an AI critic, plus regular expert and peer review.</text>
+<rect x="40.0" y="494.0" width="840.0" height="46" rx="0" fill="#EAF2FB"/>
+<line x1="52.0" y1="512.7" x2="52.0" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="61.6" y1="506.2" x2="61.6" y2="535" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="71.2" y1="519.2" x2="71.2" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="80.8" y1="499.0" x2="80.8" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="91.0" y1="519.2" x2="91.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100.6" y1="512.7" x2="100.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="121.0" y1="519.2" x2="121.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="130.6" y1="499.0" x2="130.6" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="140.2" y1="512.7" x2="140.2" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="151.0" y1="519.2" x2="151.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="172.0" y1="512.7" x2="172.0" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="181.6" y1="506.2" x2="181.6" y2="535" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="191.2" y1="519.2" x2="191.2" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="200.8" y1="499.0" x2="200.8" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="211.0" y1="519.2" x2="211.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="220.6" y1="512.7" x2="220.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="241.0" y1="519.2" x2="241.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="250.6" y1="499.0" x2="250.6" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="260.2" y1="512.7" x2="260.2" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="271.0" y1="519.2" x2="271.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="292.0" y1="512.7" x2="292.0" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="301.6" y1="506.2" x2="301.6" y2="535" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="311.2" y1="519.2" x2="311.2" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="320.8" y1="499.0" x2="320.8" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="331.0" y1="519.2" x2="331.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="340.6" y1="512.7" x2="340.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="361.0" y1="519.2" x2="361.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="370.6" y1="499.0" x2="370.6" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="380.2" y1="512.7" x2="380.2" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="391.0" y1="519.2" x2="391.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="412.0" y1="512.7" x2="412.0" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="421.6" y1="506.2" x2="421.6" y2="535" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="431.2" y1="519.2" x2="431.2" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="440.8" y1="499.0" x2="440.8" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="451.0" y1="519.2" x2="451.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="460.6" y1="512.7" x2="460.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="481.0" y1="519.2" x2="481.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="490.6" y1="499.0" x2="490.6" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="500.2" y1="512.7" x2="500.2" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="511.0" y1="519.2" x2="511.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="532.0" y1="506.2" x2="532.0" y2="535" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="541.6" y1="512.7" x2="541.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="551.2" y1="519.2" x2="551.2" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="560.8" y1="499.0" x2="560.8" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="571.0" y1="519.2" x2="571.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="580.6" y1="512.7" x2="580.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="601.0" y1="519.2" x2="601.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="610.6" y1="499.0" x2="610.6" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="620.2" y1="512.7" x2="620.2" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="631.0" y1="519.2" x2="631.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="652.0" y1="506.2" x2="652.0" y2="535" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="661.6" y1="512.7" x2="661.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="671.2" y1="519.2" x2="671.2" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="680.8" y1="499.0" x2="680.8" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="691.0" y1="519.2" x2="691.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="700.6" y1="512.7" x2="700.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="721.0" y1="519.2" x2="721.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="730.6" y1="499.0" x2="730.6" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="740.2" y1="512.7" x2="740.2" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="751.0" y1="519.2" x2="751.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="772.0" y1="506.2" x2="772.0" y2="535" stroke="#8A939C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="781.6" y1="512.7" x2="781.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="791.2" y1="519.2" x2="791.2" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.8" y1="499.0" x2="800.8" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="811.0" y1="519.2" x2="811.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="820.6" y1="512.7" x2="820.6" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="841.0" y1="519.2" x2="841.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="850.6" y1="499.0" x2="850.6" y2="535" stroke="#002E5D" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="860.2" y1="512.7" x2="860.2" y2="535" stroke="#0057B8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="871.0" y1="519.2" x2="871.0" y2="535" stroke="#6495ED" stroke-width="2.2" stroke-linecap="round"/>
+<text x="892.0" y="524.0" font-size="18" font-weight="700" fill="#002E5D" text-anchor="start">70 calls</text>
+<line x1="40" y1="564" x2="880" y2="564" stroke="#D9DEE4" stroke-width="1.5"/>
+<text x="40.0" y="584.0" font-size="15" font-weight="400" fill="#5A6672" text-anchor="middle">0</text>
+<text x="160.0" y="584.0" font-size="15" font-weight="400" fill="#5A6672" text-anchor="middle">2</text>
+<text x="280.0" y="584.0" font-size="15" font-weight="400" fill="#5A6672" text-anchor="middle">4</text>
+<text x="400.0" y="584.0" font-size="15" font-weight="400" fill="#5A6672" text-anchor="middle">6</text>
+<text x="520.0" y="584.0" font-size="15" font-weight="400" fill="#5A6672" text-anchor="middle">8</text>
+<text x="640.0" y="584.0" font-size="15" font-weight="400" fill="#5A6672" text-anchor="middle">10</text>
+<text x="760.0" y="584.0" font-size="15" font-weight="400" fill="#5A6672" text-anchor="middle">12</text>
+<text x="880.0" y="584.0" font-size="15" font-weight="400" fill="#5A6672" text-anchor="middle">14</text>
+<text x="880.0" y="608.0" font-size="15" font-weight="500" fill="#5A6672" text-anchor="end">Weeks in a semester. Counts are illustrative.</text>
+<text x="40.0" y="644.0" font-size="16" font-weight="500" fill="#2C3E50" text-anchor="start">A line counts only when you made the call before seeing the feedback,</text>
+<text x="40.0" y="666.0" font-size="16" font-weight="500" fill="#2C3E50" text-anchor="start">and wrote down why your call differed from it.</text>
+</svg>

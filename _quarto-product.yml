@@ -1,0 +1,9 @@
+# Flavor: MSB 341 / MBA 693R Product Management
+project:
+  output-dir: _book/product
+book:
+  title: "Product Management"
+  subtitle: "MSB 341 and MBA 693R"
+format:
+  html:
+    theme: [cosmo, theme.scss, theme-product.scss]

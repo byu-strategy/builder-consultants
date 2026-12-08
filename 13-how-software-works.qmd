@@ -1,0 +1,14 @@
+# How software works, and where AI fits
+
+::: {.callout-note}
+Draft. Outline only.
+:::
+
+## Anatomy of an application
+
+## Data and APIs
+
+## How models work
+
+## Models in your product
+

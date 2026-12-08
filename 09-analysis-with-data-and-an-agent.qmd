@@ -1,0 +1,10 @@
+# Analysis with data and an agent
+
+::: {.callout-note}
+Draft. Outline only.
+:::
+
+## From question to analysis
+
+## Checking the numbers
+

@@ -1,0 +1,9 @@
+# Flavor: STRAT 325 Management Consulting
+project:
+  output-dir: _book/consulting
+book:
+  title: "Management Consulting"
+  subtitle: "STRAT 325"
+format:
+  html:
+    theme: [cosmo, theme.scss, theme-consulting.scss]
