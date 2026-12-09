@@ -1,0 +1,5 @@
+# Diagnose before you define: discovery
+
+::: {.callout-note}
+Draft in progress.
+:::

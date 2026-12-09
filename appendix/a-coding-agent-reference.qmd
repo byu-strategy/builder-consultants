@@ -1,0 +1,5 @@
+# Coding agent reference
+
+::: {.callout-note}
+Draft in progress.
+:::

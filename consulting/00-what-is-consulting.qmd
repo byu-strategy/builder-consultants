@@ -1,25 +1,5 @@
 # What consulting is
 
 ::: {.callout-note}
-Draft. Outline only. Claims about how firms work and bill need published sources before this is
-written out.
+Draft in progress.
 :::
-
-## Who hires a consultant, and why
-
-A client hires a consultant to make a problem go away.
-
-## What consultants deliver, then and now
-
-- **Then:** the deliverable was advice. A slide deck with a recommendation, a spreadsheet model, a
-  report, a workshop.
-- **Now:** more deliverables are working technology: a pricing tool, a dashboard, a website, an
-  application the client's team keeps using after the engagement ends.
-- **The shift:** from advisor to impact partner. The firm is measured more by whether the problem
-  went away, and less by whether the client agreed with the recommendation.
-
-## The kinds of firms: strategy, operations, technology, boutique, in-house
-
-## A week in the work
-
-## Why this course teaches building

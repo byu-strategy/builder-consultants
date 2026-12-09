@@ -1,0 +1,5 @@
+# Consulting terms and product terms
+
+::: {.callout-note}
+Draft in progress.
+:::

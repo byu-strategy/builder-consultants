@@ -1,2 +1,0 @@
-For a consultant, the person with the problem is the {{< meta client >}}: a company that hires the
-firm for a defined engagement, usually weeks to months.

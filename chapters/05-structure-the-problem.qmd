@@ -1,0 +1,5 @@
+# Structure the problem: issue trees, MECE, hypotheses
+
+::: {.callout-note}
+Draft in progress.
+:::

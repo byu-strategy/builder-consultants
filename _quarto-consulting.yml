@@ -1,5 +1,5 @@
-# Flavor: STRAT 325 Management Consulting
-# Chapters under chapters/ are shared. Chapters under consulting/ appear only in this flavor.
+# Flavor: Management Consulting (STRAT 325)
+# chapters/ and appendix/ are shared. consulting/ appears only in this flavor.
 project:
   output-dir: _book/consulting
 book:
@@ -10,30 +10,36 @@ book:
     - consulting/00-what-is-consulting.qmd
     - part: "Part I. The job"
       chapters:
-        - chapters/01-builder-consultants.qmd
-        - consulting/02-case-interviews.qmd
-        - chapters/03-working-with-a-coding-agent.qmd
+        - chapters/01-make-problems-go-away.qmd
+        - chapters/02-working-with-a-coding-agent.qmd
     - part: "Part II. Find the right problem"
       chapters:
-        - chapters/04-diagnose-before-you-define.qmd
-        - chapters/05-first-principles-issue-trees.qmd
-        - chapters/06-hypotheses-and-riskiest-assumption.qmd
-        - chapters/07-plan-the-work.qmd
+        - chapters/03-what-is-worth-building.qmd
+        - chapters/04-discovery.qmd
+        - chapters/05-structure-the-problem.qmd
+        - chapters/06-own-the-work.qmd
     - part: "Part III. Answer it"
       chapters:
-        - chapters/08-case-math-and-estimation.qmd
-        - chapters/09-analysis-with-data-and-an-agent.qmd
-        - chapters/10-synthesis.qmd
-    - part: "Part IV. Design and build the solution"
+        - chapters/07-estimation-and-business-math.qmd
+        - chapters/08-analysis-with-data.qmd
+        - chapters/09-synthesis-and-answer-first.qmd
+    - part: "Part IV. Build it"
       chapters:
-        - chapters/11-designing-the-solution.qmd
-        - chapters/12-prototype-and-test.qmd
-        - chapters/13-how-software-works.qmd
+        - chapters/10-design.qmd
+        - chapters/11-prototype-and-test.qmd
+        - chapters/12-how-software-works.qmd
     - part: "Part V. Get it used"
       chapters:
-        - chapters/14-pyramid-principle.qmd
-        - chapters/15-client-hands.qmd
-        - consulting/16-landing-the-role.qmd
+        - chapters/13-get-it-used.qmd
+        - consulting/14-getting-hired.qmd
+    - references.qmd
+  appendices:
+    - appendix/a-coding-agent-reference.qmd
+    - appendix/b-shipping-safely.qmd
+    - appendix/c-browser-and-developer-tools.qmd
+    - appendix/d-logic-of-value.qmd
+    - appendix/e-consulting-and-product-terms.qmd
+        - consulting/appendix-firms.qmd
 format:
   html:
     theme: [cosmo, theme.scss, theme-consulting.scss]

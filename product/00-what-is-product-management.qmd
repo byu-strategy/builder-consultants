@@ -1,15 +1,5 @@
 # What product management is
 
 ::: {.callout-note}
-Draft. Outline only.
+Draft in progress.
 :::
-
-## Make the user's problem go away
-
-## Who a product manager works for: the user, the customer, the company
-
-## The kinds of product roles: product manager, associate PM, technical PM, founder
-
-## A week in the work
-
-## Where a product manager acts like a consultant
