@@ -5,7 +5,7 @@ images/ch01/consultant-diamond.png) and the AI Foundry mark (flat-top hexagon).
 Writes images/hex-diamond.svg. Edit labels here and rerun."""
 import math, os
 NAVY, ROYAL, INK, MUTED, LINE, FILL = "#002E5D", "#0057B8", "#141414", "#5B6670", "#C9D4E0", "#E6EEF7"
-W, H = 1000, 470
+W, H = 1120, 400
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Inter, Helvetica, Arial, sans-serif">',
      '<title>Builder plus consultant</title>',
      '<desc>Left, a hexagon radar chart, the Builder Profile (can you build it?), with six axes: Agentic Workflow, Discovery, '
@@ -30,7 +30,7 @@ def radar(cx, cy, R, angs):
     poly(outer, fill="none", stroke=NAVY, stroke_width=3, stroke_linejoin="round")
     return outer
 # hexagon: flat top, corners at left and right (as in the Foundry mark and builder-axes.svg)
-hx, hy, R = 245, 215, 112
+hx, hy, R = 245, 200, 112
 hp = radar(hx, hy, R, [120, 60, 0, -60, -120, 180])
 t(hp[0][0], hp[0][1]-34, "Agentic|Workflow")
 t(hp[1][0], hp[1][1]-20, "Discovery")
@@ -39,7 +39,7 @@ t(hp[3][0], hp[3][1]+30, "Launch|and Learn")
 t(hp[4][0], hp[4][1]+30, "AI Systems")
 t(hp[5][0]-16, hp[5][1]+6, "Application|Architecture", anchor="end")
 # diamond: Judgment top, Communication right, Ownership bottom, Collaboration left (as in the Consultant Diamond)
-dx, dy, D = 752, 215, 112
+dx, dy, D = 868, 200, 112
 dp = radar(dx, dy, D, [90, 0, -90, 180])
 t(dp[0][0], dp[0][1]-20, "Judgment")
 t(dp[1][0]+16, dp[1][1]+6, "Communication", anchor="start")
@@ -51,9 +51,7 @@ def centre_word(x, y, word, w):
     t(x, y+7, word, 26, NAVY, 700)
 centre_word(hx, hy, "Builder", 124)
 centre_word(dx, dy, "Consultant", 160)
-t(468, hy + 17, "+", 54, NAVY, 400)
-t(hx, 438, "Builder Profile: can you build it?", 17, MUTED, 500)
-t(dx, 438, "Consultant Profile: can a client rely on you?", 17, MUTED, 500)
+t(526, hy + 26, "+", 84, NAVY, 400)
 o.append('</svg>')
 out = os.path.join(os.path.dirname(__file__), "..", "images", "hex-diamond.svg")
 open(out, "w").write("\n".join(o)); print(out)
