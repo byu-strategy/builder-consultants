@@ -1,51 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="Inter, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Inter, Helvetica, Arial, sans-serif">
 <title>Builder plus consultant</title>
 <desc>Left, a hexagon radar chart, the Builder Profile (can you build it?), with six axes: Agentic Workflow, Discovery, Design, Launch and Learn, AI Systems, Application Architecture. Under it the word Builder. Right, a diamond radar chart, the Consultant Profile (can a client rely on you?), with four axes: Judgment, Communication, Ownership, Collaboration. Under it the words plus Consultant.</desc>
-<rect width="1000" height="540" fill="white"/>
-<polygon points="198.0,104.1 326.0,104.1 390.0,215.0 326.0,325.9 198.0,325.9 134.0,215.0" fill="#E6EEF7"/>
-<polygon points="246.0,187.3 278.0,187.3 294.0,215.0 278.0,242.7 246.0,242.7 230.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
-<polygon points="230.0,159.6 294.0,159.6 326.0,215.0 294.0,270.4 230.0,270.4 198.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
-<polygon points="214.0,131.9 310.0,131.9 358.0,215.0 310.0,298.1 214.0,298.1 166.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
-<line x1="262" y1="215" x2="198.0" y2="104.1" stroke="#C9D4E0" stroke-width="1.2"/>
-<line x1="262" y1="215" x2="326.0" y2="104.1" stroke="#C9D4E0" stroke-width="1.2"/>
-<line x1="262" y1="215" x2="390.0" y2="215.0" stroke="#C9D4E0" stroke-width="1.2"/>
-<line x1="262" y1="215" x2="326.0" y2="325.9" stroke="#C9D4E0" stroke-width="1.2"/>
-<line x1="262" y1="215" x2="198.0" y2="325.9" stroke="#C9D4E0" stroke-width="1.2"/>
-<line x1="262" y1="215" x2="134.0" y2="215.0" stroke="#C9D4E0" stroke-width="1.2"/>
-<polygon points="198.0,104.1 326.0,104.1 390.0,215.0 326.0,325.9 198.0,325.9 134.0,215.0" fill="none" stroke="#002E5D" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="198.0" cy="104.1" r="7" fill="#0057B8"/>
-<circle cx="326.0" cy="104.1" r="7" fill="#0057B8"/>
-<circle cx="390.0" cy="215.0" r="7" fill="#0057B8"/>
-<circle cx="326.0" cy="325.9" r="7" fill="#0057B8"/>
-<circle cx="198.0" cy="325.9" r="7" fill="#0057B8"/>
-<circle cx="134.0" cy="215.0" r="7" fill="#0057B8"/>
-<circle cx="262" cy="215" r="3.5" fill="#002E5D"/>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="198.0" y="60.5">Agentic</tspan><tspan x="198.0" y="79.7">Workflow</tspan></text>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="326.0" y="84.1">Discovery</tspan></text>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="start"><tspan x="406.0" y="221.0">Design</tspan></text>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="326.0" y="346.3">Launch</tspan><tspan x="326.0" y="365.5">and Learn</tspan></text>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="198.0" y="355.9">AI Systems</tspan></text>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="end"><tspan x="118.0" y="211.4">Application</tspan><tspan x="118.0" y="230.6">Architecture</tspan></text>
-<polygon points="730.0,87.0 858.0,215.0 730.0,343.0 602.0,215.0" fill="#E6EEF7"/>
-<polygon points="730.0,183.0 762.0,215.0 730.0,247.0 698.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
-<polygon points="730.0,151.0 794.0,215.0 730.0,279.0 666.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
-<polygon points="730.0,119.0 826.0,215.0 730.0,311.0 634.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
-<line x1="730" y1="215" x2="730.0" y2="87.0" stroke="#C9D4E0" stroke-width="1.2"/>
-<line x1="730" y1="215" x2="858.0" y2="215.0" stroke="#C9D4E0" stroke-width="1.2"/>
-<line x1="730" y1="215" x2="730.0" y2="343.0" stroke="#C9D4E0" stroke-width="1.2"/>
-<line x1="730" y1="215" x2="602.0" y2="215.0" stroke="#C9D4E0" stroke-width="1.2"/>
-<polygon points="730.0,87.0 858.0,215.0 730.0,343.0 602.0,215.0" fill="none" stroke="#002E5D" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="730.0" cy="87.0" r="7" fill="#0057B8"/>
-<circle cx="858.0" cy="215.0" r="7" fill="#0057B8"/>
-<circle cx="730.0" cy="343.0" r="7" fill="#0057B8"/>
-<circle cx="602.0" cy="215.0" r="7" fill="#0057B8"/>
-<circle cx="730" cy="215" r="3.5" fill="#002E5D"/>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="730.0" y="67.0">Judgment</tspan></text>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="start"><tspan x="874.0" y="221.0">Communication</tspan></text>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="730.0" y="373.0">Ownership</tspan></text>
-<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="end"><tspan x="586.0" y="221.0">Collaboration</tspan></text>
-<text font-size="34" font-weight="700" fill="#002E5D" text-anchor="middle"><tspan x="262.0" y="448.0">Builder</tspan></text>
-<text font-size="34" font-weight="700" fill="#002E5D" text-anchor="middle"><tspan x="730.0" y="448.0">+ Consultant</tspan></text>
-<text font-size="17" font-weight="500" fill="#5B6670" text-anchor="middle"><tspan x="262.0" y="484.0">Builder Profile: can you build it?</tspan></text>
-<text font-size="17" font-weight="500" fill="#5B6670" text-anchor="middle"><tspan x="730.0" y="484.0">Consultant Profile: can a client rely on you?</tspan></text>
+<rect width="1000" height="470" fill="white"/>
+<polygon points="189.0,118.0 301.0,118.0 357.0,215.0 301.0,312.0 189.0,312.0 133.0,215.0" fill="#E6EEF7"/>
+<polygon points="231.0,190.8 259.0,190.8 273.0,215.0 259.0,239.2 231.0,239.2 217.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
+<polygon points="217.0,166.5 273.0,166.5 301.0,215.0 273.0,263.5 217.0,263.5 189.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
+<polygon points="203.0,142.3 287.0,142.3 329.0,215.0 287.0,287.7 203.0,287.7 161.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="245" y1="215" x2="189.0" y2="118.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<line x1="245" y1="215" x2="301.0" y2="118.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<line x1="245" y1="215" x2="357.0" y2="215.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<line x1="245" y1="215" x2="301.0" y2="312.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<line x1="245" y1="215" x2="189.0" y2="312.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<line x1="245" y1="215" x2="133.0" y2="215.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<polygon points="189.0,118.0 301.0,118.0 357.0,215.0 301.0,312.0 189.0,312.0 133.0,215.0" fill="none" stroke="#002E5D" stroke-width="3" stroke-linejoin="round"/>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="189.0" y="74.4">Agentic</tspan><tspan x="189.0" y="93.6">Workflow</tspan></text>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="301.0" y="98.0">Discovery</tspan></text>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="start"><tspan x="373.0" y="221.0">Design</tspan></text>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="301.0" y="332.4">Launch</tspan><tspan x="301.0" y="351.6">and Learn</tspan></text>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="189.0" y="342.0">AI Systems</tspan></text>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="end"><tspan x="117.0" y="211.4">Application</tspan><tspan x="117.0" y="230.6">Architecture</tspan></text>
+<polygon points="752.0,103.0 864.0,215.0 752.0,327.0 640.0,215.0" fill="#E6EEF7"/>
+<polygon points="752.0,187.0 780.0,215.0 752.0,243.0 724.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
+<polygon points="752.0,159.0 808.0,215.0 752.0,271.0 696.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
+<polygon points="752.0,131.0 836.0,215.0 752.0,299.0 668.0,215.0" fill="none" stroke="#C9D4E0" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="752" y1="215" x2="752.0" y2="103.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<line x1="752" y1="215" x2="864.0" y2="215.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<line x1="752" y1="215" x2="752.0" y2="327.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<line x1="752" y1="215" x2="640.0" y2="215.0" stroke="#C9D4E0" stroke-width="1.2"/>
+<polygon points="752.0,103.0 864.0,215.0 752.0,327.0 640.0,215.0" fill="none" stroke="#002E5D" stroke-width="3" stroke-linejoin="round"/>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="752.0" y="83.0">Judgment</tspan></text>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="start"><tspan x="880.0" y="221.0">Communication</tspan></text>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="middle"><tspan x="752.0" y="357.0">Ownership</tspan></text>
+<text font-size="16" font-weight="600" fill="#002E5D" text-anchor="end"><tspan x="624.0" y="221.0">Collaboration</tspan></text>
+<rect x="183.0" y="191.0" width="124" height="40" rx="6" fill="#E6EEF7"/>
+<text font-size="26" font-weight="700" fill="#002E5D" text-anchor="middle"><tspan x="245.0" y="222.0">Builder</tspan></text>
+<rect x="672.0" y="191.0" width="160" height="40" rx="6" fill="#E6EEF7"/>
+<text font-size="26" font-weight="700" fill="#002E5D" text-anchor="middle"><tspan x="752.0" y="222.0">Consultant</tspan></text>
+<text font-size="54" font-weight="400" fill="#002E5D" text-anchor="middle"><tspan x="468.0" y="232.0">+</tspan></text>
+<text font-size="17" font-weight="500" fill="#5B6670" text-anchor="middle"><tspan x="245.0" y="438.0">Builder Profile: can you build it?</tspan></text>
+<text font-size="17" font-weight="500" fill="#5B6670" text-anchor="middle"><tspan x="752.0" y="438.0">Consultant Profile: can a client rely on you?</tspan></text>
 </svg>
