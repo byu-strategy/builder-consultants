@@ -1,5 +1,838 @@
 # Get it used: trust, adoption, measurement
 
-::: {.callout-note}
-Draft in progress.
-:::
+The book began with one test: did the problem go away? A consultant is hired to make a client's
+problem go away. A product manager is hired, and the product is "hired" by its users, to make a
+user's problem go away. This last core chapter is about the stretch of work where that test is
+decided, after the analysis is done and the software is built.
+
+A recommendation nobody acts on leaves the problem in place. So does a product nobody adopts. Both
+failures happen often, and both happen after the work looked finished: the deck was approved, the
+app was deployed, the readout went well. The smoothie chain's planning app is useful only if store
+managers open it every morning and prepare fruit to its numbers. A quiz app is useful only if
+students who sign up take a quiz, find out what they do not know, and come back the next week.
+
+This chapter covers four things that decide whether that happens. The first is trust: whether the
+people who must act believe you enough to do it. The second is bringing decision makers along
+before the meeting, and handling their objections. The third is adoption and handoff, for a client
+team, and going to market, for a product's first users. The fourth is measurement: deciding before
+launch what "working" means, recording what people do, and reading the numbers honestly enough to
+keep, change, or kill what you built.
+
+In the loop with a coding agent, this is **Own it** at the scale of the whole project. The agent can
+draft the handoff guide, add the event tracking, and write the query that counts who came back. It
+cannot earn a CFO's trust, sit beside a store manager on their first morning with the app, or decide
+that a feature you liked should go. In the diamond, this chapter is mostly **Collaboration**. In the
+hex (the Builder Profile), it is **Launch and Learn**.
+
+## Did the problem go away?
+
+There is a more basic mistake than any of the ones later in this chapter: measuring how much you
+produced instead of whether it worked. Slides delivered, analyses completed, features shipped,
+tickets closed: these are **output**. Whether the client's waste fell, whether users are better off,
+whether they came back, is **outcome**. Marty Cagan and Melissa Perri call the habit of mistaking
+output for outcome the **build trap**: a team busy shipping, feeling productive, and changing nothing
+that matters [@cagan2017inspired; @perri2018buildtrap].
+
+The build trap is easier to fall into with a coding agent, because output is cheaper than it has
+ever been. A team can add a feature a day, or produce a 40-slide deck in an afternoon. Neither tells
+you whether anyone's problem went away.
+
+Consulting and product have each been weak on one side of this. Consulting engagements often end at
+the final readout, before anyone can see whether the recommendation was carried out or worked, and
+the firm often does not learn what happened next. Product teams measure use constantly, but
+can lose sight of whether the number they watch reflects a real problem solved. A builder consultant
+borrows from both: the consulting habit of earning the decision makers' trust and bringing them
+along, and the product habit of measuring what people do after launch. That combination matters more
+as firms move toward fees tied to results (Chapter 1), where the firm is paid in part for the outcome
+and so has to know whether it happened.
+
+| Output (what you produced) | Outcome (what changed) |
+|---|---|
+| A recommendation deck approved by the steering committee | Fruit waste per store down, with no rise in lunch-rush shortages |
+| A planning app deployed to 40 stores | Managers in most stores use it each morning and prep to its plan |
+| A new onboarding flow shipped | More new users reach a first quiz |
+| 12 features released this quarter | More students who start in a given week are still taking quizzes a month later |
+
+The rest of the chapter works through what it takes to move from the left column to the right one.
+
+## Earn the trust to act
+
+People act on advice from people they trust. Analysis that is correct but comes from someone the
+client does not trust tends to be questioned, delayed, and quietly set aside. Consultants call the
+skill of working well with senior client stakeholders **client hands**. Product managers call much
+of the same work **stakeholder management**.
+
+### The trust equation
+
+David Maister, Charles Green, and Robert Galford, in *The Trusted Advisor*, describe trust with a
+simple equation [@maister2000trusted]:
+
+$$\text{Trust} = \frac{\text{Credibility} + \text{Reliability} + \text{Intimacy}}{\text{Self-orientation}}$$
+
+| Component | What it means | How you build it |
+|---|---|---|
+| Credibility | They believe what you say | Know the material; cite your sources; admit what you do not know |
+| Reliability | They can count on you to do what you said | Meet every date, or say early that you will not; follow up without being asked |
+| Intimacy | They feel safe telling you things | Listen; keep confidences; treat them as a person, not a meeting |
+| Self-orientation | Whose interests you seem to be serving | Keep the focus on their problem, not on your credit, your fee, or your product |
+
+The equation is not meant for arithmetic. It makes two points. First, the three parts on top add, so
+a weakness in one can be offset by the others, and each is built over time through small actions.
+Second, self-orientation divides everything. A consultant who seems more interested in selling the
+next project, or a product manager who seems more interested in shipping their feature than in the
+user's problem, loses trust faster than any amount of credibility can rebuild it.
+
+Reliability is the component a student team controls most directly, and it connects to Chapter 6,
+Own the work: every met date and every early warning adds to it. Credibility depends on checked
+numbers (Chapter 8, Analysis with data). A single wrong figure in a readout can cost more trust than a
+week of good work earned.
+
+### Map the stakeholders
+
+A **stakeholder** is anyone who can affect, or is affected by, what you recommend or build. Before
+you present a recommendation or launch a product, list them and work out what each one cares about.
+
+Product work separates two roles that consulting often merges. The **customer** pays; the **user**
+uses. In a business-to-business product they are often different people, and in a consulting
+engagement the client who hired you (the operations vice president) is rarely the person who will use
+the app every morning (the store manager). A recommendation that satisfies the buyer and ignores the
+user usually fails at adoption.
+
+A stakeholder map for the smoothie chain engagement:
+
+| Stakeholder | Role | What they care about | Likely concern |
+|---|---|---|---|
+| Operations VP | Sponsor; hired the team | Waste and lunch-rush service, across all stores | Will managers actually use this? |
+| CFO | Approves spending | Cost, savings, payback | Are the savings real, and what does the app cost to run? |
+| Store managers | Users of the planning app | A morning that runs smoothly; not being blamed for waste | Another system to check; what if the forecast is wrong? |
+| District managers | Supervise 8 to 10 stores each | Comparing stores; hitting targets | Will this change how I am evaluated? |
+| IT lead | Maintains systems after the team leaves | Security, upkeep, who fixes it | Who supports this app in a year? |
+
+And for a product, QuizMe, an app that turns a student's lecture notes into a practice quiz for $4 a
+month (an example invented for teaching):
+
+| Stakeholder | Role | What they care about | Likely concern |
+|---|---|---|---|
+| Students | Users and customers | Doing well on this week's quiz | Is it worth $4 a month? Are the questions right? |
+| Instructors | Can recommend it to a class, or discourage it | Learning, academic honesty | Is this a way to cheat? |
+| Engineering lead | Keeps it running | Reliability, model errors, on-call load | What happens when the model call fails? |
+
+Two more columns are worth adding when the list is long: how much **influence** each person has over
+the decision, and how much **interest** they have in it. The people with high influence and high
+interest are the ones to meet individually before any decision meeting. People with high influence
+and low interest (often a CFO, or a legal reviewer) need a short, clear note, because they often
+will not read a long document but can still stop the work.
+
+## Prewire: no surprises in the room
+
+**Prewiring** means sharing your findings with key stakeholders individually, before the meeting
+where the decision is made. In consulting, that meeting is often a **steering committee**; in product,
+a **stakeholder review**, a launch review, or a quarterly planning meeting.
+
+The reason is simple. People react to surprises defensively, especially in front of their peers. A
+CFO who first hears that the savings estimate is $400,000 (an illustrative figure) in a room with the CEO will question the
+number to protect themselves. The same CFO, shown the number a week earlier in their office, with time
+to ask questions and check the method, may come to the meeting ready to support it.
+
+Prewiring has five steps:
+
+1. **Identify who needs to be aligned.** Use the stakeholder map: high influence, high interest
+   first.
+2. **Meet individually.** Share the findings and the draft recommendation. Ask for reactions.
+3. **Listen and adjust.** Some objections are information you did not have. If the district managers
+   point out that three stores share a kitchen, the forecast has to handle that. Change the
+   recommendation where the objection is right.
+4. **Build support.** By the meeting, the people whose support matters most have seen the answer,
+   asked their questions, and in many cases helped shape it.
+5. **No surprises.** Nobody in the room hears the main recommendation for the first time.
+
+A prewire is a conversation. Bring one or two pages instead of the full deck, and ask more
+than you tell: "What would make this hard to carry out in your stores?" "What would you need to see to
+be comfortable with this number?"
+
+Product teams prewire too, under other names. Before a launch review, a product manager walks the
+engineering lead through the risks, shows support what the new feature does so they can answer
+questions about it, and checks with whoever reviews privacy or legal terms. Before asking an
+instructor to recommend QuizMe to a class, a student team shows that instructor how it works and asks
+what would worry them.
+
+A prewire can also tell you the recommendation is wrong. That is a good outcome. It is far better to
+learn it in an office a week before the steering committee than in the room.
+
+## Handle pushback
+
+Even with prewiring, people will object. Some objections are concerns you can address. Some are
+information that should change the recommendation. Treat each one as possibly the second kind until
+you have checked.
+
+### Anticipate the objections
+
+Before any decision meeting or sales conversation, list the three or four objections you expect, and
+prepare an answer to each. The stakeholder map's "likely concern" column is the starting list. For
+the smoothie chain:
+
+- "Managers will not use another app." (Store managers, district managers)
+- "The forecast will be wrong on holidays and game days." (Store managers)
+- "The savings estimate is too optimistic." (CFO)
+- "Who maintains this after you leave?" (IT lead)
+
+A coding agent is useful for this step, because it can play a skeptical stakeholder without getting
+tired:
+
+```
+You are the CFO of a 40-store smoothie chain. You care about cost, savings, and payback, and you are
+skeptical of consultants. Here is our recommendation and the savings analysis: [paste].
+Ask me the five hardest questions you would ask in the steering committee, one at a time.
+After each answer I give, tell me whether a skeptical CFO would accept it, and what evidence
+would make it stronger. Do not soften the questions.
+```
+
+The agent's questions are a rehearsal. The real CFO will have concerns the agent cannot know, which is
+why the prewire comes before the meeting.
+
+### Yes, no, yes
+
+When you have to answer an objection, or deliver a message someone does not want to hear, a simple
+structure helps:
+
+1. **Yes:** affirm what is true in their concern or perspective.
+2. **No:** state the difficult point directly, with its evidence.
+3. **Yes:** offer a path forward.
+
+> I understand that managers have seen tools come and go, and that the last scheduling system was
+> dropped within a month (yes). The difference here is that the plan replaces the paper prep sheet
+> they already fill in each morning; it does not add a step, and in our test, the three people in
+> the store manager role finished it faster than the paper version (no). We suggest starting in five
+> stores whose managers volunteer, and widening only if they are still using it after four weeks
+> (yes).
+
+The first "yes" is not flattery. It shows you heard the concern, which is what lets the person hear
+the rest. The "no" has to be direct: a hard message softened until it is unclear has not been
+delivered. And the second "yes" gives them something to agree to, which is usually a smaller, safer
+first step.
+
+### Persuasion, used honestly
+
+Robert Cialdini's six principles of persuasion (social proof, authority, scarcity, reciprocity,
+commitment and consistency, and liking) describe how people are influenced [@cialdini1984influence].
+Starting in five volunteer stores uses commitment and consistency: a small yes that can grow. Showing
+the CFO that managers at a similar chain used a similar tool is social proof. The principles make a
+true offer more persuasive. Used to push a recommendation that is wrong or a product that does not
+work, they become manipulation, and they spend the trust this section is about.
+
+## Adoption and handoff
+
+Adoption is the bridge between the recommendation and the outcome. In consulting, the work of getting
+people to change how they work is called **change management**, and the end of an engagement is a
+**handoff** to the people who will run what you built. In product, the same work is called
+**onboarding** and **activation**: getting a new user to the moment the product first does its job for
+them.
+
+### Why people do not adopt
+
+People continue doing what they already do unless the new way is clearly better, easy to start, and
+supported by the people around them. Chip and Dan Heath's *Switch* describes change as three parts
+[@heath2010switch]:
+
+- **Direct the rider:** make the first step concrete. "Open the plan before you start prep" is clearer
+  than "use data to reduce waste."
+- **Motivate the elephant:** people act on feeling as much as on logic. A manager who sees their own
+  store's waste in dollars, next to a store like theirs that cut it in half, feels the reason to
+  change.
+- **Shape the path:** make the new behavior the easy one. If the app replaces the paper prep sheet,
+  using it is less work than not using it. If it adds a step, it competes with everything else that
+  happens at 6 a.m.
+
+The third point is where a builder consultant has an advantage. Because you build the software, you
+can design the path: put the plan on the tablet already in the kitchen, fill in yesterday's numbers
+automatically, and make the morning task take two minutes. Chapter 10, Design, covers designing for
+the people who will use the tool; adoption is where that design is tested.
+
+### Test with users before the handoff
+
+Before you hand anything over, watch the people who will use it try it. For the smoothie chain, that
+means three people working through a morning as store managers would, with real data, while you
+watch without helping. Write down where they hesitate, what they misread, and what they skip. Fix the
+largest problems. Chapter 11, Prototype and test, covers how to run the session; the point here is
+timing. A problem found before handoff is your fix. The same problem found after handoff is a reason
+for the client to stop using the tool.
+
+### The handoff
+
+A handoff transfers ownership to the people who will run the work after you leave. For a
+recommendation, that is the client team that will carry it out. For software, it is the people who
+will use it, and someone who will maintain it.
+
+A short handoff document, two pages or less, answers:
+
+| Question | Smoothie chain example |
+|---|---|
+| What is it, and what problem does it solve? | A morning prep and staffing plan for each store, to cut fruit waste and lunch-rush shortages |
+| How do you run it? | Each manager opens the plan at 6 a.m., adjusts it if they know something the forecast does not, and preps to it |
+| Who owns it now? | The operations VP owns the results; the IT lead owns the app; each district manager owns use in their stores |
+| What should you watch? | Share of stores using the plan each morning; waste per store; lunch-rush stockouts |
+| What can go wrong, and what do you do? | The forecast misses on holidays: managers override it, and overrides are recorded |
+| Where is everything? | The repository, the deployed app, the database, the model behind the forecast, and how to reach the team for the agreed support period |
+
+Software deliverables change the handoff in two ways. First, someone has to maintain them: update a
+dependency, fix a bug, renew an account. Name that person, give them access, and walk them through
+the code with the coding agent's help. Second, the software can record its own use. An app that logs
+when each store opens the plan, and what each store prepared and sold, gives the client a way to see
+whether the recommendation is being carried out, long after the consultants have left. That is one of
+the reasons Chapter 10 gives for making a deliverable software in the first place.
+
+### Pilot before you roll out
+
+Most changes are safer if they start small. Consulting calls this a **pilot**: try the change in a few
+stores, measure, then widen. Product calls it a **beta** or a **staged rollout**. The logic is the
+same. A small start limits the damage if something is wrong, gives you a group whose experience you
+can watch closely, and produces evidence that persuades the people who were not sure.
+
+## Going to market
+
+Shipping is not launching. A deployed product with no users has not launched, and many student
+products stop there, often because nobody was ever told about them. **Go-to-market** (GTM) is how the
+first people find out, why they would pick you over what they do today, and how more of them follow.
+
+It answers four questions, in order:
+
+1. **Who** is it for, narrowly enough that you can find them?
+2. **Why** would they pick you over what they already do?
+3. **How** will the first ones hear about it?
+4. **What** will you charge, and does the arithmetic hold?
+
+The fourth question, pricing and the cost of serving each user, is in Chapter 7, Estimation and
+business math. This section covers the first three.
+
+Consulting has its own version. Inside a client, the "market" for the planning app is 40 store
+managers, and the same questions apply: which stores first, why would a manager choose the app over
+the paper sheet, and how will the next store hear about it.
+
+### Who it is for: the beachhead
+
+Pick the narrowest group you can reach by hand and win completely, then widen. Geoffrey Moore's
+*Crossing the Chasm* calls this group a **beachhead**: a small market you can dominate, become the
+obvious choice for, and use as a base to move outward [@moore1991crossing]. For a student product, the
+beachhead might be one section of one course, one club, or one type of small business in one town.
+For the smoothie chain, it is the five stores whose managers volunteered for the pilot.
+
+An **ideal customer profile** (ICP) describes the customer who gets the most value and is easiest to
+reach. You did most of this work in Chapter 4, Discovery. The ICP puts it in a form you can act on:
+
+| Block | Business to consumer (QuizMe) | Business to business (a dental office tool) |
+|---|---|---|
+| Who | Students in a large intro course with a weekly quiz | Office managers at 5-to-20-person dental practices |
+| Situation | The night before a quiz, with a stack of lecture notes | Monday morning, rebooking cancelled appointments |
+| Current habit | Rereading notes; a group chat swapping old quizzes | A paper list and phone calls |
+| Where they gather | The course's group chat, a study room, a club | A regional association, an online group |
+| What they pay for today | A tutor before the final; printed study guides | A receptionist's overtime |
+
+A test of whether the segment is narrow enough: can you name the place where twenty of them gather? If
+not, narrow it until you can.
+
+### Why they would pick you: positioning
+
+**Positioning** is why a specific person picks you over their current habit, in their own words. The
+real alternative is rarely a competitor's app. It is more often a spreadsheet, a group text, a paper
+form, or doing nothing.
+
+April Dunford's *Obviously Awesome* breaks positioning into building blocks, in order, because each
+depends on the one before [@dunford2019obviously]:
+
+| Block | Question | Comes from |
+|---|---|---|
+| Competitive alternatives | What would they do if you did not exist? | Interviews: what they did last time |
+| Unique attributes | What can you do that the alternative cannot? | Your product |
+| Value | What does that attribute get them? | Their words about the pain |
+| Who cares most | Which people value that the most? | The interviews with the strongest interest |
+| Market category | What frame makes your value obvious? | The alternative they compare you to |
+
+Start from the alternative, because "better" means something only relative to what they do now. For
+QuizMe, three interview quotes set the position:
+
+> "I just reread my notes and hope it sticks."
+> "Someone posts last year's quiz in the group chat, but it's never the same questions."
+> "I don't know what I don't know until the quiz."
+
+The alternative is rereading plus the group chat. The unique attribute is questions built from your
+own notes for this week. The value, in their words: find out what you don't know before the quiz
+does. That becomes a headline nobody had to invent.
+
+A **positioning statement**, in a template that comes from Moore, gives the whole team (and the coding
+agent writing the landing page) one description to work from:
+
+> For [target customer] who [pain], [product] is a [category] that [key benefit]. Unlike
+> [alternatives], we [unique differentiator].
+
+The same blocks work for an internal rollout. For a store manager, the competitive alternative to the
+planning app is the paper prep sheet. The unique attribute is a plan built from tomorrow's expected
+sales at their own store. The value is less fruit thrown out at close and fewer runs to the back at
+noon.
+
+Then test every sentence of the message with **"So what?"** until the answer is a benefit the
+customer cares about. "We use AI to generate questions from your notes." So what? "So you get
+questions about exactly what was covered this week." So what? "So you find the gaps tonight, while you
+can still fix them." The last line is the message.
+
+A model can draft twenty headlines from the positioning statement in seconds. It cannot tell you which
+one your customers will respond to. Asking a model "which of these would a stressed student prefer?"
+gets you a guess based on its training text. Only real people choosing tells you.
+
+### Your first users, by hand
+
+Your first users come from places you can reach yourself. Paul Graham's essay "Do Things That Don't
+Scale" makes the case that founders hesitate to recruit users one at a time because it seems small and
+slow, and that this is what works at the start [@graham2013]. Among his examples: the Airbnb founders
+went door to door in New York to recruit hosts and improve their listings. Each conversation teaches
+you what makes someone say yes, which words work, and where people get stuck. Those lessons are what
+you later build into a repeatable channel.
+
+A concrete target for a two-week sprint: **20 named people contacted, 5 actually using it.** Write the
+names down and track who replied, who tried it, and who came back. The first twenty usually come from:
+
+1. **Your own network:** classmates, friends, people you know in the segment. Ask a question instead
+   of making a pitch: "Do you know anyone who struggles with [pain]? I'd like 15 minutes to show them
+   what I'm building."
+2. **Where the beachhead gathers:** the course chat, the club, the association. Be helpful first, and
+   mention the product when it is relevant.
+3. **Direct messages** to people who fit the ICP, short and specific.
+4. **Cold email** for business customers, where the buyer can be reached by name.
+
+Then sit with them while they use it. In a consulting rollout, the equivalent is being in the pilot store on the first morning.
+
+### Channels
+
+A **channel** is a repeatable path by which strangers become users. Hand recruiting does not repeat; a
+channel does. Gabriel Weinberg and Justin Mares's *Traction* lists nineteen channels and argues that
+most products grow through one or two of them [@weinberg2015traction]. Brian Balfour adds that you do
+not control a channel's rules, so products have to be built to fit their channels
+[@balfour2017channel]. Someone arriving from an ad has little patience, so a product that depends on
+ads has to show its value quickly.
+
+Three questions narrow the choice:
+
+1. **Where does your customer already spend time?**
+2. **What does it cost, in money and in time to results?** A student team has little money and a short
+   sprint.
+3. **Does the product sell itself?** If people can sign up and reach value on their own in minutes, a
+   **product-led** channel fits: they find it, try it, and get value without talking to anyone. If it
+   needs setup or training, it is usually **sales-led**: a person reaches out, demonstrates it, and
+   closes the sale.
+
+
+| Channel | Fits a student sprint? | Note |
+|---|---|---|
+| Community and word of mouth | Yes | Be useful where your beachhead gathers |
+| Direct outreach (messages, email) | Yes | Hand recruiting, made routine |
+| Partnerships | Sometimes | A club, a TA, or an instructor who shares it with a class |
+| Building in public (LinkedIn, X) | Partly | Results take months; useful for credibility |
+| Paid ads | Rarely | Costs money to test, and needs tested messaging first |
+
+Pick one or two, give each a fair test for a fixed period, and judge it against a number you wrote
+down in advance. Trying every channel at once is a common mistake, because none gets enough effort to
+tell you whether it works.
+
+Inside a client, the channels are different but the logic holds. The planning app spreads from the
+pilot stores through district managers, a short demonstration at the regional managers' meeting, and
+the pilot managers telling their peers what changed. The last of these is word of mouth, and it is
+usually the most persuasive.
+
+### Launch in rings
+
+A launch is the start of an experiment, so it needs a definition of success and working measurement
+before anyone sees the link (the next section covers both). Then widen in rings:
+
+- **Private beta:** the twenty people you invited by hand, or the five pilot stores. Watch them use
+  it. Fix what breaks and the step where they get stuck.
+- **Public beta:** the whole beachhead (the course, the club, the district), labeled as a beta.
+- **Wider launch:** the communities where you have been useful, or every store in the chain.
+
+**Deploy is not release.** Merging code puts it on the live site; a **release flag** decides who sees
+it. With the flag on only for you, the new feature is live and nobody else sees it. Turn it on for
+the beta ring, then for everyone, with no new deploy (@fig-deploy-vs-release). Appendix B, Shipping
+safely, covers flags in detail, including the rule to check a flag on the server as well as in the
+interface.
+
+![Merging deploys the code once. Each ring is then reached by changing the flag, with no new deploy. Filled rings are the people who see the feature.](../images/ch13/deploy-vs-release.svg){#fig-deploy-vs-release fig-alt="Two rows. Top row, Deploy, code reaches the server: a merge to main leads by an arrow labeled Vercel deploys to the live site, with a note reading new feature, flag off. A dashed line runs from the live site down to a bracket labeled one deploy, spanning the bottom row. Bottom row, Release, people see it: three identical sets of concentric rings, inner ring You, middle ring Beta users, outer ring Everyone. In the first set only You is filled; in the second, You and Beta users; in the third, all three. Arrows between the sets are labeled change the flag." width="100%"}
+
+### When to change the plan
+
+Change the go-to-market plan when the evidence says it is wrong:
+
+- People sign up but do not reach first value. That is an onboarding or product problem, and a new
+  channel will not fix it.
+- A channel you gave a fair test brings almost no one.
+- The people you talk to keep describing your product in words different from yours.
+- Acquiring a customer costs more than they will ever bring in (Chapter 7 covers the arithmetic).
+
+The fix is usually more interviews, messaging rewritten in the customer's actual words, a narrower or
+different ICP, or the next channel.
+
+## Measuring what matters
+
+You cannot tell whether the problem went away without measuring. Measuring the wrong thing can be
+worse than measuring nothing, because it gives you confidence in the wrong direction. This section
+covers how to decide what "working" means, how to record what people do, and how to read the results.
+
+Read every metric as evidence that moves a belief up or down. It does not certify that you were right.
+Outcomes depend partly on luck: a good number can follow a poor decision and a bad number a sound one
+[@duke2018bets]. When a number moves right after you change something, the change may have caused
+it, or something else that happened that week may have. Only a randomized test, where people are
+assigned to the old or new version by chance in the same weeks, separates the two, and with a few
+dozen users only large effects show up. This section covers what to measure and how to collect it.
+
+### Decide what working means first
+
+Pick one number that moves only if the work delivers value, plus a few **guardrails** (numbers that
+must not get worse) that show when the main number rose for the wrong reason. Write it down before
+launch, so you cannot change the definition after you see the data.
+
+Product teams call the main number the **North Star metric**: the one number that best captures the
+value users get. It counts value delivered instead of activity. The test is: how easily could this number
+go up while the product got worse? Weekly logins fail the test, because more reminder emails would
+raise them even if nobody got more out of the product. A value metric counts the moment the job gets
+done.
+
+| Work | Activity metric (weak) | Value metric (stronger) |
+|---|---|---|
+| QuizMe | Weekly logins | Quizzes completed per week |
+| Smoothie chain planning app | Logins to the app | Mornings where a store prepped to the plan |
+| A rent-splitting app | Accounts created | Bills settled with every roommate paid |
+| A consulting recommendation to cut waste | Number of stores trained | Waste per store, compared with the same stores before |
+
+Under the North Star sit **input metrics** (drivers you can change that move it, such as the share of
+new signups who upload their first notes) and **diagnostic metrics** (health checks that show
+something is broken, such as how often quiz generation fails).
+
+Guardrails stop you from "winning" the wrong way. If waste falls because stores prepped too little and
+ran out at lunch, the client is worse off. If quizzes per week rise because the app sends five
+reminders a day, users will leave. Good guardrails for these two: lunch-rush stockouts, and
+unsubscribes plus model cost per active user.
+
+A **success definition** fits in a short table. Commit it to the repository, or put it in the
+engagement's workplan, before launch:
+
+| Line | QuizMe | Smoothie chain pilot |
+|---|---|---|
+| Value metric | Students who complete at least one quiz in their second week | Pilot stores that prep to the plan on at least four of five weekdays |
+| Threshold | 5 of the first 20 invited users | 4 of 5 pilot stores |
+| Outcome check | | Waste per pilot store down compared with its own prior four weeks |
+| Guardrail 1 | Model cost per active user under $1 a month | Lunch-rush stockouts no higher than before |
+| Guardrail 2 | Quiz generation fails less than 1 time in 20 | Managers' prep time no longer than with the paper sheet |
+| Judgment date | Two weeks after the invites go out | Four weeks after the pilot starts |
+
+(All thresholds here are illustrative.) Without the threshold and the date, any result can be read as
+a success.
+
+### Vanity and leading metrics
+
+**Vanity metrics**, such as total registered users (which counts everyone who left), page views, and
+downloads, feel good and change no decision. Prefer numbers that could change what you do next week.
+Among those, **leading** indicators (a first quiz in week 1, a store skipping the plan two days in a
+row) move before **lagging** ones (revenue, quarterly waste, **churn**, the share of users who stop),
+so they show you where to act while there is time.
+
+### Instrument the core action
+
+You cannot analyze what you did not record, and you cannot go back and record last week. Before
+launch, log the events that trace the core task from start to finish.
+
+An **event** is one row that says something happened:
+
+| Part | Example | Why it matters |
+|---|---|---|
+| Who | `user_id`, or `store_id` | Lets you count people or stores, not clicks, and follow each over time |
+| What | `quiz_completed`, `plan_confirmed` | One name per step, verb in the past tense |
+| When | `created_at`, with time zone | Lets you build funnels and cohorts |
+| Details | `{ "questions": 10, "score": 7 }` | Lets you split results later |
+
+Start from the task instead of a generic list. A log of `button_clicked` on every button records a lot
+and answers little. Write the four to six events that trace the one core task:
+
+| Step | QuizMe event | Smoothie chain event |
+|---|---|---|
+| Arrived | `landing_viewed` | `plan_opened` |
+| Gave input | `notes_uploaded` | `plan_adjusted` (with what changed) |
+| Got value | `quiz_completed` | `plan_confirmed` before prep starts |
+| Result | (score, in the details) | `day_closed` with fruit prepped, sold, and thrown away |
+| Came back | `quiz_completed` in a later week | `plan_confirmed` the next morning |
+| Something failed | `quiz_generation_failed` | `forecast_failed` |
+
+Ask the coding agent to add the tracking, and give it the table:
+
+```
+Add event tracking for our core task. Here are the events, when each should fire, and the details
+to record: [paste table]. Record each event only after the step succeeds. Store events in an
+analytics_events table with row-level security: a signed-in user may insert events about themselves
+only, and nobody can read events from the browser. Then tell me exactly how to check, by using the
+app myself, that each event arrives with the right details.
+```
+
+Then use the app yourself and look in the table. "Tracking returns real data" is the done condition.
+Chapter 12, How software works, explains the security rule in that prompt: a table the browser can
+write to without row-level security is open to anyone. An analytics service such as PostHog or
+Mixpanel can do the same job and gives you funnels and cohorts without building them.
+
+### Signups are not adoption
+
+Follow people from arrival to first value to coming back. Each step loses people, and the step that
+keeps the smallest share is usually the first to fix.
+
+Dave McClure's "Pirate Metrics" name the stages, also called AARRR after their first letters
+[@mcclure2007]:
+
+| Stage | Question |
+|---|---|
+| Acquisition | How do people find you? |
+| Activation | Do they reach first value? |
+| Retention | Do they come back? |
+| Revenue | Do they pay? |
+| Referral | Do they tell others? |
+
+**Activation** is the moment a new user first gets the value the product promises: for QuizMe, the
+first completed quiz, not the signup. For the planning app, a store's first morning prepping to the
+plan, not the manager's first login. **Activation rate** is the number who reached that moment divided
+by the number who signed up.
+
+**Worked example.** QuizMe's first two weeks, from its events (illustrative numbers):
+
+| Step | People | Share of previous step |
+|---|---|---|
+| Arrived at the landing page | 200 | |
+| Signed up | 80 | 40% |
+| Completed a first quiz | 16 | 20% |
+| Completed a quiz in week 2 | 8 | 50% |
+
+The lowest rate is between signup and first quiz: 80 percent of the people who signed up never got
+value. Compare two fixes. Doubling traffic to 400 visitors yields 16 week-2 users, at the cost of
+finding 200 more people. Doubling activation from 20 to 40 percent yields the same 16 with no new
+traffic, and it helps every future visitor too. High acquisition with low activation is a **leaky
+bucket**: fix activation before spending more on acquisition (@fig-activation-funnel). Onboarding is
+the activation step, so that is where the work goes: fewer steps before the first quiz, no questions
+you do not need yet, and guidance right after signup.
+
+![QuizMe's funnel. Each rate is a share of the step before it. The step from signup to a first quiz keeps only 20 percent, the lowest rate. It loses fewer people than the first step (64 against 120), but it is the first one to fix: doubling activation there gives the same 16 week-2 users as doubling traffic, with no new visitors.](../images/ch13/activation-funnel.svg){#fig-activation-funnel fig-alt="A centered funnel of four bars sized by people: 200 arrived at the landing page, 80 signed up, 16 completed a first quiz, and 8 completed a quiz in week 2. Between the bars, the share of the previous step that continued: 40 percent of arrivals signed up, 20 percent of signups took a first quiz, and 50 percent of quiz-takers came back. The step from signing up to a first quiz is highlighted as the lowest rate: only 20 percent of signups took a first quiz." width="100%"}
+
+The same reasoning applies to a consulting rollout. "Forty stores trained" is a signup count. "Thirty
+stores prepped to the plan on four of five days last week" is adoption.
+
+### Retention shows whether it works
+
+Group users by the week they started and watch who returns. A **cohort** is everyone who started in
+the same period. **Retention for a cohort** is the number of its members active in period N divided by
+the number of its members. Day 0 is 100 percent by definition.
+
+Do not compute retention from totals ("users at the end divided by users at the start"). Totals hide
+decay, because new arrivals keep adding to the count. Suppose a class assignment sends a new wave of
+signups every week (illustrative numbers):
+
+| Week | Weekly active users (total) | That week's new cohort, still active one week later |
+|---|---|---|
+| 1 | 40 | 50% |
+| 2 | 60 | 35% |
+| 3 | 85 | 20% |
+
+The total more than doubles. Meanwhile each new cohort keeps a smaller share than the one before: the
+product is getting worse at keeping people, and only the stream of new signups hides it. When the
+signups stop, the total falls.
+
+The shape of a cohort's retention curve says what kind of problem you have
+(@fig-retention-curves):
+
+- A steep first drop points to the first experience; go back to the funnel.
+- A curve that keeps declining points to the core value.
+- A curve that flattens means you have found people who keep using it.
+- A rising curve means returning users bring others or use it more.
+
+![Four shapes a cohort's retention curve can take. The one to look for is the curve that flattens: some share of the cohort keeps coming back. Illustrative curves.](../images/ch13/retention-curves.svg){#fig-retention-curves fig-alt="A line chart of the share of a cohort still active against weeks since signup, weeks 0 to 8, with four illustrative curves that all start at 100 percent. The highlighted curve flattens near 30 percent, labeled you found people who stay. In gray: a rising curve dips to about 40 percent and climbs, labeled they bring others or use it more; a steep first drop falls below 20 percent in week 1 and stays there, labeled first experience problem; and a curve that keeps falling to nearly zero, labeled core value problem." width="100%"}
+
+For the smoothie chain, the cohorts are stores grouped by the week they started. If the five pilot
+stores used the plan every day in week 1 and two of them had stopped by week 4, that is a continued
+decline, and the reason is worth a visit to those two stores before the rollout widens.
+
+Engagement measures count **people**, not events. Daily, weekly, and monthly active users (DAU, WAU,
+MAU) are distinct users who did the core action in that period. One student who completes ten quizzes
+is one active user, not ten. When you ask a coding agent for a "daily active users" query, check that it
+counts distinct `user_id` values; a query that counts event rows is a common error and produces a
+number that looks plausible.
+
+Retention improves when the product becomes part of a routine the user already has (a reminder the
+night before the quiz, the plan on the tablet where prep starts). Making it hard to leave, for
+example by making data hard to export, keeps users who would go if they could, which means the
+problem was not solved for them.
+
+### Keep, change, or kill
+
+With a coding agent, a feature costs minutes to add. It then has to keep working: later changes can
+break it, prompts and tests have to account for it, new users have to understand it, and an AI feature
+costs money every time it runs. A feature is cheap to add and expensive to keep.
+
+A feature review takes a few minutes with your events:
+
+| Feature | Share of active users who used it (last 2 weeks) | Upkeep | Tied to the North Star? | Decision |
+|---|---|---|---|---|
+| Quiz from notes | 90% | Model cost per quiz, prompt maintenance | Yes, it is the core task | Keep, invest |
+| Flashcard export | 5% | Broke twice in two sprints | No | Kill |
+| Study streaks | 30% | Low | Weakly | Change: test whether it brings people back |
+| Dark mode | Not logged | Low | No | Can't tell: log it first |
+
+
+A feature few people use, that breaks often, and that does not serve the core task is a candidate to
+remove. A feature most active users touch is where improvements reach the most people. A feature you
+cannot measure you cannot judge: add an event before you decide. When you remove one, tell the people
+who used it.
+
+Consulting recommendations get the same review at a coarser grain. Six months after the smoothie chain
+adopts the plan, which parts are stores still doing? If every store uses the prep plan and none uses the
+staffing suggestions, that is a finding: either the staffing piece does not fit how schedules are
+really set, or it needs a different design.
+
+### Money metrics
+
+Revenue numbers mean something only per customer and net of what that customer costs to serve.
+Lifetime value (LTV) is monthly margin per customer times the months they stay; if it is below the
+cost of acquiring a customer (CAC), each new customer loses money. Chapter 7, Estimation and business
+math, works the arithmetic. For a consulting engagement the money metric is the client's: the savings
+or revenue the recommendation produced, net of what it cost to carry out, compared with the estimate in
+the final deck.
+
+### Asking how people feel
+
+Behavior is stronger evidence than opinion (Chapter 4's said, did, paid). Asking still helps you
+interpret what you see.
+
+The **Net Promoter Score** (NPS) asks "How likely are you to recommend us?" on a 0 to 10 scale
+[@reichheld2003onenumber]. Promoters answer 9 or 10, detractors 0 to 6, and NPS is the percentage of
+promoters minus the percentage of detractors. With twenty respondents, one person
+changing their answer moves NPS by five points or more, so at small scale read the comments rather
+than the score.
+
+For an internal tool, the most useful question is often a direct one, asked in person: "What would you
+do tomorrow morning if the app were gone?" A manager who says "go back to the paper sheet, no
+problem" has not adopted it. A manager who says "I'd call you" has.
+
+### Using a coding agent on the results
+
+A coding agent can write the funnel and cohort queries, compute the rates, check your arithmetic, and
+group open-ended feedback into themes. Ask it to quote the responses behind each theme, so you can
+check that the themes are real:
+
+```
+Here are 20 responses to "What would you change about the app?": [paste].
+Group them into the top 3 themes. For each theme, quote every response that belongs to it.
+Then list any responses that fit no theme. Do not summarize a theme without quoting it.
+```
+
+It cannot tell you why a number moved. Paste eight weeks of signup counts into a model and ask for
+"patterns," and it will usually find some, because it is built to produce an answer, and with a few
+dozen users most week-to-week movement is noise. Whether a change caused a result depends on how the
+data was collected, which the model cannot see.
+
+## Closing the loop
+
+The final step is to go back to the problem you were hired to make go away and check. Did fruit waste
+fall at the pilot stores, without more stockouts at lunch? Do students who start using QuizMe still
+take quizzes a month later, and do they do better on the quiz? Write the answer down, with the
+evidence, and send it to the people who hired you, including when the answer is "partly" or "not yet."
+
+A report that says "the plan cut waste in four of five pilot stores; the fifth stopped using it in
+week 2 because its kitchen layout does not fit the prep sequence, and here is the change we propose"
+does more for trust than a readout that claimed success before anyone could know. It also starts the
+loop again: the fifth store's problem is a new problem, and the method in this book (discover it,
+structure it, plan it, analyze it, design and build the answer, test it, and get it used) applies to
+it the same way.
+
+That is the job, in both worlds. A recommendation is finished when it has been carried out and the
+problem is smaller. A product is finished, for now, when people keep using it because it does
+something they need. Everything before this chapter was in service of that.
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| Output | What you produced: slides, analyses, features shipped |
+| Outcome | What changed for the client or user as a result |
+| Build trap | Mistaking output for outcome; staying busy while the problem stays |
+| Client hands (consulting); stakeholder management (product) | Working well with the people who decide and the people affected, so that they trust you enough to act |
+| Trust equation | Trust equals credibility plus reliability plus intimacy, divided by self-orientation |
+| Stakeholder map | A list of the people who can affect or are affected by the work, what each cares about, and their likely concerns |
+| Prewiring | Sharing findings with key stakeholders individually before the decision meeting |
+| Steering committee (consulting); stakeholder or launch review (product) | The meeting where decision makers approve the recommendation or the launch |
+| Yes, no, yes | Affirm the concern, state the hard point directly, offer a path forward |
+| Change management (consulting); onboarding and activation (product) | Getting people to adopt a new way of working or a new product |
+| Handoff | Transferring ownership of a recommendation or software to the people who will run it |
+| Pilot (consulting); beta or staged rollout (product) | Trying the change with a small group before everyone |
+| Go-to-market (GTM) | Who it is for, why they would pick you, how the first ones hear about it, and what you charge |
+| Beachhead | The narrowest group you can reach by hand and win completely before widening |
+| Positioning | Why a specific person picks you over their current habit, in their words |
+| Channel | A repeatable path by which strangers become users |
+| Product-led and sales-led | Users reach value on their own, or a person reaches out, demonstrates, and closes |
+| Release flag | A switch that decides who sees deployed code, so release can happen in rings without a new deploy |
+| North Star metric | The one number that best captures the value users get |
+| Guardrail metric | A number that must not get worse while you push the main one |
+| Success definition | Value metric, threshold, guardrails, and judgment date, written before launch |
+| Activation | The moment a new user first gets the value the product promises |
+| Cohort retention | Of the people who started in the same period, the share still active N periods later |
+| Keep, change, or kill | A review of each feature by use, upkeep, and connection to the core task |
+| NPS | Net Promoter Score: percentage of promoters minus percentage of detractors |
+| Impact, KPIs (consulting); metrics (product) | How you know the work worked |
+
+## Practice
+
+1. **Stakeholder map and prewire (consulting).** You recommend that a 15-location bakery chain stop
+   baking every item fresh at each store and move to one central kitchen with morning deliveries.
+   Build a stakeholder map with at least five stakeholders (who they are, what they care about, likely
+   concern, influence, interest). Pick the two you would prewire first and write the three questions
+   you would ask each. Then write a yes, no, yes answer to the objection you expect from store managers.
+
+2. **Success definition and funnel (product).** For a product you are building, or for QuizMe, write a
+   success definition: value metric, threshold, two guardrails, judgment date. Apply the North Star
+   test: name the easiest way the number could rise while the product got worse. Then write the four to
+   six events that trace the core task, and predict which step of the funnel will keep the smallest
+   share.
+
+3. **Rehearse objections with a coding agent.** Give a coding agent your recommendation or product and
+   this prompt, adjusting the role:
+
+   ```
+   You are [the CFO of the client / a skeptical student who already uses flashcards / the IT lead
+   who will maintain this]. Here is what we are recommending or launching: [paste].
+   Ask me the five hardest questions you would ask, one at a time. After each answer, tell me
+   whether you would accept it and what evidence would make it stronger. Do not soften the questions.
+   ```
+
+   Afterward, write down which objection you could not answer well and what you will do before the
+   real meeting to answer it.
+
+4. **Write a handoff.** For the smoothie chain planning app, or for a tool you built, write a handoff
+   of two pages or less: what it is and what problem it solves, how to run it, who owns it now, what to
+   watch (with the events that record it), what can go wrong and what to do, and where everything is.
+   Give it to someone who has never seen the tool and ask them to explain back how they would run it
+   tomorrow. Revise where they got it wrong.
+
+5. **Read the retention numbers.** A team reports that weekly active users grew from 40 to 85 over
+   three weeks and calls the launch a success. The cohort data shows each week's new cohort kept 50, 35,
+   and 20 percent one week later. Write a four-line status update to the product lead (status, finding,
+   issue, recommendation) that explains what the numbers mean and what you would do next. Then say which
+   feature review decision (keep, change, kill, or log it first) you would make for one feature whose
+   use you have not been recording.
+
+## Key ideas
+
+- The work is done when the problem is smaller. A recommendation nobody acts on and a product nobody
+  adopts both leave it in place.
+- Outcomes are what changed; output is what you produced. Cheap output from coding agents makes the
+  build trap easier to fall into.
+- Trust grows with credibility, reliability, and intimacy, and shrinks with self-orientation. Map the
+  stakeholders, including the users who are not the buyer.
+- Prewire so no decision maker is surprised in the room, and treat each objection as possible new
+  information before you answer it. Yes, no, yes delivers a hard message with a path forward.
+- Adoption depends on a concrete first step, a reason people feel, and a path that is easier than the
+  old one. A builder consultant can design that path into the software, test it with users, and hand it
+  off with a named owner.
+- Go to market narrow: a beachhead you can reach by hand, positioning against the current habit, twenty
+  named people, one or two channels, and launch in rings.
+- Decide what working means before launch: one value metric, a threshold, guardrails, and a date.
+  Instrument the core action and check that real rows arrive.
+- Signups are not adoption. Follow cohorts from activation to retention, review each feature for keep,
+  change, or kill, and report the result to the people who hired you, including when it is "not yet."

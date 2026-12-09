@@ -1,5 +1,82 @@
 # Consulting terms and product terms
 
-::: {.callout-note}
-Draft in progress.
-:::
+A consultant and a product manager do the same job: make someone's problem go away. They use
+different words for most of the steps. This appendix lines the two vocabularies up, so that when a
+client says "workplan" and a product team says "roadmap," you know they mean nearly the same
+thing, and so that what you learn in one world carries over to the other.
+
+The table follows the process the book is built on: the consulting problem-solving steps (define,
+structure, prioritize, plan, analyze, synthesize, communicate), with diagnosis before them and a
+design-and-build step added before the last one. Product discovery covers the same ground, so each
+group of rows is one step with two names. The last column gives the chapter where the concept is
+taught. The chapters use both terms the first time a concept appears.
+
+Two things to keep in mind when reading it:
+
+- **The pairs are close, not identical.** A ghost deck and a PRD draft serve the same purpose
+  (draft the end product early to see what is missing), but one is a stack of slides with action
+  titles and placeholder charts, and the other is a written description of what will be built.
+  The "What both mean" column states what the two share.
+- **Some ideas have a name in only one world.** Product work has no common name for MECE.
+  Consulting has no common name for the evidence ladder (said, did, paid), and an engagement often
+  ends before anyone measures whether people use what was delivered. A builder consultant uses
+  both sets of ideas, whichever world they are working in.
+
+| Consulting term | Product term | What both mean | Chapter |
+|---|---|---|---|
+| **The job** | | | |
+| Client | Customer (who pays) and user (who uses) | The people the work is for. Product work separates the buyer from the user; consulting often does not, though the people with the problem may be the client's own customers or staff | 1. Make problems go away |
+| Engagement | Product cycle, initiative, project | The unit of work, with a goal and an end or a next phase | 1. Make problems go away |
+| Recommendation | Product, feature | What you deliver to make the problem go away | 1. Make problems go away |
+| Deliverable | Release | A finished piece of work handed over: a deck, a model, a tool, a shipped version | 1. Make problems go away |
+| Engagement manager | Product manager | The person who owns the problem being solved, the plan, and the team's day-to-day work | 6. Own the work |
+| Competitive strategy: where to play and how to win | Product vision and strategy | Which customers and problems to serve, and why you will win there | 3. What is worth building |
+| Business case | Business model, revenue model | How the work creates value and how the firm captures part of it | 3. What is worth building; 7. Estimation and business math |
+| **Before step 1: diagnose** | | | |
+| Diagnose the current state; the as-is | Discovery; the current habit | What people do today, and why | 4. Discovery |
+| Expert and client interviews | User interviews, problem interviews | Evidence from the people closest to the problem | 4. Discovery |
+| Interview guide | Discussion guide, interview script | The questions you plan before an interview | 4. Discovery |
+| Root cause; five whys | Five whys; jobs to be done | The cause or need underneath the symptom someone reports | 4. Discovery |
+| (no common term) | Evidence ladder: said, did, paid | Behavior is stronger evidence than opinion, and payment is stronger than behavior | 4. Discovery; 8. Analysis with data |
+| **Step 1. Define the problem** | | | |
+| Problem statement, key question | Problem statement, job to be done | The question the work must answer | 4. Discovery |
+| Client stakeholders; the affected group | Target user, persona | Who has the problem, described specifically | 4. Discovery |
+| **Step 2. Structure the problem** | | | |
+| Issue tree | Opportunity solution tree | Breaking the problem into parts that can be worked on separately | 5. Structure the problem |
+| MECE (mutually exclusive, collectively exhaustive) | (no common term) | No overlaps, no gaps | 5. Structure the problem |
+| **Step 3. Prioritize** | | | |
+| Hypothesis; Day-1 hypothesis; what would have to be true | Riskiest assumption; leap-of-faith assumption | The belief to test first | 5. Structure the problem |
+| Prioritize the issues (impact, feasibility) | Prioritize the backlog (impact, effort) | Do the parts that matter most first | 5. Structure the problem; 11. Prototype and test |
+| Ghost deck | PRD draft; wireframe, mockup | Draft the end product early to see what is missing | 5. Structure the problem; 9. Synthesis and answer first; 10. Design |
+| **Step 4. Plan the work** | | | |
+| Workplan | Roadmap, sprint plan | Who does what, by when | 6. Own the work |
+| Workstream | Feature area, epic | One person's or one team's piece of the work | 6. Own the work |
+| Scope, statement of work | Requirements, spec, PRD | What will and will not be done | 6. Own the work; 10. Design |
+| Scope creep | Feature creep | The work growing past what was agreed | 6. Own the work; 11. Prototype and test |
+| Status update | Standup, sprint update | A short report of progress, problems, and next steps to the people who depend on the work | 6. Own the work |
+| Steering committee | Stakeholder review | The decision makers who review progress and make the calls the team cannot | 6. Own the work; 13. Get it used |
+| **Step 5. Analyze** | | | |
+| Market sizing | TAM, SAM, SOM; opportunity sizing | How big the prize is | 7. Estimation and business math |
+| Profitability analysis, case math | Unit economics, break-even | Revenue and cost per unit, and how many units it takes to cover fixed costs | 7. Estimation and business math |
+| Fact base, outside-in research | Market and competitive research | Evidence from outside the client or company | 8. Analysis with data |
+| Analysis | Analytics, experiment | Testing the hypothesis against data | 8. Analysis with data |
+| **Step 6. Synthesize** | | | |
+| Synthesis, the "so what" | Insight, interview synthesis | What the evidence means | 9. Synthesis and answer first; 4. Discovery |
+| Storyline | Narrative | The sequence of points the final document or presentation will make | 9. Synthesis and answer first |
+| Pyramid Principle, answer first | Narrative memo, PR/FAQ | Writing that leads with the conclusion | 9. Synthesis and answer first |
+| **Design and build** | | | |
+| Future state; to-be process | User flow, user journey | How the work should go once the problem is solved | 10. Design |
+| Process map | Flow diagram | The steps, handoffs, and exceptions | 10. Design |
+| Proof of concept | Prototype, MVP | The smallest working version that tests whether the answer holds | 11. Prototype and test |
+| Pilot | Beta, staged rollout, A/B test | Try it on a small group before everyone | 11. Prototype and test; 13. Get it used |
+| Implementation | Build, ship | Making the answer real | 10. Design; 11. Prototype and test; 12. How software works |
+| **Step 7. Communicate and get it used** | | | |
+| Steering committee readout | Demo, sprint review | Showing decision makers the work and asking for a decision | 9. Synthesis and answer first |
+| Prewiring | Pre-reads, one-on-one previews | Showing each decision maker the findings privately before the meeting | 13. Get it used |
+| Client hands; trusted advisor | Stakeholder management | Earning the trust to act | 13. Get it used |
+| Change management | Adoption, onboarding, activation | Getting people to use it | 13. Get it used |
+| Handoff to the client team | Launch; handover to the team that runs it | Moving ownership of the work to the people who will run it | 13. Get it used |
+| Impact, KPIs | Metrics: north star, leading and lagging indicators | How you know the problem went away | 13. Get it used |
+| **Getting hired** | | | |
+| Case interview | Product sense or product design interview | Structure an open problem out loud | 14. Getting hired |
+| Personal Experience Interview (PEI), fit interview | Behavioral interview | Evidence of how you acted before | 14. Getting hired |

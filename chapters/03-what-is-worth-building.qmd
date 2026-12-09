@@ -1,5 +1,756 @@
 # What is worth building: strategy and value
 
-::: {.callout-note}
-Draft in progress.
-:::
+Building is cheap now, so the expensive mistake is building the wrong thing. A coding agent can
+produce a working app in an afternoon, and a consulting team can produce a forty-page deck in a
+week. Neither one makes a problem go away if it answers the wrong question. This chapter is about
+the question that comes before the work: what deserves to exist?
+
+A consultant asks it on behalf of a client: what should this company do, and is it worth doing?
+A product manager asks it on behalf of users and the business: what should we build, and will it
+pay for itself? The questions are the same. Is there a real problem? Where will we compete, and
+how will we win? Does the thing create value, and can anyone capture enough of that value to keep
+doing it? Is it good for the people who will use it? A recommendation or a product that fails any
+of these has failed the same test.
+
+In the seven-step loop from Chapter 1, this is the work of the first step, **Frame**. In the
+consulting problem-solving process it sits at the start of **define**, before you go out to learn
+what is actually happening (Chapter 4, Discovery) and before you break the problem into parts
+(Chapter 5, Structure the problem).
+
+## Why products and recommendations fail
+
+CB Insights reads the post-mortems of failed startups and tallies the reasons founders give. Its
+March 2026 analysis covered 431 venture-backed companies that shut down since 2023. "Ran out of
+capital" topped the list at 70%, followed by poor product-market fit (the product did not meet a
+need that enough customers would pay for) at 43%, bad timing at 29%, and unsustainable unit
+economics (each customer cost more to win and serve than they paid) at 19%. Most companies cited
+more than one reason [@cbinsights2026]. The report adds an interpretation: running out of money is
+usually the last event in a failure and rarely its cause. The money ran out because the product
+did not fit a market that wanted it badly enough to pay.
+
+For a product team, poor product-market fit means the team spent its runway (the money and months
+it had before the money ran out) building something too few people needed. That mistake gets
+easier when an agent can build an app in an afternoon: you can now build the wrong thing faster
+than before.
+
+Consulting recommendations fail in a parallel way. A recommendation can be well researched and
+well presented and still leave the client's problem where it was: it answered a question the
+client did not need answered, it assumed a market the client could not win, or nobody could act on
+it. The deliverable was produced and the problem did not go away. Chapter 13, Get it used, covers
+the last of those failures. This chapter covers the first two.
+
+Both failures often start the same way, in what we call **the idea trap**: falling in love with a
+solution before understanding the problem. It sounds like this:
+
+> "I have a great idea for an app that does X."
+
+> "The client needs a new customer portal."
+
+Both statements start with a solution. Someone has decided what to build before asking whether it
+makes a problem go away.
+
+## Problem vs. solution thinking {#problem-vs-solution}
+
+**The model:** a real problem exists without your product or your recommendation. Describe it so
+that a person who has never heard your idea would recognize it from their own life or their own
+business.
+
+That test, call it the **stranger test**, separates two kinds of statement:
+
+- A **solution statement** names a thing to build or do. Only someone who has heard your pitch can
+  agree or disagree with it.
+- A **problem statement** names a person (or an organization), a situation, and what goes wrong
+  for them today. A stranger who lives it says "yes, that happens to me," and one who does not
+  says "no, it doesn't," which is just as useful.
+
+"Let's build an AI-powered calendar app" and "the client should launch a loyalty program" are
+solution thinking. "Professionals who meet with outside clients lose time to email back-and-forth
+just to find a meeting slot" and "the client's repeat customers buy less often each year, and the
+company does not know why" are problem thinking. Solution thinking leads you to build features or
+launch initiatives. Problem thinking leads you to understand customers and clients.
+
+**A product example.** A student starts with "an AI app that builds study schedules." That fails
+the stranger test: nobody has an AI-study-schedule problem. Strip out the product and ask what
+happens today: "Students taking five classes find out a big assignment is due tomorrow because the
+due dates live in five different Canvas courses and syllabi." A stranger can check that against
+their own week. It also suggests answers the original idea would have excluded: a calendar export,
+a weekly email, a habit of checking one page. Some of those need no AI at all.
+
+**A consulting example.** Clients often arrive with a solution already chosen. A regional bakery
+chain asks for help "building a mobile ordering app." The request is a solution statement. Asked
+what goes wrong today, the owners describe the real situation: lines at the counter between 7:00
+and 9:00 a.m. are long enough that some customers leave without buying. That is a problem a
+stranger (another bakery owner, or a customer in that line) would recognize, and it has more than
+one possible answer: mobile ordering, a second register during the rush, a grab-and-go case, or
+pre-boxed orders for regular customers. The app may still be the right answer. The engagement is
+better if you reach it after framing the problem than if you start from it. Chapter 4, Discovery,
+covers how to find out what is actually happening.
+
+A quick check you can run on any statement: if it contains an app, a feature, a technology, an
+initiative, or the words "a way to," it is probably a solution statement.
+
+## Vision before strategy
+
+Before the strategy comes a **vision**: a description of the better world the work creates,
+usually a few years out. Marty Cagan argues the product vision is what recruits people, aligns
+decisions, and keeps a team going through the difficult middle of the work [@cagan2017inspired].
+A client has a vision too, sometimes written down and sometimes only in the heads of its leaders,
+and a consultant's recommendation has to serve it or argue for changing it. Strategy is how you
+reach the vision. Write the vision first, then let the strategy serve it.
+
+## What a strategy is
+
+A strategy is a response to a specific challenge. Richard Rumelt argues that a good strategy has a
+three-part core, which he calls the **kernel** [@rumelt2011good; @rumelt2011perils]:
+
+1. **A diagnosis**: what is going on, and which parts of it are critical?
+2. **A guiding policy**: the overall approach you choose for getting past those obstacles. It
+   narrows what you will do without listing every step.
+3. **Coherent actions**: specific steps, coordinated with one another, that carry out the policy.
+
+Rumelt's example is Nvidia in the mid-1990s, after its first product failed and a rival took the
+lead in 3-D graphics chips:
+
+- **Diagnosis:** "We are losing the performance race."
+- **Guiding policy:** release a faster, better chip three times faster than the industry norm,
+  every 6 months instead of every 18.
+- **Coherent actions:** three development teams on overlapping schedules, heavy investment in
+  simulation to avoid delays, and taking back control of the software drivers.
+
+The kernel is also the shape of a good consulting recommendation. The diagnosis is the finding,
+the guiding policy is the recommendation, and the coherent actions are the implementation plan.
+A deck that has findings and no guiding policy has described the problem and left it in place.
+
+Rumelt also names four signs of a bad strategy: failing to face the challenge, mistaking goals for
+strategy, bad strategic objectives, and fluff. Two are easy to spot. "Reach 1,000 users by May" or
+"grow revenue 15%" is a goal: it says what you want and nothing about how you will get there.
+"AI-powered, customer-centric meal solutions" is fluff: take out the buzzwords and it says you make
+a cooking app.
+
+A guiding policy is a choice, so it has to rule something out. With limited time and money,
+choosing one customer, feature, or market means passing on others. Michael Porter states both
+sides: "The essence of strategy is choosing to perform activities differently than rivals do," and
+later, "The essence of strategy is choosing what not to do" [@porter1996strategy]. The second
+emphasis helps when a team or a client is tempted to do everything, because passing on a good idea
+is the part people avoid.
+
+Roger Martin offers a test: state the opposite of your choice [@martin2015wisdom;
+@martin2024opposite]. If the opposite is plainly foolish, you have not made a strategic choice.
+"We will build what users want" fails, since no team would choose the reverse. "We will start with
+one nursing program and leave other majors for later" passes, since another team could reasonably
+choose the reverse. For the bakery client, "improve customer experience" fails, and "serve the
+weekday morning commuter first, even if it means a smaller afternoon menu" passes. Items that fail
+can still matter. Martin calls them operating imperatives: things you must do to avoid falling
+behind, which will not set you apart. A list of every good thing you could do rules nothing out,
+and that makes it a wish list.
+
+**Product strategy** applies this to a product. Cagan puts it this way: "product strategy helps us
+decide what problems to solve; product discovery helps us figure out the tactics that can actually
+solve the problems; and product delivery builds that solution so we can bring it to market"
+[@cagan2020overview]. He separates prioritizing from focusing: a ranked list of 30 projects is
+prioritized, and focus means picking the two or three problems that matter most
+[@cagan2020focus]. A client engagement needs the same focus. An engagement that tries to answer
+ten questions usually answers none of them well.
+
+## Where to play, and how to win
+
+A.G. Lafley and Roger Martin (*Playing to Win*) [@lafley2013playing] reduce strategy to a cascade
+of five linked choices:
+
+1. **What is your winning aspiration?** The purpose. What does winning look like?
+2. **Where will you play?** Which customers, segments, geographies, and channels.
+3. **How will you win?** Your source of advantage there: cheaper, far better at one job, a network
+   others cannot match.
+4. **What capabilities must you have?** The few things you must be great at.
+5. **What management systems are required?** How you keep it running.
+
+For a new product, the first three matter most. Answer "where will you play" and "how will you
+win" in a sentence each, and you have written down the two choices that matter most at this
+stage. Together they state your guiding policy. Your first narrow customer, the beachhead in
+Chapter 13, Get it used, is a where-to-play choice.
+
+For a consultant, these two questions are the core of many engagements. A market-entry case
+("should the client enter this market?") is a where-to-play question. A growth or turnaround case
+("how does the client get its share back?") is usually a how-to-win question. The cascade also
+tells you what a recommendation leaves out: a client told where to play and how to win still needs
+the capabilities and systems to carry it out, and a recommendation that ignores them is one the
+client may not be able to act on.
+
+One thing has changed about where you can play. The old advice was to target a large market,
+because the fixed cost of building software was high enough that a small one could not repay it.
+Madhu Guru made the point in August 2025 that when building becomes cheap, fast, and easy, it
+becomes economically sensible to solve niche workflows for small groups of users that builders
+used to pass over. A market too small to be worth a funded team's time can be worth yours, and a
+client's internal workflow that was never worth custom software may be worth a tool now. That
+widens where you can play. How you win is as demanding as before.
+
+## Creating value, and capturing it {#creating-value-and-capturing-it}
+
+Strategy has to answer two different questions, and it is easy to treat them as one. The first is
+whether the product or the recommendation *creates* value: is anyone better off because it
+exists? The second is whether the firm can *capture* any of that value: does enough of it come
+back to keep the business operating? A product can pass the first and fail the second.
+
+Adam Brandenburger and Harborne Stuart formalized this, defining value created as willingness to
+pay minus willingness to sell [@brandenburger1996]. Three parties are involved:
+
+- Your **customer** buys from you. (In consulting, the client company is your customer, and its
+  customers are the customers of the business you are advising. Keep track of which one you
+  mean.)
+- You are the **firm** that sells to the customer.
+- Your **suppliers** are the people and companies you pay to make the product.
+
+**Willingness to pay** is the most a customer would pay for your product before walking away.
+**Willingness to sell** is the least a supplier would accept to provide what you need to make it.
+That includes your own time: if you do the work yourself, your time is on the supplier side.
+Felix Oberholzer-Gee turned this into the diagram now commonly used to teach it, the **value
+stick** [@oberholzergee2021]. At the top sits the customer's willingness to pay. At the bottom sits
+your suppliers' willingness to sell. The gap between them is the value the customer, the firm, and
+the suppliers create together. All three are needed: no customer, no sale; no firm, no product;
+no suppliers, nothing to sell.
+
+How that gap gets divided is the question of *capture*. Two numbers inside the stick, the price
+and the cost, divide it three ways. The customer captures the difference between willingness to
+pay and price. The firm captures the difference between price and cost. The suppliers capture the
+difference between cost and willingness to sell.
+
+**A worked example, with illustrative numbers.** Take the due-date app from the problem
+statement above. A student would pay at most $10 a month for it: that is the top of the stick. A
+hosting provider would accept as little as $2 per user per month to run it: that is the bottom (to
+keep it simple, count your own time as free). The student, you, and the hosting provider together
+create $8 a month of value per user. Now set a price of $6, and suppose hosting actually charges
+you $3. The student captures $4 ($10 minus $6), you capture $3 ($6 minus $3), and the hosting
+provider captures $1 ($3 minus $2). The three shares add up to the $8 created. A share shows who
+captured that value. It does not show who created it: the app cannot run without hosting, and
+hosting makes no sale here without the app and the student.
+
+![The value stick for the due-date app, drawn to scale, one block per dollar. Money moves down the chain: the student pays you $6, and you pay the hosting provider $3. Those payments are the solid lines. The dashed lines are limits: above $10 the student walks away, and below $2 the provider does. Each party captures the distance between its two lines. Raising willingness to pay or lowering willingness to sell makes the stick taller, which creates value. Moving price or cost inside the stick shifts value between the parties.](../images/ch03/ch03-value-stick-worked.svg){#fig-ch03-value-stick fig-alt="A vertical bar drawn to scale, one block per dollar, from willingness to pay at $10 down to willingness to sell at $2. Dashed lines at $10 and $2 are limits where no money changes hands. Solid lines at $6, the price, and $3, the cost, are real payments. Top band, four blocks: customer's delight. Your customer, the student, would pay up to $10, pays $6, and captures $4. Middle band, three blocks, highlighted: your margin. You, the firm, the app maker, receive $6, pay out $3, and capture $3. Bottom band, one block: supplier's surplus. Your supplier, the hosting provider, would accept down to $2, receives $3, and captures $1. Arrows show money moving down the chain: the student pays you $6, and you pay the hosting provider $3. A bracket spans the whole bar: total value created by all three parties is $8, which equals $10 minus $2 and also $4 plus $3 plus $1. A note says the numbers are illustrative, per user per month, with your own time counted as free." width="100%"}
+
+The stick gives you a way to sort any recommendation or feature into one of two kinds of move:
+
+- **Moves that create value** change the ends of the stick. Raising willingness to pay (a better
+  product, a faster service, less risk for the customer) or lowering willingness to sell (a
+  process that needs fewer hours, a cheaper input that works as well) makes the stick taller.
+- **Moves that shift value** change the lines inside it. A price increase moves value from the
+  customer to the firm. Negotiating a supplier down moves value from the supplier to the firm.
+  Nothing new is created.
+
+Both kinds are legitimate, and consultants are often hired for the second kind (a pricing
+engagement is largely about where the price line sits). It helps to know which kind you are
+recommending. For the bakery client, a grab-and-go case that cuts wait times may raise what
+morning customers will pay for the visit, which creates value. A 10% price increase on the same
+pastries only moves the price line, and it works only if customers' willingness to pay was above
+the old price by at least that much.
+
+The value stick is a diagram of standard economics. The full derivation, showing how producer
+surplus, accounting profit, economic profit, and finance's return above the cost of capital are one
+idea measured at different levels of detail, is in the appendix, [The logic of
+value](../appendix/d-logic-of-value.qmd). The appendix also covers how to measure one party's
+contribution to the value created.
+
+**Creating value is necessary. It is not sufficient.** A common mistake is to assume that creating
+value is the hard part and capture will follow. Peter Thiel's example: US airlines create
+enormous value and capture almost none of it, while a single search company creates less and
+captures far more [@thiel2014]. David Teece made the same point about innovators decades earlier:
+you can invent something new, create real value, and watch imitators and the owners of the pieces
+you depend on capture all of it [@teece1986].
+
+So where on the stick do you end up? That is a choice, but a constrained one. How much you can
+capture is set largely by industry structure you did not build and cannot change by deciding to.
+The first job of strategy is to assess that structure accurately. Misjudging how much you can
+capture is an information failure. If you judge it correctly and the answer is "very little," you
+have made no mistake: you have learned that you should look somewhere else.
+
+### Kinds of value
+
+Value comes in many kinds, and many of them are not functional. Bain's Elements of Value catalogs
+thirty distinct kinds, stacked from functional at the base through emotional and life changing up
+to social impact [@almquist2016elements]. The authors argue that the higher elements are harder to
+copy and that people pay a premium for them, and that they count only once the functional ones
+underneath are handled.
+
+![The Elements of Value. Source: Almquist, Senior, and Bloch [-@almquist2016elements].](../images/ch03/elements-of-value.png){fig-alt="A pyramid of thirty value elements in four tiers. The base tier, functional, holds elements such as saves time, simplifies, makes money, reduces risk, organizes, integrates, connects, reduces effort, avoids hassles, reduces cost, quality, variety, sensory appeal, and informs. Above it, emotional, holds reduces anxiety, rewards me, nostalgia, design and aesthetics, badge value, wellness, therapeutic value, fun and entertainment, attractiveness, and provides access. Above that, life changing, holds provides hope, self-actualization, motivation, heirloom, and affiliation and belonging. The single top element is self-transcendence, under social impact."}
+
+Use it as a checklist against a product or a client's offering. If every element you can honestly
+claim sits in the bottom row, you are competing on cost and convenience alone, which is the
+easiest position to copy.
+
+## The five forces: how much can you capture? {#five-forces}
+
+What sets how much of the stick a firm can capture? Michael Porter's five forces
+[@porter1979competitive] can be read as a diagnostic of exactly that: how much of the value an
+industry creates it will let any one firm capture. In economic terms, the underlying variable is
+market power. Perfect competition drives price down to cost, hands the whole gap to customers, and
+leaves the firm almost nothing. Market power is what lets a firm hold price up toward willingness to
+pay.
+
+The five forces are:
+
+1. **Rivalry** among existing competitors.
+2. **Threat of new entrants**: how easily someone new can start competing.
+3. **Threat of substitutes**: other ways to get the same job done.
+4. **Bargaining power of buyers**: whether customers can push price down.
+5. **Bargaining power of suppliers**: whether suppliers can push cost up.
+
+They measure market power at two points:
+
+- **Rivalry, new entrants, and substitutes** decide whether the industry as a whole can hold price
+  above cost, or whether competition and easy entry compete it away. For a new product the
+  strongest substitute is usually the customer's current habit: the spreadsheet, the group text,
+  or doing nothing (Chapter 4, Discovery, treats current habit as the competitor to beat).
+- **Buyer power and supplier power** decide whether a neighbor in the chain, a dominant customer or
+  a must-have supplier, can bargain the firm's share away even when the industry is otherwise
+  attractive.
+
+One caution: the five forces describe how attractive the *industry* is and say nothing about
+whether a particular firm or product is the strongest in it. Two firms in the same structure can
+capture very different shares based on their own advantages, which is the subject of moats below.
+
+![The five forces drawn on the value stick. Both sticks have the same willingness to pay and willingness to sell. Rivalry, new entrants, substitutes, and buyer power push price down; supplier power pushes cost up. Where the forces are strong, little of the stick is left as the firm's margin. Five forces after Porter [-@porter1979competitive]; value stick after Oberholzer-Gee [-@oberholzergee2021].](../images/ch03/ch03-five-forces-band.svg){#fig-ch03-five-forces fig-alt="Two value sticks side by side, with the same willingness to pay at the top and the same willingness to sell at the bottom. Each stick is split by a Price line and a Cost line into customer's delight at the top, your margin in the middle, and supplier's surplus at the bottom. Under weak forces, price sits close to willingness to pay and cost sits close to willingness to sell, so your margin is most of the stick, and the two arrows pushing on price and cost are short. Under strong forces, a long arrow labeled rivalry, new entrants, substitutes, and buyer power pushes price down, and a long arrow labeled supplier power pushes cost up, so your margin is a thin band in the middle." width="100%"}
+
+The two sticks create the same total value. The forces change only how it is divided: what the
+forces push out of the firm's margin goes to customers as a lower price or to suppliers as a higher
+cost.
+
+For a consultant, the five forces are one of the standard ways to answer "is this industry worth
+entering?" or "why are this client's margins falling?" Use them as a set of questions that point
+to evidence, and avoid filling in five boxes with adjectives. "Buyer power is high" says little.
+"Three grocery chains buy 70% of the client's output and each one rebids the contract every year"
+is a finding (that example is illustrative). For a product team, the same reading tells you
+whether a market you can win is also one where winning pays.
+
+## Blue oceans: making the stick taller
+
+There is a third move besides accepting the industry's structure and fighting for position inside
+it. You can redraw the boundary of the market so you are measured against a different structure.
+W. Chan Kim and Renée Mauborgne call crowded, well-mapped markets *red oceans*, where rivals
+compete for a fixed amount of demand, and the uncontested space a firm creates a *blue ocean*,
+where for a while there are no direct rivals, no established substitutes, and no one has entered
+yet [@kim2005blue].
+
+Their method is *value innovation*: pursue differentiation and low cost at the same time instead of
+trading one for the other. On the value stick that means moving both ends at once, lifting
+willingness to pay while cutting cost, by dropping the factors your industry over-serves and adding
+factors it never offered. Cirque du Soleil cut the animals and star performers that made circuses
+expensive, added theatrical story and production that circuses never had, and ended up in a market
+where neither circuses nor theater competed with it directly.
+
+To look for one, search across substitute industries, adjacent buyer groups, and complementary
+offerings for space no one is contesting.
+
+A blue ocean has an inherent problem. By definition it has no barriers: you created open space,
+which means entry is open to anyone. If nothing keeps the space yours, imitators enter, it becomes
+a red ocean, and the margin falls back toward zero. Creating the space is half the move. Keeping it
+is the other half, which is Thiel's point: create a new market *and* own it. The first half is a
+blue ocean. The second is a moat.
+
+![A blue ocean on the value stick. Value innovation raises willingness to pay and lowers willingness to sell at the same time, which makes the stick taller and leaves room for a wide margin. Without a moat, imitators enter and push price back down toward cost. With a moat, the margin stays wide. Blue ocean and value innovation from Kim and Mauborgne [-@kim2005blue].](../images/ch03/ch03-blue-ocean-moat.svg){#fig-ch03-blue-ocean fig-alt="Four value sticks drawn on one scale, left to right. Red ocean: a short stick whose price and cost lines sit close together, so your margin is a thin band. An arrow labeled value innovation leads to Blue ocean: a taller stick whose top, willingness to pay, has moved up past the red ocean's top, marked add what the industry never offered, and whose bottom, willingness to sell, has moved down past the red ocean's bottom, marked drop what the industry over-serves. Its margin is wide. From the blue ocean, an arrow labeled imitators enter leads to Without a moat: the same tall stick, but price has fallen close to cost, which has not moved, and the margin is thin again. A curved arrow labeled imitators kept out leads over it to With a moat: the same tall stick with the same wide margin as the blue ocean." width="100%"}
+
+## Moats: why the win lasts
+
+Winning once is not enough; the advantage has to last. Hamilton Helmer (*7 Powers*)
+[@helmer2016powers] catalogs seven sources of durable advantage, often called moats:
+
+- **Network effects**: the product gets more valuable as more people use it.
+- **Switching costs**: leaving is costly, so customers stay.
+- **Scale economies**: unit cost falls as volume grows.
+- **Brand**: trust and meaning competitors cannot quickly copy.
+- **Counter-positioning**: a newcomer uses a better business model that established companies will
+  not copy, because copying it would hurt the business they already have.
+- **Cornered resource**: exclusive access to something valuable, such as a patent, key people, or
+  data no one else has.
+- **Process power**: ways of working, built up inside a company over years, that make its product
+  better or cheaper and that others cannot copy quickly.
+
+Ask plainly: once you are winning, what stops the next team with the same AI tools from copying
+you next week? If the answer is "nothing," you have a feature with no moat. With coding agents this
+question matters more than before, because copying software costs less than it ever has. A
+consultant should ask the same question of a client's proposed move: if it works, what keeps a
+competitor from matching it within a year? A recommendation whose advantage disappears as soon as
+it is visible may still be worth doing as an operating imperative, but it should not be sold to the
+client as a strategy.
+
+## Disruption: how small entrants beat leaders
+
+Clayton Christensen studied a puzzle: well-run companies that listened to their best customers and
+invested in better products kept losing their markets to small newcomers whose products were
+worse. He laid out his answer in *The Innovator's Dilemma* [@christensen1997dilemma], drawing
+mainly on the disk drive industry, and he and two coauthors restated it twenty years after he first
+published it [@christensen2015disruptive]. The model starts from one observation: products improve
+faster than most customers can use the improvements.
+
+An established company, the **incumbent**, improves its product for its most demanding customers,
+who are usually its most profitable ones. Christensen calls these **sustaining innovations**:
+improvements that make a good product better in the eyes of the customers the incumbent already
+has. The 2015 article's examples are a fifth blade in a razor, a clearer TV picture, and better
+mobile phone reception. Because performance rises faster than most customers' needs, the
+incumbent ends up offering more than many of its customers can use. It **overshoots** them.
+
+That leaves two places where a new company, the **entrant**, can get its first customers, which
+Christensen calls footholds:
+
+- A **low-end foothold**: the least demanding customers, whom the incumbent overserves. They will
+  buy a product that is good enough for them if it is cheaper or simpler.
+- A **new-market foothold**: **nonconsumers**, people who did not buy the product at all because
+  the existing options cost too much or were too inconvenient. Christensen's example is copiers.
+  Xerox sold large machines at high prices to large corporations, so school librarians,
+  bowling-league operators, and other small users made do with carbon paper or mimeograph
+  machines. In the late 1970s, makers of small personal copiers sold to those people and created a
+  new market.
+
+The entrant's product starts out worse on the measure the incumbent's customers care about. The
+incumbent, chasing higher margins with its demanding customers, has little reason to fight for the
+low end. The entrant improves its product and moves upmarket while keeping the low price or
+convenience that won its first customers. When its product becomes good enough for mainstream
+customers and they start buying it in volume, disruption has happened. Christensen calls the whole
+sequence a **disruptive innovation**. It describes the path a product takes over time, so you
+cannot tell whether a product is disruptive by looking at it at one moment.
+
+![The disruptive innovation model. The shaded band is the performance customers can use, from the least demanding to the most demanding; it rises slowly. The incumbent improves faster than that, for its most demanding customers, and overshoots what they can use. An entrant starts at the bottom of the band (a low-end foothold) or below it (a new-market foothold, among people who bought nothing before), and improves faster than the band rises. Disruption has happened when its product is good enough for mainstream customers (the circles) and they start buying it. Adapted from Christensen, Raynor, and McDonald [-@christensen2015disruptive], after Christensen [-@christensen1997dilemma].](../images/ch03/ch03-disruption.svg){#fig-ch03-disruption fig-alt="A chart with time on the horizontal axis and product performance on the vertical axis. A shaded band, the performance customers can use, rises slowly from left to right. Its top edge is the most demanding customers, its bottom edge the least demanding customers, and a dashed line through the middle the mainstream customers. A steep dark line, the incumbent's sustaining improvements, starts inside the band, crosses its top edge, and keeps rising above it; a double-headed arrow between that line and the top of the band is labeled overshoot. Two blue lines show the entrant's product. One starts on the bottom edge of the band, labeled low-end foothold, overserved customers. The other, dashed, starts below the band, labeled new-market foothold, nonconsumers. Both rise more steeply than the band and cross the mainstream line, and each crossing is marked with a circle, labeled good enough for mainstream customers." width="100%"}
+
+**What disruption is not.** By 2015, Christensen and his coauthors found that "disruptive" had come
+to mean any newcomer that changes how an industry works, and they argued that this usage is too
+broad [@christensen2015disruptive]. By their test, Uber is not a disruptive innovation: it launched
+in San Francisco, a well-served taxi market, to people who already hired rides, with a service
+rarely described as worse than a taxi's. That is neither foothold. Netflix did follow a disruptive
+path. Its 1997 mail-order DVDs, which took days to arrive, did not appeal to most of Blockbuster's
+customers, who rented new releases on impulse, so Blockbuster had little reason to respond. Later,
+streaming let Netflix offer those mainstream customers a wider selection at a low price, and
+Blockbuster did not respond in time.
+
+Success is not part of the definition: many entrants follow a disruptive path and still fail. And
+entering head-on is harder. In Christensen's study of the disk
+drive industry, only 6% of entrants that attacked incumbents with sustaining innovations succeeded
+[@christensen2015disruptive].
+
+**What it means for you.** For a product team, look at a low-end or new-market entrant on the value
+stick. Its first customers' willingness to pay is low, because the product is worse on the usual
+measure, so it creates value only if its cost is lower still. Building with coding agents lowers
+the cost of making a simple product, and the customers an incumbent ignores (a small group with a
+niche workflow, people priced out of the existing options) are the footholds the model describes.
+When an incumbent adds AI features for the customers it already has, that is sustaining
+innovation, and the model predicts the incumbent will usually win that contest. A new product that
+tries to be a slightly better version of an incumbent's product, for the incumbent's own
+customers, is in the 6% case.
+
+For a consultant, the client is often the incumbent. The model gives you a specific question to
+ask: which of the client's customers are overserved, and who is not buying at all? A competitor
+that looks too small or too low-quality to matter, selling to customers the client does not want,
+is the pattern the model warns about. The model also explains why the client may be slow to
+respond, which is the same reason counter-positioning works as a moat: responding does not pay for
+the business the client already runs. The model says little about how to win the foothold itself,
+beyond avoiding head-on competition with better-funded incumbents.
+
+## A test worth remembering: DHM
+
+Gibson Biddle, who led product at Netflix, offers a compact test for a product strategy: **DHM**
+[@biddle2018]. Does it **D**elight customers, in **H**ard-to-copy, **M**argin-enhancing ways? All
+three at once:
+
+- **Delight**: customers love it; tolerating it does not count.
+- **Hard to copy**: there is a moat, so the delight lasts.
+- **Margin-enhancing**: it improves the business's margins, beyond adding volume.
+
+DHM restates three earlier sections in one line. Delight is value created. Hard to copy is the
+moat. Margin-enhancing is value captured. A product can delight and still lose (easily copied), or
+be defensible and still lose (nobody cares). The test works on a client recommendation as well as
+on a feature: a recommendation to add a service that customers like, that competitors can copy in
+a quarter, and that adds cost without raising price fails two of the three.
+
+## Finish the strategy
+
+Teams often go with the first strategy that comes to mind, and cheap building makes that easier.
+Joshua Gans, Erin Scott, and Scott Stern advise writing down more than one strategy that could
+work before choosing [@gans2018strategy]. They also warn that a strategy with no path to action is
+unfinished. Their example is a telecommunications company that chose to move from large clients to
+midmarket ones, which meant salespeople had to start turning down new business from large clients.
+The salespeople understood the reasoning, but their skills, incentives, and habits had not changed,
+so they went back to their old ways. A consulting recommendation fails the same way when it stops at
+the slide. Turn the strategy into near-term actions someone will take next week.
+
+## Business models: how value reaches the firm
+
+A strategy says where you will play and how you will win. A **business model** says how the whole
+thing works as a business: the firm creates value for a specific customer, delivers it through some
+channel, and captures part of that value as revenue, at a cost lower than what it captures. In
+value-stick terms, the business model is the firm's plan for making the stick tall and capturing a
+share of it.
+
+Consultants map a client's business model to find where it is breaking. Product managers write one
+down to find the assumptions they did not know they were making. For an AI product it also answers
+a question that traditional software rarely had to ask: does each additional user cost you more
+than they bring in? (The arithmetic for that question, unit economics and break-even, is in Chapter
+7, Estimation and business math.)
+
+### The Business Model Canvas
+
+The Business Model Canvas is a one-page tool for describing, designing, and questioning a business
+model. Alexander Osterwalder created it [@osterwalder2010business]. Jeff Dyer refined it by
+splitting the central value proposition into two parts: the **jobs to be done** (what customers are
+hiring the product to do, covered in Chapter 4, Discovery) and the **customer value proposition**
+(the specific solution the firm provides). That gives the ten-block canvas this book uses.
+
+![The ten-block Business Model Canvas, with the center split into Jobs-To-Be-Done and the Customer Value Proposition.](../images/ch03/business-model-canvas.png){fig-alt="A Business Model Canvas grid with ten blocks and guiding questions: Key Partners, Key Activities, Key Resources, Jobs-To-Be-Done, Solution Customer Value Proposition, Customer Relationships, Channels, Customer Segments, Cost Structure, and Revenue Streams."}
+
+Read the canvas as two halves joined in the middle:
+
+| Part | Blocks | Question it answers |
+|---|---|---|
+| **The customer side** (right) | Customer segments, channels, customer relationships, revenue streams | Who pays, how they find you, how you keep them, what they pay |
+| **The center** | Jobs to be done, customer value proposition | What job they hire you for, and what you offer to do it |
+| **The operations side** (left) | Key activities, key resources, key partners, cost structure | What you must do and have to deliver it, and what that costs |
+
+The right side is the top of the value stick (willingness to pay and price). The left side is the
+bottom (cost and willingness to sell). Key partners are suppliers.
+
+**How the blocks combine.** Each choice forces others. Choose a self-serve channel (customers find
+you, sign up, and pay on their own) and your customer relationship must be automated, which means
+onboarding, the first steps a new user takes, has to work without you. Choose a subscription
+revenue stream and retention becomes what matters most, because revenue continues only while
+people stay. Make a model call (a request your app sends to an AI model, which you pay for each
+time) your core activity and every use of the product adds to your cost structure. A canvas where
+the blocks contradict each other describes a model that cannot work, however good each block looks
+alone. Example: a $3-a-month price with a sales-led channel, where you win each customer through a
+call or meeting, costs more in your time per customer than the customer pays.
+
+The same reasoning finds problems in a client's business. If the bakery chain adds catering for
+offices (a new customer segment), the canvas shows what else has to change: a channel that reaches
+office managers, a relationship built on repeat orders, delivery as a key activity, and a cost
+structure that now includes vans and drivers. A recommendation to "add catering" that does not
+account for those blocks is incomplete.
+
+**Every block is a hypothesis.** Filling in the canvas does not make anything true. Mark each entry
+as *evidence* (an interview, a payment, usage logs, the client's financial statements) or *guess*.
+The guesses that would make the whole model fail if wrong are the ones to test next. Chapter 5,
+Structure the problem, calls this the riskiest assumption.
+
+### Revenue models: how money comes in
+
+**The model:** a revenue model is the rule that turns use into money. Each one works only if
+something specific is true about the customer and the firm's costs.
+
+| Revenue model | How the firm gets paid | Must be true | For an AI product |
+|---|---|---|---|
+| Subscription | A fixed price per month or year | People need it repeatedly | Heavy users can cost more than they pay; include a monthly usage limit |
+| Usage-based | Per action, or per prepaid credit spent on actions | Use maps to value | Price tracks your model cost |
+| Freemium | Free tier, paid upgrade | Free users are cheap and some convert | Free users still run up model cost; cap the free tier |
+| One-time purchase | Pay once | The job is done once | Ongoing AI calls are not covered by a one-time price |
+| Advertising | Advertisers pay for attention | Very large audience | Rarely fits a new product |
+| Commission | A share of each transaction | The firm sits between buyer and seller | Cost scales with transactions, not with tokens (the units of text a model reads and writes, which set its price) |
+
+Consulting firms have revenue models too, and a builder consultant should know them because they
+decide who carries the risk that the problem does not go away:
+
+| Fee model | How the firm gets paid | Who carries the risk |
+|---|---|---|
+| Time and materials | Hours worked at agreed rates, plus expenses | Mostly the client: more hours cost more |
+| Fixed fee | One price for a defined scope | Mostly the firm: if the work takes longer, the firm absorbs it |
+| Retainer | A recurring fee for ongoing access | Shared: the client pays whether or not it uses the time |
+| Outcome-based or at-risk | Part or all of the fee depends on results | Mostly the firm: it is paid in full only if the problem goes away |
+
+More firms are moving toward the last row (Chapter 1, Make problems go away). Under an
+outcome-based fee, the firm's share of the value depends directly on how much
+value the client captures.
+
+Pricing itself, the number, is covered in Chapter 7, Estimation and business math. The short
+version: price from the value delivered, not from asking customers to invent a number, and check
+the floor set by your cost to serve.
+
+## Understanding human nature: to serve users or to exploit them
+
+To build something people use, you have to understand how people actually decide. Jonathan Haidt
+describes the mind as a small rider on a large elephant [@haidt2006happiness]. The rider is
+conscious reasoning. The elephant is emotion and habit: automatic, strong, and usually the one that
+decides where the two go. Daniel Kahneman draws the same split as a fast, automatic System 1 and a
+slow, deliberate System 2 [@kahneman2011thinking]. (The picture simplifies: the two are not
+separate parts of the brain, and the rider can train the elephant over time.) People also rely on
+mental shortcuts, accept defaults, and fall into habit loops. That knowledge is what makes a
+product feel easy and worth returning to, and what makes a client's change program stick or fail.
+
+![The rider (deliberate reasoning) can steer only when the elephant (emotion and intuition) is willing; when the two disagree, the elephant usually takes its own route. A product or a recommendation has to work for both, and the same understanding can be turned against the elephant. Adapted from Jonathan Haidt, *The Happiness Hypothesis* [@haidt2006happiness].](../images/ch03/ch03-rider-elephant.svg){#fig-ch03-rider-elephant fig-alt="A line drawing of a large elephant walking to the right with a small rider on its back holding the reins. The rider is labeled deliberate reasoning; the elephant is labeled emotion and intuition. Ahead of them the path forks. A dashed branch rising to the upper right is labeled route the rider chooses; a solid branch straight ahead is labeled route the elephant takes, and the elephant is walking onto the straight branch." width="100%"}
+
+It is also what makes a product manipulative. The same understanding of human defaults that lets
+you remove friction lets you engineer compulsion. That is why the knowledge comes with a
+responsibility, and the responsibility is the same whether you build the product or recommend it
+to a client.
+
+Research on moral foundations finds a handful of intuitions that recur across cultures: care
+versus harm, fairness versus cheating, loyalty, authority, sanctity, and liberty
+[@haidt2012righteous]. The practical point: users and customers notice when a product treats them
+unfairly, wastes their time, or degrades them, even when they cannot name why, and building against
+those intuitions costs their trust.
+
+### Hooked: engagement or exploitation
+
+Habit-forming products run a loop: a trigger, an action, a variable reward (one that changes
+unpredictably each time, like new posts in a feed), and an investment (something the user puts in,
+such as data or followers, that brings them back) [@eyal2014hooked]. The mechanics are neutral. A
+fitness app and a slot machine use the same loop. The difference is in the aim.
+
+The test is simple: **would your user, in a calm and reflective moment, be glad you designed it
+this way?** A habit that helps someone do what they already want to do benefits them. A habit
+engineered to override their judgment and consume time they never meant to give is a harm, however
+good the retention numbers look. This is where engagement metrics (Chapter 13, Get it used, covers
+measurement) can mislead: engagement a user would disown on reflection is extraction, and it should
+not be counted as success. A consultant recommending a client's growth tactics should apply the
+same test to the client's customers.
+
+The same applies to algorithms. When a product recommends, ranks, or personalizes, it shapes what
+people see, want, and believe. An algorithm optimized only for engagement can learn that outrage,
+anxiety, and compulsion produce engagement. If you build one, you are responsible for what it
+amplifies.
+
+## Aiming well: virtue and the golden mean
+
+If the aim is a question of values, it helps to be precise about what a good aim looks like.
+Aristotle gave the most influential answer [@aristotlenicomachean]. A virtue, he argued, is a
+**settled disposition to choose well**, distinct from a feeling or a one-time act, and it lies in a
+**mean between two vices**: one of excess and one of deficiency. Courage is the mean between
+cowardice and recklessness. Generosity is the mean between stinginess and waste. His formal
+definition: virtue is "a state concerned with choice, lying in a mean relative to us, this being
+determined by reason." The vices are the two ways of missing.
+
+That structure maps onto a working table of virtues, each flanked by the vice of too little and the
+vice of too much:
+
+| Deficiency (too little) | Virtue (the mean) | Excess (too much) | Category |
+|---|---|---|---|
+| Corrupt | Honest | Legalistic | Integrity |
+| Foolish | Discerning | Judgmental | Discernment |
+| Selfish | Loving | Enabling | Love / Care |
+| Self-abasing | Humble | Prideful | Self-regard |
+| Slothful | Diligent | Overworked | Work / Industry |
+| Self-indulgent | Temperate | Austere | Pleasure / Appetite |
+| Cowardly | Courageous | Foolhardy | Courage |
+| Stingy | Generous | Wasteful | Generosity |
+| Cynical | Trusting | Naive | Trust |
+| Halting | Decisive | Impulsive | Action / Initiative |
+| Deceptive | Truthful | Blunt | Honesty about Self |
+| Cold | Friendly | Ingratiating | Sociability |
+| Short-tempered | Patient | Indifferent | Anger / Emotion |
+
+Two points follow for a builder consultant. First, **many product and client decisions aim at a mean
+instead of a maximum.** More engagement is not always better; the virtue in engagement design is
+temperance, the mean between exploitation and neglect. Persuasion is a mean between manipulation
+and passivity. Honest marketing is a mean between deception and tactless bluntness. Advice to a
+client is a mean between telling them only what they want to hear and delivering hard news with no
+regard for whether they can act on it. When you find yourself maximizing a single quantity, ask
+which vice of excess you are approaching.
+
+Second, we become what we repeatedly do. "Excellence," in Will Durant's well-known summary of
+Aristotle, "is not an act, but a habit" [@durant1926philosophy]. A product that shapes a habit is
+shaping its users' character, a little, in one direction or another. Aim the habits your product builds at something the user, on reflection, would choose to
+become.
+
+### A directional test
+
+For the needs a product or a recommendation touches, ask:
+
+- **Agency.** Does it expand what people can do and choose, or does it narrow them without their
+  noticing?
+- **Becoming.** Does it help them grow and become more capable, or keep them dependent?
+- **Connection.** Does it strengthen real relationships, or replace them with weaker substitutes?
+
+Not every product touches all three. The question is directional: for the needs you do touch, are
+you on the right side of them?
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| **Client / customer and user** | Who the work is for. A consultant's client is the company paying for advice; a product's customer pays and its user uses it (often the same person). |
+| **Idea trap** | Falling in love with a solution before understanding the problem |
+| **Problem statement** | A person or organization, a situation, and what goes wrong for them today, with no solution named |
+| **Stranger test** | Would someone who has never heard your idea recognize the problem from their own life or business? |
+| **Kernel** (Rumelt) | Diagnosis, guiding policy, and coherent actions: the core of a good strategy, and the shape of a good recommendation |
+| **Operating imperative** (Martin) | Something you must do to keep up, which will not set you apart |
+| **Where to play / how to win** | The market you choose to compete in, and your source of advantage there |
+| **Value created** | Willingness to pay minus willingness to sell: the value the customer, the firm, and the suppliers create together |
+| **Value captured** | Each party's share of the value created, divided by price and cost |
+| **Willingness to pay** | The most a customer would pay before walking away |
+| **Willingness to sell** | The least a supplier would accept to provide what the firm needs |
+| **Value stick** | The diagram of value created and how price and cost divide it among the three parties |
+| **Five forces** | Rivalry, new entrants, substitutes, buyer power, supplier power: a reading of how much of the value an industry lets a firm capture |
+| **Red ocean / blue ocean** | A crowded market with known rivals / uncontested space a firm creates |
+| **Value innovation** | Raising willingness to pay and lowering cost at the same time |
+| **Moat** | A source of advantage that lasts, such as network effects or switching costs |
+| **Incumbent / entrant** | The established leader in a market / a newcomer, usually smaller |
+| **Sustaining innovation** | An improvement that makes a product better for the incumbent's existing customers |
+| **Low-end / new-market foothold** | An entrant's start with overserved customers / with people who bought nothing before |
+| **Disruptive innovation** | The path an entrant follows from a foothold to the incumbent's mainstream customers |
+| **DHM** | Delight customers in hard-to-copy, margin-enhancing ways |
+| **Business model** | How a firm creates value for a customer, delivers it, and captures part of it at a cost lower than what it captures |
+| **Business Model Canvas** | A one-page, ten-block description of a business model |
+| **Revenue model / fee model** | The rule that turns use into money; in consulting, how the firm charges the client (time and materials, fixed fee, retainer, outcome-based) |
+| **Engagement / product cycle** | The unit of work: a consulting project for a client / a cycle of discovering, building, and shipping a product |
+
+## Practice
+
+1. **Consulting: reframe the request.** A mid-sized furniture retailer asks your team to "build a
+   recommendation engine for the website." Write the request as a problem statement that passes
+   the stranger test. List three questions you would ask the client before agreeing to build
+   anything, and two answers other than a recommendation engine that could make the problem go
+   away.
+
+2. **Product: draw the stick.** Pick a product you use weekly (a smoothie shop's ordering app, a
+   study tool, a ride service). Sketch its value stick with illustrative numbers: your willingness
+   to pay, the price, the firm's cost per customer, and the suppliers' willingness to sell. Name
+   one change that would create value and one that would only shift it. Then apply the five forces:
+   which force most limits what the firm can capture?
+
+3. **Disruption, both sides.** Choose an industry with a clear incumbent. As the incumbent's
+   consultant, name which customers it overserves and who does not buy at all. As a product manager
+   at an entrant, write the first product you would build for one of those footholds and say what
+   would have to improve for it to reach mainstream customers.
+
+4. **With a coding agent: attack the strategy.** Write a one-page strategy for your product or a
+   client: the problem (passing the stranger test), the diagnosis, at least two options you
+   considered, where to play, how to win, the moat, who captures what share of the value created,
+   what you will not do, and two or three next actions. Save it as `strategy.md` and open your
+   coding agent in that folder. Do not ask "is this a good strategy?", because models tend to agree
+   with you. Use a prompt like this:
+
+    ```
+    Read strategy.md. Do not tell me whether it is good. Attack it:
+    1. Run Roger Martin's opposite test on each choice. Flag any choice whose
+       opposite no one would pick.
+    2. Where is the moat weakest? What would a competitor with the same AI tools
+       build in two weeks to take my first customers?
+    3. Draw the value stick in words: who creates value here, who captures it,
+       and which of my numbers are guesses.
+    4. Fill in a ten-block Business Model Canvas from the document, and mark each
+       block EVIDENCE or GUESS. Do not invent evidence: if the document says
+       nothing, write GUESS.
+    5. Name two blocks that contradict each other, if any.
+    Save your answer to strategy-attack.md.
+    ```
+
+    Read the output and mark each criticism as correct, wrong, or "need to check." For each
+    "need to check," name the evidence that would settle it.
+
+5. **Aim well.** For a product or a client growth plan you know, apply the reflection test and the
+   directional test (agency, becoming, connection). Name one design choice or recommendation that
+   would raise an engagement or revenue number while failing the reflection test, and one
+   alternative that would pass it.
+
+## Key ideas
+
+- A real problem exists without your product or recommendation. State it so a stranger would
+  recognize it, and treat a client's or founder's chosen solution as a hypothesis.
+- A strategy has a kernel: a diagnosis, a guiding policy that rules things out, and coherent
+  actions. A good consulting recommendation has the same shape; a goal or a wish list is not a
+  strategy.
+- The customer, the firm, and the suppliers create value together: willingness to pay minus
+  willingness to sell. Price and cost divide it into what each of the three captures. Creating
+  value is necessary and not sufficient.
+- The five forces read how much of the value an industry lets a firm capture. A blue ocean makes the
+  stick taller; a moat keeps the margin from being competed away.
+- Disruption is a path over time, from a low-end or new-market foothold to the mainstream. A
+  slightly better product for the incumbent's own customers is the hardest place to start.
+- DHM combines the tests in one line: delight customers (create value) in hard-to-copy (moat),
+  margin-enhancing (capture) ways.
+- A business model shows how value reaches the firm. The canvas's blocks constrain each other, every
+  block is a hypothesis, and the revenue model (or a consultancy's fee model) decides who carries
+  the risk.
+- Understanding human nature can serve people or exploit them. Ask whether the user, on reflection,
+  would be glad you built it that way.

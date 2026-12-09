@@ -1,5 +1,652 @@
 # Synthesis and answer first
 
-::: {.callout-note}
-Draft in progress.
+Good analysis can leave a problem exactly where it was. The numbers are right, the charts are
+clean, and the reader finishes the deck still unsure what to do. A client cannot act on a
+recommendation they cannot find, and a product team cannot decide on a finding nobody has turned
+into a decision. This chapter is about the last two steps of the problem-solving process:
+**synthesize** (work out what the evidence means and what to do about it) and **communicate** (put
+that answer where the reader sees it first, then prove it).
+
+The consulting name for the method is the **Pyramid Principle**: lead with the answer, then the
+reasons, then the evidence. Product teams use the same discipline under other names, such as the
+narrative memo, the product brief, and the sprint demo, but they have no common name for the
+method itself. This chapter uses the consulting name and shows both kinds of work.
+
+In the seven-step loop from Chapter 1, Make problems go away, synthesis is the **Frame** and
+**Draft** steps for a deliverable. You decide what the answer is and write the titles that state
+it. A coding agent can then build the slides, the memo, or the demo script, and it does that part
+fast. It cannot decide what the evidence means, and when you ask it to, it produces a plausible
+summary that answers no one's question. The chapter ends with storytelling and the demo, because
+for a builder consultant the strongest evidence for a recommendation is often the working thing
+itself.
+
+::: {.callout-note title="The two examples in this chapter"}
+**Hearth Bakery** is a regional bakery chain with 24 stores. Its catering business (pastry and
+sandwich trays for offices and events) has stopped growing, and the owners hired a team to find
+out why. **QuizMe** is a student-built app that turns a student's lecture notes into a practice
+quiz, for \$4 a month. Both are invented for teaching, and every number in them is illustrative.
 :::
+
+## Synthesis: from findings to a recommendation
+
+Analysis produces findings. Synthesis turns them into an answer to the question the work was
+hired to answer. The difference is easy to state and easy to miss in practice:
+
+| Summary | Synthesis |
+|:--------|:----------|
+| "We found X, Y, and Z" | "X, Y, and Z mean you should do A" |
+| Lists facts | Draws a conclusion |
+| Describes what happened | Recommends what to do |
+| Could be written by anyone who read the data | Requires a judgment the writer is willing to defend |
+
+A deck that summarizes reports the team's activity: what was analyzed, what was found, in the
+order it was found. The reader is left to do the synthesis, which is the work they paid for.
+
+### The "so what" ladder
+
+The question that turns a finding into an answer is "so what?" Ask it of every finding until you
+reach something the reader can do. The rungs:
+
+1. **Data.** What is true. "Catering revenue was flat last year while store revenue grew."
+2. **Insight.** Why it is true. "Catering orders arrive by phone, email, and a web form at 24
+   different stores, and about a third of web-form requests got no reply within a day."
+3. **Implication.** Why it matters. "Hearth is losing orders it already had, from customers who
+   came to it, before any competitor is involved."
+4. **Recommendation.** What to do. "Route every catering order to one central desk with one order
+   tool, and send each store its orders for the next day every morning."
+
+Stopping at rung one or two is the most common failure. "Revenue is flat" is a fact the client
+already knew. "You are losing orders you already had, and here is how to stop" is a reason to have
+hired someone.
+
+The product version climbs the same ladder. The QuizMe team's analytics show that half of new
+signups never reach a first quiz (data). Watching five new users shows that the first screen asks
+for a course code, which most students do not know when they first open the app (insight). The
+product is losing the users it worked hardest to acquire, at the first step (implication). Cut the
+course code from signup and ask for it later, after the first quiz (recommendation).
+
+### Working the findings into an answer
+
+A real fact base holds dozens of findings, and they do not arrive sorted. Four moves help:
+
+- **Group by what the finding means for the decision.** "Interview
+  findings" and "data findings" are sources. "Reasons orders are lost" and "reasons customers
+  reorder" are meanings.
+- **Look for the pattern that explains several findings at once.** Three store managers complain
+  about catering, phone orders get written on paper, and web-form replies are slow: one cause (no
+  one owns catering intake) explains all three.
+- **Take contradictions seriously.** If the data says customers reorder often and interviews say
+  they are unhappy, either one source is wrong or both are true for different customers. Resolve it
+  or say plainly that it is unresolved.
+- **Say where the evidence is thin.** A recommendation that names its weakest support is more
+  credible than one that claims certainty. "We are confident about the lost web orders; the phone
+  loss is an estimate from two stores" tells the client what to trust.
+
+Synthesis connects back to the structure you built at the start. In Chapter 5, Structure the
+problem, you broke the key question into an issue tree and stated a Day-1 hypothesis. Synthesis
+answers that tree from its leaves back to its root. If the evidence contradicts the hypothesis, the
+answer changes. The tree is still the frame for saying what changed and why.
+
+### Synthesis with a coding agent
+
+An agent is good at the mechanical parts of synthesis: tagging two hundred interview quotes by
+theme, counting how often each theme appears, finding the quotes that support or contradict a
+claim. It is poor at the judgment, because it does not know which findings would change the
+client's decision. If you ask it "what are the key insights?" it will produce a balanced list of
+themes, which is a summary.
+
+Write the synthesis yourself, then use the agent to attack it:
+
+```
+Here is my one-sentence recommendation and the three reasons behind it.
+Here are the interview notes and the order data.
+For each reason, list the evidence that supports it and any evidence
+that contradicts it, with the source. Then tell me which reason is the
+weakest and what a skeptical client would ask about it.
+Do not rewrite my recommendation.
+```
+
+## The Pyramid Principle
+
+Barbara Minto developed the Pyramid Principle at McKinsey and published it as a book
+[@minto1978pyramid]. Its core instruction is to **lead with the answer, then support it**. State
+the recommendation first. Below it, group the reasons that support it. Below each reason, put the
+evidence.
+
+```
+                 The answer
+     (route all catering orders to one desk)
+                     |
+     +---------------+---------------+
+     |               |               |
+  Reason 1        Reason 2        Reason 3
+  Orders are      Customers who   One desk costs
+  lost today      get a fast      less than the
+                  reply reorder   orders it saves
+     |               |               |
+  Evidence        Evidence        Evidence
+```
+
+Every audience brings two questions to a recommendation:
+
+1. **"What do you think I should do?"** The answer, in one sentence.
+2. **"Why should I believe you?"** A few reasons, each backed by evidence.
+
+A pyramid answers both, in that order. A deck that walks through the analysis in the order the
+team did it answers neither until the last slide, and executives are often called away before the
+last slide.
+
+Minto gives three rules for a sound pyramid:
+
+- **A point at any level summarizes the points below it.** If the three reasons are true, the
+  answer follows. If it does not follow, a reason is missing.
+- **Points in a group are the same kind of idea.** Three reasons, or three steps, or three
+  segments. A group that mixes a reason, a risk, and a next step is not a group.
+- **Points in a group are in a logical order**: by time, by structure, or by importance.
+
+The groups should also be MECE (mutually exclusive, collectively exhaustive), which Chapter 5,
+Structure the problem, covers. Overlapping reasons count the same evidence twice; a gap leaves an
+objection unanswered.
+
+### Think bottom up, present top down
+
+Minto's rule is that you think from the bottom of the pyramid up and present from the top down.
+Drawn as one figure, the two halves form an hourglass that meets at the answer:
+
+```
+   ANALYZING                              what you do before the meeting
+   \  evidence   evidence   evidence  /   1. Gather evidence
+    \       reasons      reasons     /    2. Reason over the evidence
+     \             ANSWER           /     3. Synthesize into an answer
+      \____________________________/
+       ----------------------------       the meeting starts here
+      /            ANSWER           \     1. Lead with the answer
+     /      reasons      reasons     \    2. Give the reasons
+    /  evidence   evidence   evidence \   3. Back each with evidence
+   PRESENTING                             what the audience sees
+```
+
+The top half is the issue tree worked from its leaves to its root. The bottom half is the same
+tree, answered and turned upright. The most common mistake is to present the top half: walking the
+audience through the evidence in the order you found it before revealing the answer.
+
+You run the hourglass more than once. On day one you run it fast, on thin evidence, to get a
+hypothesis and a ghost deck (Chapter 5). Each later pass adds evidence and may change the answer.
+The final pass is the one the client or the stakeholder review sees.
+
+### Answer first outside of decks
+
+The pyramid applies to anything someone reads to make a decision:
+
+- **An email or chat message.** The first sentence is the answer or the ask. "We recommend one
+  catering desk; can we have 30 minutes Thursday to walk your operations lead through it?" The
+  background comes after, for anyone who wants it.
+- **A status update.** What is done, what is at risk, what you need. Chapter 6, Own the work,
+  covers updates in detail.
+- **A product memo or PRD.** Amazon's teams write narrative memos and a press-release-style
+  "PR/FAQ" before building, which force the writer to state the customer benefit first. A PRD
+  (Chapter 10, Design) opens with the problem and the objective for the same reason.
+- **A case interview.** Interviewers expect you to state a recommendation at the end of a case,
+  then the reasons, then the risks and next steps. The structure is the same pyramid.
+
+## SCQA: the storyline
+
+A pyramid says what to argue. A storyline says how to open, so the audience is ready to hear the
+answer. Consultants call it the **storyline**; product teams call it the **narrative**. Minto's
+standard opening has four parts, known as SCQA:
+
+- **Situation.** What the audience already knows and agrees with.
+- **Complication.** What changed, or the tension that makes the situation a problem.
+- **Question.** What the audience now needs to decide. Often implied, not said.
+- **Answer.** The recommendation, which is the top of the pyramid.
+
+Kurt Vonnegut graphed stories as a main character's fortunes over time and found that a few shapes
+recur [@vonnegut2005man]. In the shape he called "man in hole," things are fine, trouble arrives,
+and the character climbs out better off than before. SCQA follows that shape. Keep the situation
+and the complication short; they exist to set up the answer, and most of the deck belongs to the
+answer and its support.
+
+**Hearth Bakery, in four sentences:**
+
+- *Situation:* Catering is Hearth's highest-margin business, and demand for office catering in its
+  markets is growing.
+- *Complication:* Hearth's catering revenue was flat last year, and about a third of web-form
+  requests got no reply within a day.
+- *Question:* (implied) How does Hearth capture the catering demand it already has?
+- *Answer:* Route every catering order to one central desk with one order tool, and send each store
+  its orders every morning.
+
+**QuizMe, in a stakeholder update:**
+
+- *Situation:* Students who take a first quiz come back the next week at a good rate.
+- *Complication:* Half of new signups never take a first quiz; most stop at the course-code screen.
+- *Question:* (implied) How do we get more signups to a first quiz?
+- *Answer:* Remove the course code from signup and ask for it after the first quiz. We will ship it
+  this week and report the change in first-quiz rate.
+
+If you cannot write your storyline in four sentences, the synthesis is not done. Go back up the
+"so what" ladder before you build anything.
+
+## Action titles
+
+The most practical rule in this chapter: **every slide title is one plain sentence that states
+the slide's point.** Consultants call these **action titles**. A reader should learn the
+conclusion from the title alone, and the rest of the slide should prove it.
+
+| Topic title | Action title |
+|:-----------|:-------------|
+| Catering overview | Catering revenue was flat last year while store sales grew 6 percent |
+| Web form analysis | About a third of web-form requests got no reply within a day |
+| Customer interviews | Office managers reorder from the caterer that answers first |
+| Options | One central desk handles every order for less than the orders it would save |
+| Next steps | A 60-day pilot in the eight Salt Lake stores would test the desk before a full rollout |
+
+Three habits keep action titles plain:
+
+- **A full sentence with a verb.** "Web form analysis" names a topic. "About a third of requests
+  got no reply" states a finding.
+- **One point per title.** If a title needs a semicolon or a "Label: phrase" construction ("Web
+  form: slow replies; lost orders"), it is two slides or an unfinished thought. Write the one
+  sentence the slide proves.
+- **Numbers where you have them.** "Significant growth" asks the reader to trust you. "6 percent
+  growth" lets them check.
+
+### Horizontal and vertical logic
+
+Two tests check a deck built from action titles:
+
+- **Horizontal logic.** Read only the titles, in order, and you get the whole argument. Paste the
+  titles into a document. If they read as a memo that makes the case, the storyline works. If
+  one title does not follow from the one before it, the deck has a gap.
+- **Vertical logic.** Everything on a slide supports its title, and nothing else is there. Nothing
+  in the title goes unproven by the body, and nothing in the body fails to serve the title.
+
+### The parts of a slide
+
+| Part | Its job |
+|:-----|:-----|
+| Action title | The conclusion, as one full sentence |
+| Subtitle or chart label | What the chart measures, and in what units |
+| Body | The evidence that proves the title, usually one chart |
+| Source line | Where the numbers came from, so a reader can check them |
+
+A number without a source reads as an opinion [@kampmann2025bcg; @stigzelius2023consultants]. The
+source line is also how your own team catches mistakes: if you cannot write the source, you do not
+yet know where the number came from.
+
+One more test is a squint: look at the slide from across the room. The title and the one thing the
+chart emphasizes should be the two things you can still see. Chapter 10, Design, uses the same test
+on a software screen, because a slide and a screen have the same problem: the reader looks at
+whatever stands out, so the important thing has to stand out.
+
+## From ghost deck to final deck
+
+A **ghost deck** is the deck written before the analysis is done: the action titles you expect to
+prove, on otherwise empty slides, with a note on each about the chart or evidence that would prove
+it. Product teams make the same thing as a PRD draft or a mockup of the end result. Chapter 5,
+Structure the problem, introduced it as a way to find what is missing early.
+
+As the analysis comes in, the ghost deck turns into the final deck. Three things happen to titles
+along the way:
+
+1. **Confirmed.** The evidence supports the title. Fill in the chart and sharpen the number.
+2. **Changed.** The evidence says something different. Rewrite the title to say what the evidence
+   says, and check whether the titles after it still follow.
+3. **Dropped.** The evidence is thin or the point does not affect the decision. Cut the slide or
+   move it to the appendix.
+
+When the evidence contradicts a title, rewrite the title. Searching for a chart that seems to
+support the old title is the failure to avoid. A ghost deck is a hypothesis about the answer. Treat it as one.
+
+### The one-page version
+
+Before a long deck, write the answer on one page. A one-page company diagnostic is a good format
+when you are starting with a client or a market you do not yet know:
+
+1. **Overview.** What the company does and where it stands in its market, in two or three
+   sentences.
+2. **Financial health.** The few numbers that matter, with three-year trends.
+3. **Strategic position.** Where it is strong and where it is exposed.
+4. **Key challenges.** Two or three issues, each with why it matters.
+5. **Initial hypothesis.** The one area where the work could create the most value, and what you
+   would investigate first.
+
+The product equivalent is a one-page brief: the user, the problem, the evidence it is real, the
+proposed solution, and how you will know it worked. Both force the synthesis. A page has no room
+for findings that do not lead anywhere.
+
+### Read decks and presentation decks
+
+| Read deck | Presentation deck |
+|:----------|:------------------|
+| Sent ahead or left behind | Narrated live |
+| Must make sense with no one there to explain it | One idea per slide |
+| Full-sentence titles, explanations, sources, appendix | Fewer words, larger type; the detail is in what you say |
+
+Many slides that fail in a meeting are read-deck slides being presented: dense text the speaker
+then reads aloud. Build the read deck first, because it forces the full argument, then cut it down
+for the room.
+
+### Know, feel, do
+
+Before building a deck, decide three things about its audience [@vardrup2023accelerate]:
+
+- **Know.** What should they understand when you finish?
+- **Feel.** Urgency? Confidence in the plan? Concern about doing nothing?
+- **Do.** What exactly should they do next, and by when?
+
+Less experienced presenters plan only what the audience should know. The "do" line is the one to
+write first, because it is the reason for the meeting. Who else needs to agree before the meeting,
+and how to bring them along, is the subject of Chapter 13, Get it used.
+
+## Building the deck with a coding agent
+
+A coding agent can write a slide deck as a file: a PowerPoint file built with a script, a PDF, or
+an HTML page. It can render each slide as an image so it, and you, can see the result. That makes
+the deck one more deliverable that goes through the seven-step loop from Chapter 1.
+
+![One ten-slide recommendation deck, built from interviews and analysis, before coding agents and with one. With an agent, the person still frames the question and writes the action titles; the agent builds the slides; steps 3 to 5 repeat until the deck is right; and the person checks the numbers and owns the final version. The hours are illustrative. Waiting time is not shown.](../images/one-project-timeline-slide-deck.svg){#fig-deck-timeline fig-alt="A timeline comparing one ten-slide recommendation deck made two ways. Before coding agents, about 48 hours start to finish and about 30 of your hours: you write the storyline, build the slides by hand, tie out the numbers, and wait a day for the manager's feedback. With a coding agent and tight loops, about 24 hours start to finish and about 19 of your hours, with 11 hours freed for net new analyses, new and more projects, or sleep and leisure. A third bar shows that teams often spend more hours than before, about 39, on net new analyses and more projects. Below, the seven-step loop: 1 Frame, you set the question, audience, expected answer, and what done looks like; 2 Draft, you write the action titles and ask for a critique; 3 Brief, you hand the agent the titles, notes, and template; 4 Build, the agent builds and renders every slide; 5 Review and redirect, you read every slide and send specific fixes, and steps 3 to 5 repeat; 6 Check, you recalculate a number on each chart by hand and ask whether each title follows from its chart; 7 Own it, you make final edits by hand and take it to your manager." width="100%"}
+
+Each step, for the Hearth deck:
+
+1. **Frame (you).** Write down the question, the audience (Hearth's two owners and its operations
+   lead), the answer you expect, and what done looks like: ten slides, answer on slide one, a
+   60-day pilot as the ask.
+2. **Draft (you).** Write the action titles yourself, in order, before any slide exists. This is
+   the synthesis, and it is the step you cannot hand off. Then ask for a critique:
+
+    ```
+    Read only these ten slide titles, in order. Which title does not
+    follow from the one before it? Which one states a topic instead of
+    a point? Which claim would the client's operations lead challenge
+    first? Do not rewrite them; tell me what is wrong.
+    ```
+
+3. **Brief (you).** Hand the agent the titles, the notes on which chart proves each, the data
+   files, and the firm's template.
+
+    ```
+    Build a ten-slide deck from titles.md, one slide per title, using
+    template.pptx. For each slide, build the chart named in the notes
+    from the data in data/, with a source line. Render every slide to
+    PNG so I can review them. Do not change any title.
+    ```
+
+4. **Build (agent).** The agent writes the slides and renders each one.
+5. **Review and redirect (you).** Read every slide. Send specific fixes ("slide 4: the chart shows
+   all 24 stores; show only the eight with web forms, sorted by reply time"). Steps 3 to 5 repeat
+   until the deck is right.
+6. **Check (you).** Recalculate at least one number on each chart by hand from the source data.
+   Ask of each slide: does the title follow from this chart? Would a skeptical client agree?
+   Chapter 8, Analysis with data, covers tie-outs.
+7. **Own it (you).** Make the last edits by hand and take the deck to your manager or the
+   stakeholder review. Your name is on it.
+
+The figure's hours are illustrative. The pattern behind them is what matters: the agent removes
+most of the hours spent building slides by hand, and none of the hours spent deciding what the
+slides say. Some of the freed hours go to more analysis or more projects, and teams often end up
+working as many hours as before, on more work.
+
+## Say it out loud: 30 seconds and 2 minutes
+
+Much of the communication that decides things is spoken: a hallway question from a partner, the
+first minute of a steering committee, a stakeholder who asks "so where are we?" The pyramid works
+the same way out loud.
+
+**The 30-second rule.** If you were interrupted after 30 seconds, would the listener know your
+main point? Structure every spoken update so the answer comes first.
+
+A **30-second recommendation** has three parts: the answer in one sentence, the one number that
+makes it credible, and the ask.
+
+> "We recommend sending every catering order to one central desk. About a third of web requests
+> get no reply within a day today, and those are customers who already chose you. We would like
+> to pilot the desk in the eight Salt Lake stores for 60 days."
+
+A **2-minute recommendation** adds the reasons:
+
+| Part | About | Hearth Bakery |
+|---|---|---|
+| Answer | 15 seconds | One central catering desk with one order tool |
+| Reason 1 | 30 seconds | Orders are lost today: slow web replies, paper phone orders |
+| Reason 2 | 30 seconds | Office managers reorder from whoever answers first |
+| Reason 3 | 30 seconds | The desk costs less than the orders it would recover |
+| Ask | 15 seconds | Approve a 60-day pilot; we report results at day 30 |
+
+Practice both versions out loud with a timer. Most people's first try at a 30-second version runs
+over a minute and puts the answer last.
+
+The same answer-first discipline applies to behavioral interview answers, where you are the
+recommendation and your experience is the evidence. The PARADE structure for those stories is in
+Chapter 14, Getting hired.
+
+## Storytelling: making people care
+
+The pyramid makes an argument easy to follow. It does not, by itself, make anyone care. A
+recommendation can be correct, clear, and ignored, because the audience never felt the problem. A
+product can lose to a worse one that is explained better. Storytelling is the skill of making the
+problem and the change real to the listener.
+
+### Decide what the story is for
+
+Before telling any story, answer three questions:
+
+- **Aim.** What are you trying to communicate, and to whom? Win a decision from a client, get a
+  user to try the product, recruit a teammate, persuade an interviewer.
+- **Approach.** Which story serves that aim? Pick one you have prepared, not one you invent in
+  the moment.
+- **Act.** Tell it, and watch how the audience responds.
+
+If you cannot say what a story is for, you are not ready to tell it.
+
+Skilled storytellers draw on stories they prepared in advance. Keep a running list of personal
+stories in a file: times you were lost, times you failed, a conflict you resolved, a moment
+something changed for you, a time you were sure and wrong. Aim for twenty. You will use them in
+interviews, pitches, and demos for the rest of your career.
+
+### The rider and the elephant
+
+![Every listener is a small rider (deliberate reasoning) on a large elephant (emotion and intuition). Facts move the rider; stakes, specifics, and feeling move the elephant. The rider can steer only where the elephant is willing to go. Adapted from Jonathan Haidt, *The Happiness Hypothesis* [@haidt2006happiness].](../images/ch09/ch03-rider-elephant.svg){#fig-rider-elephant fig-alt="A line drawing of a large elephant walking to the right with a small rider on its back holding the reins. The rider is labeled deliberate reasoning; the elephant is labeled emotion and intuition. Ahead of them the path forks. A dashed branch rising to the upper right is labeled route the rider chooses; a solid branch straight ahead is labeled route the elephant takes, and the elephant is walking onto the straight branch." width="90%"}
+
+Jonathan Haidt describes the mind as a rider on an elephant [@haidt2006happiness], and Chip and Dan
+Heath applied the image to change [@heath2010switch]. The rider is conscious reasoning; the elephant
+is emotion and intuition, and it is much larger. The pyramid persuades the rider. Stakes,
+specifics, and feeling move the elephant. A recommendation needs both. For Hearth, the rider hears
+"a third of web requests get no reply within a day." The elephant hears about one office manager
+who emailed on Monday about a Friday lunch for forty people, heard nothing by Tuesday, and booked a
+competitor.
+
+### Techniques that make a story memorable
+
+- **Show change.** A story is a before and an after. Without a change, it is a report.
+- **Find the moment.** Many strong stories turn on one moment where things change. Know where
+  yours is and slow down when you reach it.
+- **Be concrete.** Chip and Dan Heath found six traits in ideas people remember, which they
+  abbreviate SUCCESs: Simple, Unexpected, Concrete, Credible, Emotional, and Stories
+  [@heath2007stick]. When a pitch is not working, check it against the six and find the missing
+  one. "Helps students study more effectively" is abstract. "Maya missed three questions on
+  equilibrium and knew what to study" is concrete.
+- **Mind your body.** Posture, eye contact, and pace change how a story is received. Stand up
+  straight and look at the people you are asking to act.
+
+### What is and what could be
+
+Nancy Duarte's study of persuasive talks found a common structure: the speaker moves the audience
+back and forth between *what is* (today's reality) and *what could be* (the better future), then
+ends with a call to action [@duarte2010resonate].
+
+![The shape of a persuasive talk. The beginning describes what is; a first turning point, which Duarte calls the call to adventure, shows what could be; the middle moves back and forth between the two; the call to action asks the audience to act, and the end stays on what could be. After Nancy Duarte's sparkline in Resonate [@duarte2010resonate].](../images/ch09/ch15-what-is-what-could-be.svg){#fig-what-could-be fig-alt="A line moves between two levels, What is at the bottom and What could be at the top, across three spans labeled Beginning, Middle: contrast, and End. In the beginning the line stays on What is, with the QuizMe example Maya rereads her notes. At a turning point labeled Call to adventure it rises to What could be. Through the middle it moves down and up between the two levels twice. At a second turning point labeled Call to action it rises to What could be and stays there through the end, with the example Maya knows what to study." width="100%"}
+
+SCQA is the opening of this shape: the situation and complication are *what is*, and the answer
+is the first view of *what could be*. In the Hearth readout, *what is* is the unanswered web form
+and the paper order slip; *what could be* is an office manager who gets a confirmed order within an
+hour and every store that knows its trays for tomorrow by 7 a.m.
+
+### Four choices for every story
+
+| Choice | Options |
+|---|---|
+| **Setting** | Asynchronous (email, chat), a live call, in person |
+| **Method** | Spoken, slides, a written memo, a recorded walkthrough, a live demo |
+| **Audience** | A senior decision maker, a peer, a stakeholder, a customer or user |
+| **Purpose** | Win a decision, align on next steps, ask for resources, an interview, a pitch |
+
+A readout to a client's owners who must approve a pilot is a different story, told differently,
+from a walkthrough for a teammate who needs to give you feedback. Make each choice on purpose.
+
+## The demo: the recommendation you can use
+
+For a builder consultant or a product manager, the strongest evidence is often the thing itself. A
+working order tool that the client's operations lead can click through is more convincing than a
+slide that describes it. Dyer, Furr, and Lefrandt call this **materializing** an idea: showing the
+real thing instead of claims about it [@dyer2019innovation].
+
+### The demo is an argument
+
+A demo makes one claim: this product does a real job for a real person. It supports the claim in
+order. A three-minute demo has four parts:
+
+| Part | About | What it does in the argument |
+|---|---|---|
+| **The person and the problem** | 40 seconds | Open with a specific person and a specific moment. This is where the audience starts to care. |
+| **The moment it works** | 80 seconds | The real, deployed product doing the core task with real data, end to end. Skip the tour of features nobody asked about. |
+| **The evidence** | 30 seconds | What users actually did: how many tried it, how many came back, a quote from someone who used it twice. |
+| **What you learned** | 30 seconds | What failed, what surprised you, and what you would keep, change, or kill next. |
+
+![The three-minute demo drawn to scale, as an argument for one claim: this product does a real job for a real person. The moment it works gets almost half the time; the evidence and what you learned close the argument.](../images/ch09/ch15-demo-argument.svg){#fig-demo-argument fig-alt="A timeline of the three-minute demo with each part to scale: the person and the problem, 40 seconds; the moment it works, highlighted, 80 seconds, from 0:40 to 2:00; the evidence, 30 seconds; what you learned, 30 seconds. Under each part is the QuizMe example: Maya has a quiz every Friday and studies by rereading her notes; she uploads this week's notes, gets ten questions, misses three on equilibrium, and knows what to study; 20 invited, 8 finished a quiz, 5 came back; cut a signup step and killed the unused flashcard export." width="100%"}
+
+**QuizMe, in three minutes.** *Person and problem:* "Maya has a chemistry quiz every Friday.
+Thursday night she rereads her notes and hopes." *Moment it works:* she uploads this week's notes,
+gets ten questions, misses three on equilibrium, and knows what to study. *Evidence:* twenty
+students invited, eight completed a quiz, five came back the next week. *Learned:* the first
+version asked for a course code before anything else, and half the signups stopped there. After
+the team cut it, more of the next group reached a first quiz (a before-and-after comparison, so
+other changes could explain part of the difference), and the team removed a flashcard export
+nobody used.
+
+**In a consulting readout,** the demo goes inside the pyramid as evidence. Hearth's deck states
+the answer on slide one, gives the reasons, and then shows the order tool working: a request comes
+in from the web form, the desk confirms it in two clicks, and the store's morning list updates. The
+demo proves that the recommendation can be carried out, which is often the client's real doubt.
+
+### Evidence at small scale
+
+Small numbers are fine; invented or inflated ones are not. "Twelve people tried it, five used it
+again in their second week" is evidence. "Three store managers used the morning list for two
+weeks, and here is what one of them said" is evidence. Annie Duke warns against **resulting**,
+judging a decision only by how it turned out [@duke2018bets]. A thoughtful product with three
+engaged users and an honest account of what they did is better evidence than a rushed one that
+claims fifty. Leaving the evidence out leaves the argument unsupported. Chapter 13, Get it used,
+covers how to measure what users do.
+
+### Winning support
+
+A demo asks people to back you: a client to approve a pilot, a user to trust a stranger's product,
+a manager to give your team another sprint. Dyer and his colleagues call the ability to attract
+that support **innovation capital**, built from three sources [@dyer2019innovation]:
+
+- **Human capital:** your skills and your visible commitment to the problem.
+- **Social capital:** the users, mentors, colleagues, and experts who will vouch for you.
+- **Reputation capital:** your track record. A shipped product with real users, or a pilot that
+  worked, is reputation you can point to.
+
+They also catalog tactics that strengthen an impression, several of which fit a demo: materialize
+(show the working thing), compare (anchor it to something familiar: "the order desk a national
+caterer runs, sized for 24 stores"), tell a story, and show your own commitment. Used honestly,
+these help a good product or recommendation get fair consideration. Used to make something that
+does not work look like it does, they become deception; Theranos is the cautionary case
+[@carreyrou2018badblood]. Amplify what is true and never invent it.
+
+### Rehearse
+
+Practice the demo and the readout out loud, timed, more than once. Record a run, watch it, and cut
+what does not serve the aim. Then present to one person who has not seen the work and fix whatever
+confused them. Live demos fail in predictable ways (an expired login, an empty database, a slow
+network), so rehearse on the same deployed version and the same data you will use in the room, and
+keep a recorded backup.
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| **Synthesis** (product: insight) | Working out what the evidence means and what to do about it; ends in a recommendation |
+| **Summary** | A list of what was found, with no conclusion |
+| **"So what" ladder** | Data, insight, implication, recommendation: the questions that turn a finding into an answer |
+| **Pyramid Principle** | Minto's structure: the answer first, then grouped reasons, then evidence |
+| **Hourglass** | Think bottom up (evidence to answer), present top down (answer to evidence) |
+| **Storyline** (product: narrative) | The order in which a deck or memo makes its argument |
+| **SCQA** | Situation, complication, question, answer: a standard opening for a storyline |
+| **Action title** | A slide title that is one plain sentence stating the slide's point |
+| **Horizontal logic, vertical logic** | The titles alone make the argument; everything on a slide supports its title |
+| **Ghost deck** (product: PRD draft or mockup of the result) | The deck written before the analysis, with the titles you expect to prove |
+| **One-page diagnostic** (product: one-page brief) | The answer, or the starting hypothesis, on a single page |
+| **Read deck, presentation deck** | A deck that stands alone when sent; a deck narrated live |
+| **Know, feel, do** | What the audience should understand, feel, and do when you finish |
+| **Steering committee readout** (product: stakeholder review, sprint demo) | Presenting the work to the people who decide |
+| **30-second and 2-minute recommendation** | The answer spoken in two lengths, answer first both times |
+| **Rider and elephant** | Reasoning and emotion in every listener; facts move one, stakes and specifics move the other |
+| **SUCCESs** | Simple, Unexpected, Concrete, Credible, Emotional, Stories: traits of ideas people remember |
+| **What is, what could be** | Duarte's structure: move between today's reality and the better future, then call for action |
+| **Demo as argument** | One claim supported by the person and problem, the moment it works, the evidence, and what you learned |
+| **Innovation capital** | The ability to attract support, from human, social, and reputation capital |
+| **Resulting** | Judging a decision only by its outcome |
+
+## Practice
+
+1. **Climb the ladder (consulting).** A regional credit union's data shows that members under 30
+   open accounts at the same rate as five years ago, but half of them close the account within two
+   years. Exit surveys mention a mobile app rating of 2.1 stars and "no reason to stay." Write one
+   sentence for each rung of the "so what" ladder, ending in a recommendation. Then write the
+   SCQA in four sentences.
+
+2. **Rewrite the titles (consulting).** Here are the slide titles from a pricing deck: "Executive
+   summary," "Market overview," "Competitor pricing," "Customer survey results," "Options,"
+   "Recommendation," "Next steps." Invent plausible findings (label them illustrative) and rewrite
+   each as an action title. Paste your seven titles into a document and check the horizontal
+   logic: does each follow from the one before it?
+
+3. **The stakeholder update (product).** Your team shipped a new onboarding flow two weeks ago.
+   Activation rose from 30 percent to 38 percent of signups (illustrative), but support tickets
+   about billing doubled in the same period. Write a five-sentence update to your director,
+   answer first, that says what happened, what you do not yet know, and what you need from them.
+   Then say it out loud in 30 seconds.
+
+4. **Build a deck with a coding agent.** Take a recommendation from your own work or one of the
+   exercises above. Write the action titles yourself first. Then run steps 2 to 6 of the loop:
+
+    ```
+    Read only these titles, in order, and tell me which one does not
+    follow from the one before it and which one states a topic instead
+    of a point. Do not rewrite them.
+    ```
+
+    ```
+    Build one slide per title from titles.md. Each slide gets one chart
+    built from data.csv and a source line. Render every slide to PNG.
+    Do not change any title.
+    ```
+
+    Recalculate one number on each chart by hand. Write down every fix you sent the agent and
+    which step of the loop caught it.
+
+5. **Three-minute demo (product or consulting).** Write the demo for a product or tool you built
+   as four lines: the person and problem, the moment it works, the evidence, what you learned.
+   Read it aloud with a timer. Which line has no evidence behind it yet? That is what to measure
+   next.
+
+## Key ideas
+
+- Analysis is not finished until it answers the question. Synthesis climbs from data to insight
+  to implication to recommendation, and it is a judgment you make and defend.
+- Lead with the answer, then the reasons, then the evidence. Think from the bottom of the pyramid
+  up and present from the top down.
+- SCQA opens a storyline: a short situation and complication, then the answer. If you cannot
+  write it in four sentences, the synthesis is not done.
+- Every slide title is one plain sentence stating the slide's point. The titles alone should make
+  the argument, and everything on a slide should prove its title, with a source line.
+- A ghost deck is a hypothesis about the answer. Rewrite a title the evidence contradicts.
+- With a coding agent, you still frame the question, write the titles, and check the numbers; the
+  agent builds the slides.
+- Say the answer in 30 seconds and in 2 minutes, answer first both times.
+- Facts move the rider and specifics move the elephant. For a builder, the strongest evidence is
+  often the working product, shown as an argument with real, honest numbers.

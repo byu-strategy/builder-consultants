@@ -1,5 +1,546 @@
 # Analysis with data and a coding agent
 
-::: {.callout-note}
-Draft in progress.
-:::
+By this point in the work you have a defined problem, an issue tree, and a hypothesis about the
+answer (Chapter 5, Structure the problem). Now you have to find out whether the hypothesis is true.
+A client believes its largest customers are its most profitable; are they? A product team believes
+shops with more than one location churn less; do they? Opinions about these questions are cheap and
+plentiful. The facts are in files: sales records, financial filings, usage exports, survey
+responses.
+
+This chapter covers how to get from a question to an answer the facts support. You build a fact
+base, turn each question into an analysis plan, do the analysis with a coding agent writing Python
+or building a spreadsheet, and check the numbers before anyone else sees them. The last part
+matters most. A coding agent can produce a clean table of results in minutes, and the table can be
+wrong in ways that look right. The person who puts their name on the answer has to know whether it
+is right.
+
+The method is the seven-step loop from Chapter 1, Make problems go away, applied to analysis:
+**Frame, Draft, Brief, Build, Review and redirect, Check, Own it.** The agent does step 4. The
+other six are yours.
+
+## Building a fact base
+
+A **fact base** is the organized set of facts a team gathers about a client's situation before and
+during the analysis: financial results, market data, competitor moves, customer behavior, interview
+findings. Product teams build the same thing under different names: discovery research, a data
+review, the evidence behind a PRD. Either way, the point is that the recommendation rests on facts
+the team can show, rather than on what the most senior person in the room believes.
+
+### Outside-in and inside-out
+
+Teams usually build the fact base in two passes.
+
+**Outside-in** facts come from public sources, gathered before or without access to the client's
+own data. They let you arrive at the first meeting already knowing the company's revenue trend,
+its segments, its competitors, and what management has said in public.
+
+| Source type | Examples |
+|---|---|
+| Financial | Annual reports (10-Ks), quarterly reports, earnings call transcripts, investor presentations |
+| News | Press releases, trade publications, analyst coverage |
+| Competitive | Competitors' filings and websites, industry reports, price pages |
+| Expert | Interviews with former employees, suppliers, customers; published interviews |
+| Digital | Job postings, app store reviews, web traffic estimates, social media |
+
+**Inside-out** facts come from the client or, for a product team, from your own systems: sales
+transactions, cost data, customer lists, support tickets, usage logs, and interviews with the
+people who do the work. They are more specific and more useful, and they take longer to get.
+Request them early; Chapter 6, Own the work, covers how to put data requests on the workplan so a
+slow data pull does not stall the team.
+
+### Gather facts that test the hypothesis
+
+A fact base can grow without limit. The discipline is to gather the facts that would confirm or
+reject your current hypotheses and stop there. Ethan Rasiel's account of McKinsey practice calls
+the opposite habit "boiling the ocean": collecting every fact available in the hope that the answer
+will appear [@rasiel1999mckinsey]. A hypothesis tells you which facts matter. If your hypothesis is
+that delivery costs make small grocery customers unprofitable, you need delivery costs by customer
+and order sizes by customer. You do not need the client's full marketing history.
+
+Two habits keep a fact base honest:
+
+- **Record the source of every fact** as you collect it: document, page or table, date. A number
+  with no source cannot be checked later, and you will be asked where it came from.
+- **Keep facts and assumptions apart.** "Revenue was $412 million in fiscal 2025 (10-K, Item 8)"
+  is a fact. "About a third of revenue is from grocery customers" is an assumption until you see
+  the data. Label each one.
+
+### Client data and AI tools
+
+Before you put client data into any AI tool, find out what the engagement allows. Many clients
+restrict which outside tools may process their data, and some prohibit public AI tools entirely.
+Check the contract or ask the engagement lead. Keep raw client data out of any shared or public
+code repository (add the data folder to `.gitignore`), remove personal information that the
+analysis does not need, and delete copies when the engagement ends. A product team has the same
+obligation to its users: analyze usage data under the company's data policy, and keep personal
+details out of exports and prompts unless the analysis requires them.
+
+## From question to analysis plan
+
+The most common analysis mistake is starting with the data: opening the files and looking for
+something interesting. The result is a pile of charts that do not answer anyone's question. Start
+from the question and work backward.
+
+### Start with the output
+
+For each question on your issue tree, sketch the exhibit that would answer it before you touch any
+data. A **ghost chart** (in a ghost deck) or a mock table in a PRD draft is the plan: title, axes,
+what the bars or rows would be, and what result you expect.
+
+Suppose the client is a regional bakery supplier that delivers bread and pastries to about 600
+customers: restaurants, grocery stores, smoothie shops, and schools. The CEO believes the grocery
+stores are the most profitable customers because they place the largest orders. The question on the
+issue tree: **which customer segments are most profitable, after the cost of serving them?**
+
+The ghost chart: a bar chart, one bar per segment, showing profit margin after product cost and
+delivery cost, for the last two fiscal years. Your expected answer, written down at Frame: "Grocery
+has the highest revenue but a middling margin, because grocery stores negotiate lower prices;
+schools have the lowest margin, because orders are small and deliveries are spread out."
+
+### Work backward to the data
+
+The ghost chart tells you what data you need:
+
+| To draw this | You need | Where it lives |
+|---|---|---|
+| Revenue by segment | Every order line with customer, product, quantity, price, date | Order system export (CSV) |
+| Segment for each customer | Customer list with segment labels | Customer master file (Excel) |
+| Product cost | Cost per unit for each product | Finance's standard cost file (Excel) |
+| Delivery cost | Cost per delivery stop, or route costs and stops per route | Logistics data, or an estimate from finance |
+
+The last row is often where an analysis gets hard. Product cost is usually in a file; the cost to
+serve a customer usually is not. You may need to agree on an allocation method with the client:
+for example, charge each delivery stop an equal share of the route's driver and truck cost. Write
+the method down and get the client to agree before you compute, because the answer will depend on
+it.
+
+### Plan what would prove you wrong
+
+For each analysis, write what result would reject your hypothesis. "If schools' margin after
+delivery is within 3 points of the average, the hypothesis is wrong, and delivery cost is not the
+problem." Writing this in advance protects you from a common error: reading any result as support
+for what you already believed.
+
+### Do the smallest analysis that decides
+
+Ask what is the least analysis that would change the decision. If the client will drop or reprice
+a segment only when its margin is below 10 percent, you need margins precise to a few points, not to
+the decimal. A two-year view may be enough; ten years of history may only add data-cleaning work.
+
+### Draft the steps yourself
+
+Before you brief the agent, write the analysis steps in plain language. This is step 2 of the loop,
+**Draft**, and it is where your judgment goes into the work:
+
+1. Load two years of order lines. Count rows and check the date range.
+2. Join each order line to its customer's segment. Every line should find a segment.
+3. Compute revenue per line (quantity × price) and product cost per line (quantity × unit cost).
+4. Count delivery stops per customer (one stop per customer per delivery date).
+5. Allocate delivery cost per stop and sum by customer.
+6. Sum revenue, product cost, and delivery cost by segment. Compute margin.
+7. Compare to my expected answer. Explain any segment that differs by more than 5 points.
+
+Then ask for a critique of the plan, without letting the agent rewrite it:
+
+```
+Here are my analysis steps for customer profitability by segment.
+Don't fix my plan. Point to its weakest step and tell me what could
+make the answer wrong there.
+```
+
+A good critique might note that step 4 assumes one delivery a day per customer, and that some
+customers receive two. That is the kind of flaw that is cheap to fix now and expensive to find
+after the results are in a deck.
+
+## Doing the analysis with a coding agent
+
+### Why an agent
+
+A chat assistant in a browser can analyze a file you upload, but it sees only what you paste or
+attach, it forgets between sessions, and you copy results out by hand. A coding agent works in a
+folder on your computer: it can read every file in the project, write Python, run it, see the
+errors, fix them, and save results to files you keep. Chapter 2, Working with a coding agent,
+covers the setup. For data analysis, the difference matters because real analysis means many
+files, many runs, and a record of what was done.
+
+**Python or a spreadsheet?** Both are reasonable, and the agent can produce either.
+
+| Use Python when | Use a spreadsheet when |
+|---|---|
+| The data has more rows than a spreadsheet handles comfortably (hundreds of thousands or more) | The client will open, audit, or change the model themselves |
+| You will rerun the analysis when new data arrives | The model has a small number of inputs people want to adjust |
+| You need to join several files or clean messy data | The audience expects to trace each number to a formula |
+| You want a script that documents every step | Scenarios and sensitivities are the main output |
+
+A common pattern combines them: Python cleans, joins, and summarizes the raw data, then writes a
+summary table to an Excel file with formulas the client can follow. Ask the agent to build any
+spreadsheet with formulas rather than typed-in results, so that someone can trace each number.
+
+### Get the data into shape first
+
+Raw exports are rarely ready to analyze. Before computing anything, get the data into a shape
+where each column is one variable and each row is one observation (one order line, one customer).
+Hadley Wickham calls this **tidy data**, and most analysis tools assume it [@wickham2014tidy]. In
+practice that means:
+
+- One header row, with no merged cells, subtotal rows, or notes in the data area.
+- One kind of thing per table: order lines in one table, customers in another, joined by an ID.
+- Consistent IDs and labels ("Grocery", "grocery", and "Grocery " are three segments to a computer).
+- Dates as dates, numbers as numbers, with units known.
+
+Ask the agent to report what it changed. Cleaning decisions are analysis decisions: dropping rows
+with a missing price, for example, changes the answer, and you should know how many were dropped
+and why.
+
+### Brief the agent
+
+Step 3, **Brief**, hands the agent the files and your steps. A good brief names the files, the
+steps, the output, and the checks you want printed:
+
+```
+Write Python for margin by segment from these files. Print row counts.
+
+Files in data/: orders_fy24_fy25.csv, customers.xlsx, product_costs.xlsx.
+Follow my steps in analysis-plan.md exactly. Use pandas.
+After each step, print the row count and the total revenue so far.
+Print how many order lines failed to match a customer or a product cost,
+and list the first 10 unmatched IDs. Do not drop or fill any rows
+without telling me how many and why.
+Save the segment table to output/margin_by_segment.csv and the script
+to analysis/margin_by_segment.py so I can rerun it.
+```
+
+Three features of this brief do most of the work. It points to your plan, so the agent executes
+your thinking rather than inventing its own. It asks for **row counts** and running totals at each
+step, which makes errors visible as they happen. And it forbids silent fixes: an agent asked to
+make code run will sometimes drop the rows that cause errors, which makes the code run and the
+answer wrong.
+
+### Build, review, redirect
+
+Step 4, **Build**, is the agent's. It writes the script, runs it, and prints results. Step 5,
+**Review and redirect**, is where you read every line of output and ask why each number is what it
+is. Steps 3 to 5 repeat until the output answers the question.
+
+Suppose the first run prints:
+
+```
+orders loaded:            412,318 rows, revenue $81.4M, dates 2023-07-01 to 2025-06-30
+after customer join:      418,902 rows, revenue $82.7M
+unmatched customer IDs:   0
+after product-cost join:  418,902 rows
+lines missing unit cost:  1,206
+```
+
+(Numbers illustrative.) The row count rose after the customer join, from 412,318 to 418,902. A join
+should not add rows. When it does, the right-hand file has duplicate keys: some customers appear
+twice in the customer file, so their order lines were copied. Revenue rose with the rows, which
+would have overstated those customers' segments. You redirect:
+
+```
+The customer join added 6,584 rows. Find the duplicate customer IDs in
+customers.xlsx, show me both rows for each, and stop. Don't pick one yet.
+```
+
+The agent finds 14 customers listed twice, each with two different segment labels: a school
+district's cafeteria accounts listed as both "School" and "Restaurant". Only the client can say which
+label is correct, so you ask, update the file, and rerun.
+
+Then the 1,206 lines missing a unit cost. The agent reports they are all for six seasonal products
+that finance never added to the standard cost file. You ask finance for the costs, and until they
+arrive, you note the gap in the results ("1,206 lines, 0.3 percent of revenue, use an estimated
+cost; does not change the ranking").
+
+Each round of the loop is short: read the output, find the number that does not make sense, ask a
+specific question. Vague redirections ("make it better," "check your work") produce vague results.
+Specific ones ("explain why the school segment's delivery cost per stop is half the average") get
+answers you can use.
+
+### The timeline, with and without an agent
+
+![One customer-profitability analysis from two years of sales, before and with a coding agent. Hours are illustrative and count only your own time, not waiting.](../images/one-project-timeline-data-analysis.svg){#fig-analysis-timeline fig-alt="Timeline of your own hours on one data analysis of customer profitability; waiting time not shown. Before coding agents: 30 of your hours, about 48 hours start to finish, mostly cleaning data and building in Excel, then a manager checks the logic, you tie out the numbers, and the manager's feedback arrives a day later. With a coding agent: about 18 of your hours, about 22 hours start to finish, with several rounds of the AI building and you reviewing and redirecting; 12 hours freed can go to net new analyses, new and more projects, or sleep and leisure. A third timeline shows what often happens instead: net new analyses and new and more projects fill the freed hours and more, for about 38 hours. Below, the loop has seven steps: frame, draft, brief, build, review and redirect, check, own it, with steps 3 to 5 repeating." width="100%"}
+
+The figure shows the same analysis done two ways (all hours illustrative). Before coding agents,
+the analyst spends about 30 of their own hours over about 48 hours start to finish: planning, then
+most of the time cleaning data and building the analysis in Excel, then tying out the numbers and
+waiting a day for a manager's feedback. With a coding agent, the analyst's own time falls to about
+18 hours over about 22 hours start to finish. The time goes into the steps the agent cannot do:
+framing, drafting the plan, reading output, redirecting, and checking.
+
+About 12 hours are freed. They can go to analyses the team would otherwise have skipped, to new
+projects, or to rest. The third line in the figure shows what often happens in practice: the team
+fills the freed hours with more analyses and more projects and ends up working more hours than
+before, about 38. Whether that is good depends on whether the extra analyses answer questions that
+matter. More analysis is not automatically better analysis.
+
+The figure's steps under the timeline are the loop for this analysis:
+
+| Step | Who | What it looks like here |
+|---|---|---|
+| 1. Frame | You | Set the question and write down the answer you expect |
+| 2. Draft | You | Write the analysis steps yourself, then ask for a critique: "Don't fix my plan. Point to its weakest step." |
+| 3. Brief | You | Hand the agent the sales files and your steps: "Write Python for margin by segment from these files. Print row counts." |
+| 4. Build | AI | Runs the code and prints row counts and results |
+| 5. Review and redirect | You | Read the output and ask why each number is what it is. Steps 3 to 5 repeat |
+| 6. Check | You | Recalculate one segment's margin by hand in a spreadsheet. If a segment looks too good, find out why |
+| 7. Own it | You | Write the answer in your own words and take it to your manager |
+
+### Example: the same loop on a product team
+
+A product team at a company that sells scheduling software to small shops wants to know which
+customers cancel most, before it decides what to build next quarter. The facts are in three
+exports: accounts (plan, start date, number of locations), cancellations (account, date, reason
+selected), and support tickets (account, date, category).
+
+The loop is the same. Frame: "Single-location shops cancel at about twice the rate of multi-location
+accounts, and they file more tickets about setup." Draft the steps: build one row per account with
+locations, months active, cancelled or not, and ticket counts by category; compute cancellation
+rate by number of locations; compare ticket categories between cancelled and retained accounts.
+Brief:
+
+```
+Write Python that builds one row per account from accounts.csv,
+cancellations.csv, and tickets.csv. Print row counts after each join.
+Then compute the share of accounts cancelled within 12 months of
+starting, by number of locations (1, 2-3, 4+). Only include accounts
+that started at least 12 months ago, and print how many that excludes.
+```
+
+The last line of that brief prevents a common error: counting accounts that started last month as
+"not cancelled," which makes recent customers look loyal only because they have not had time to
+leave. Chapter 13, Get it used, covers measuring a product after launch; the same caution about
+comparing groups at the same age applies there.
+
+### Analyzing a 10-K with an agent
+
+For outside-in work on a public company, the annual report filed with the U.S. Securities and
+Exchange Commission, the **10-K**, is the most useful single document. It is free on the SEC's
+EDGAR system (sec.gov), and every U.S. public company files one each year in a standard structure.
+The sections used most:
+
+| Section | What it contains | Use it for |
+|---|---|---|
+| Item 1, Business | What the company does, its segments, customers, competition | The company in its own words |
+| Item 1A, Risk Factors | What management says could hurt the business | Issues to probe in interviews |
+| Item 7, Management's Discussion and Analysis (MD&A) | Management's explanation of results, trends, and priorities | Why the numbers moved, in management's view |
+| Item 8, Financial Statements and notes | Income statement, balance sheet, cash flow, and notes, including the segment note | The audited numbers |
+
+A chat assistant can summarize a 10-K. A coding agent can do something more useful for analysis:
+pull the same numbers from several years of filings into a table, compute trends, and keep a
+record of where each number came from.
+
+```
+Download the last three 10-K filings for [company] from SEC EDGAR.
+From the segment note in Item 8, extract revenue and operating income
+by segment for each year. Save them to data/segments.csv with columns
+year, segment, revenue, operating_income, source (filing date and the
+note or table the number came from).
+Check that segment revenue sums to consolidated revenue each year.
+If it doesn't, show the reconciling items the filing lists. Don't
+estimate any number you can't find in the filing; leave it blank and
+tell me.
+```
+
+The SEC also publishes financial data from filings in machine-readable form, which an agent can
+fetch directly; its fair-access rules ask automated tools to identify themselves in each request,
+so tell the agent to follow them. Ask for the source of every number either way.
+
+Then read the filing yourself for the parts that need judgment. The MD&A tells you what management
+wants investors to believe about the results; the risk factors and the notes often say more about
+what worries them. An agent can find every mention of "pricing" across three years of filings in
+seconds, which helps you see how management's account changed. Deciding what that change means is
+your job.
+
+Two cautions specific to filings. Segment definitions change: a company can reorganize its
+segments, and the 10-K may restate prior years, so compare years from the same filing when you
+can. And models fill gaps: asked for a number that is not in the document, a language model may
+produce a plausible one. The instruction to leave blanks and cite sources is how you catch that.
+
+## Checking the numbers
+
+Step 6, **Check**, is the step most often skipped and the one that matters most. A table produced
+by an agent looks finished. It has headers, consistent decimals, and no typos, and that polish makes
+errors harder to see. In the field experiment that named the "jagged technological frontier,"
+consultants at Boston Consulting Group who used GPT-4 on a task just outside what the model could
+do were right roughly 60 to 70 percent of the time, while those who worked without it were right
+about 84 percent of the time; many accepted the model's plausible but wrong analysis
+[@dellacqua2023jagged]. Chapter 12, How software works, explains why models fail this way. The
+practical response is a set of checks you run every time.
+
+### Row counts at every step
+
+Know how many rows you started with and how many you should have after each step. A filter should
+remove rows; a join on a unique key should keep the count unchanged; an aggregation should leave one
+row per group. When a count changes unexpectedly, stop and find out why before going further. The
+brief above asks the agent to print counts after each step for this reason.
+
+### Tie out to a number someone else produced
+
+A **tie-out** compares a total from your analysis to the same total from an independent source.
+Sum of revenue across all segments should equal the revenue in the client's financial statements
+for the same period, within a small, explained difference (returns, a few unmatched lines). Segment
+revenue in your 10-K table should sum to consolidated revenue, or reconcile through the items the
+filing lists.
+
+If your total is 2 percent off the client's reported revenue, you need an explanation before you
+present a segment breakdown. "Our total is $81.4 million; finance reports $83.0 million for the same
+two years; the difference is freight charges billed separately, which we excluded" is an
+explanation. "Close enough" is not.
+
+### Recompute one number by hand
+
+Pick one result and compute it yourself, independently of the agent's code. Open the raw order file
+in a spreadsheet, filter to one segment, sum revenue and product cost, add that segment's delivery
+cost using your allocation method, and compute the margin. If your number matches the agent's, you
+have evidence the code does what you think. If it does not, one of you made an error, and finding it
+will teach you something about the data.
+
+Do the hand check yourself. Asking the agent to check its own work is useful for catching typos in
+code, but it tends to repeat its own assumptions. An independent recomputation is what makes the
+check a check.
+
+### Look hard at results that look too good
+
+If one segment shows a 48 percent margin when the others are between 15 and 25, the likely
+explanation is an error. Common causes:
+
+| What you see | Likely cause |
+|---|---|
+| A segment with an unusually high margin | Costs missing for that segment (no delivery cost allocated, unit costs not found) |
+| Totals larger than reported revenue | A join that duplicated rows |
+| A sudden jump in one month | A change in how data was recorded, a one-time order, or a duplicated file |
+| Negative quantities or revenue | Returns and credits, which may need to be netted or excluded on purpose |
+| Many identical values | Missing data filled with a default (zero, an average, a placeholder date) |
+| Results that change when rerun | Random sampling in the code, or files being read in a different order |
+
+Darrell Huff's *How to Lie with Statistics* is an old, short catalog of how averages, samples, and
+charts mislead [@huff1954lie]. Many of the errors it describes are as easy to make by
+accident, in a hurry, as on purpose.
+
+### Check units, periods, and definitions
+
+- **Units**: dollars or thousands of dollars, cases or individual items, monthly or annual.
+- **Periods**: the client's fiscal year may not match the calendar year; "two years" should mean
+  the same two years in every file.
+- **Definitions**: "customer" may mean a billing account in one file and a delivery location in
+  another. "Active user" may mean anyone who logged in, or anyone who did the core task. Find out
+  before you compare.
+
+### Pattern or coincidence
+
+Analysis of existing data shows what moved together, which is not the same as what caused what. If
+single-location shops cancel more often, the cause could be the product's setup process, or it could
+be that single-location shops are newer businesses that close more often for reasons unrelated to
+your product. Before you recommend a change based on a pattern, ask what else differs between the
+groups, and say how confident the data lets you be. Where a decision depends on cause, a test with
+random assignment is the standard method [@kohavi2020trustworthy]; Chapter 13, Get it used, covers
+testing a product change after launch.
+
+### A checklist for every analysis
+
+Before any result leaves your hands:
+
+1. Row counts known at every step, and every change explained.
+2. At least one total tied out to an independent source.
+3. One result recomputed by hand, outside the agent's code.
+4. Any result that looks too good (or too bad) traced to its cause.
+5. Units, periods, and definitions the same across every file.
+6. Every number in the deliverable traceable to a file, a script, and a source.
+7. Assumptions and data gaps written next to the result they affect.
+
+## Own it
+
+Step 7 is to write the answer in your own words and take it to your manager, client, or product
+lead. Chapter 9, Synthesis and answer first, covers turning findings into a recommendation. Two
+things belong here, because they come straight out of the analysis.
+
+**Say what you found, how sure you are, and why.** "Schools are our least profitable segment: an 8
+percent margin after delivery, against 21 percent overall. That comes from two years of order data,
+tied to the financial statements within 2 percent. The delivery-cost allocation is the main
+assumption; with a different reasonable method, schools are still lowest." That is an answer a
+partner or a product lead can act on, and one they can question at a specific point.
+
+**Be able to explain every number.** When a client asks how you got a figure, "the agent computed
+it" is not an answer they will accept, and they should not. You should be able to say which files,
+which steps, and which assumptions produced it. Keeping the analysis as a script, with your plan and
+the check results in the same folder, means you can answer, and anyone on the team can rerun it when
+the next quarter's data arrives.
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| Fact base | The organized facts a team gathers about the situation; in product work, the evidence from discovery research and data reviews |
+| Outside-in | Facts from public sources: filings, news, competitors, experts |
+| Inside-out | Facts from the client's (or your own company's) data and people |
+| Hypothesis | The answer you expect, stated so the data can confirm or reject it |
+| Boiling the ocean | Gathering every available fact instead of the ones that test the hypothesis |
+| Ghost chart | A sketch of the exhibit an analysis will produce, drawn before the analysis; part of a ghost deck in consulting, a mock table or chart in a PRD draft in product work |
+| Analysis plan | The steps, written in plain language, that turn the data into the exhibit |
+| Tidy data | One variable per column, one observation per row, one kind of thing per table |
+| Join | Combining two tables on a shared key, such as customer ID |
+| Row count | The number of rows after each step; an unexpected change signals an error |
+| Tie-out | Matching a total in your analysis to the same total from an independent source |
+| Cost to serve | The costs of serving a customer beyond the product itself, such as delivery and support |
+| Allocation | A rule for dividing a shared cost (a truck route) among the customers who use it |
+| 10-K | The annual report a U.S. public company files with the SEC |
+| MD&A | Management's Discussion and Analysis, the 10-K section where management explains results |
+| Segment note | The note to the financial statements that reports results by business segment |
+| EDGAR | The SEC's public system for company filings |
+| Correlation and cause | Two things moving together, versus one making the other happen |
+
+## Practice
+
+1. **Consulting: plan before you open the data.** A regional chain of smoothie shops says its
+   suburban locations are more profitable than its downtown ones. Write the hypothesis, sketch the
+   ghost chart that would answer it, list the data you would request and from whom, and write the
+   result that would prove the hypothesis wrong. Do not touch any data.
+
+2. **10-K with a coding agent.** Pick a public company with at least two reported segments. Brief
+   an agent to pull three years of segment revenue and operating income from the 10-K segment note
+   into a CSV with a source column, using a prompt like the one in this chapter. Then tie segment
+   revenue to consolidated revenue for one year yourself, using the filing. Write three sentences:
+   what changed most across the three years, what management says caused it (MD&A), and one
+   question you would ask management that the filing does not answer.
+
+3. **Product: which accounts leave?** You have three exports from a scheduling product: accounts,
+   cancellations, and support tickets. Write the analysis steps to find whether accounts that file
+   setup tickets in their first month cancel more often. Then write the brief for the agent,
+   including the row counts you want printed and the rule that keeps recent accounts from looking
+   loyal. Name two explanations other than the setup experience that could produce the same
+   pattern.
+
+4. **Find the error.** Using a coding agent, generate a practice dataset: two years of order lines
+   for 200 made-up customers in four segments, plus a customer file. Ask the agent, in a separate
+   session, to plant three errors in the files (for example, duplicate customer IDs, a missing
+   cost, a unit change) without telling you which. Then run the full loop:
+
+   ```
+   Write Python for margin by segment from these files. Print row counts
+   after every step, list unmatched IDs, and don't drop or fill any rows
+   without telling me how many and why.
+   ```
+
+   Find all three errors from the output and your own checks. Write down which check caught each.
+
+5. **Recompute by hand.** Take any table an agent produced for you this week, in this course or
+   another. Recompute one number in it by hand from the source data. Report whether it matched, and
+   if it did not, what caused the difference.
+
+## Key ideas
+
+- Build the fact base to test hypotheses: outside-in from public sources, inside-out from the
+  client's or your own data, with the source of every fact recorded.
+- Start each analysis from the exhibit that would answer the question, work backward to the data,
+  and write down what result would prove you wrong.
+- Draft the analysis steps yourself before briefing the agent, and ask for a critique of the plan,
+  not a rewrite.
+- Brief the agent with files, steps, outputs, and checks: "Write Python for margin by segment from
+  these files. Print row counts." Forbid silent fixes.
+- Review every line of output and redirect with specific questions. Steps 3 to 5 repeat until the
+  output answers the question.
+- Check before anything leaves your hands: row counts at each step, a tie-out to an independent
+  total, one number recomputed by hand, and an explanation for anything that looks too good.
+- A coding agent frees hours on an analysis; teams often spend them on more work. The time that
+  remains yours goes to framing, reviewing, and checking.
+- Own the answer: say what you found, how sure you are, and how you got each number.

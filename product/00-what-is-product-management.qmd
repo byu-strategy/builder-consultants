@@ -1,5 +1,256 @@
 # What product management is
 
-::: {.callout-note}
-Draft in progress.
-:::
+A person has a problem. They need to split rent with roommates, find a babysitter on short notice, or
+know which of their customers are about to leave. A product team builds something that makes that
+problem go away, and if it works, people adopt it, which is the sense in which a user "hires" a product
+to do a job (Chapter 4, Discovery, treats jobs to be done in depth). The product manager is the person
+responsible for making sure the team builds the right thing and that it works for the people it is
+for.
+
+This chapter describes the profession before you start practicing it: who a product manager works for,
+what product teams deliver and how that is changing, the kinds of product roles, where the profession
+came from, what a week on a product team looks like, and where a product manager does a consultant's
+work. It ends with the reason this course has you build software yourself. Read it before the first
+class.
+
+## Who a product manager works for
+
+A product manager is hired by a company, and works for three groups at once:
+
+| Group | What they want from the product manager | Example |
+|---|---|---|
+| **Users** | A product that makes their problem go away, with as little effort as possible | Small business owners who want to send an invoice from their phone in under a minute |
+| **The business** | A product that creates value and captures some of it: revenue, retention, growth | Leaders who need the invoicing feature to reduce cancellations |
+| **The team** | Clear priorities, a problem worth solving, and decisions made on time | Engineers and designers who need to know what to build next and why |
+
+The **user** is the person who uses the product. The **customer** is the person or organization that
+pays, and they are not always the same: a school district buys the learning software, and teachers and
+students use it. A product that the customer buys and the users avoid has not made the problem go away.
+
+A product manager usually leads without formal authority. Engineers and designers report to their own
+managers, and executives set budgets and goals. The product manager's influence comes from knowing the
+users and the problem better than anyone else in the room, and from making decisions the team can
+trust. That is why the profile this course calls the diamond (Judgment, Ownership, Communication,
+Collaboration, introduced in Chapter 1) applies to product managers as much as to consultants.
+
+## What product teams deliver
+
+### Then: documents handed to engineers
+
+For about two decades, many companies built software with a **product trio**: a product manager who
+set vision, strategy, and priorities; a designer who owned the experience; and engineers who built
+working, reliable systems. The product manager's own work product was mostly documents and meetings:
+
+- **Product requirements documents (PRDs).** What to build, for whom, and why, written for engineers.
+- **Roadmaps.** The order in which the team will take on problems over the next several months.
+- **User stories and tickets.** Small, buildable pieces of work in the team's tracking tool.
+- **Reviews and readouts.** Meetings in which the team shows stakeholders what it learned and what it
+  shipped.
+
+The product itself, the software, came from engineering. A product manager who wanted to test an idea
+with users waited for a designer to mock it up or for an engineer to build it.
+
+### Now: more product managers build
+
+With a coding agent, a product manager can now build wireframes (rough sketches of a screen's layout),
+clickable prototypes, and working first versions of features without waiting on design or engineering,
+and can put a tangible idea in front of users in days. Designers and engineers are still needed; what
+changes is when they are brought in and what they are handed. A working prototype that five users have
+tried is a better brief than a document that describes one.
+
+Some companies have made this part of the job. Shopify announced in 2025 that its product manager
+interviews would include a coding section, starting with associate product managers, in which
+candidates build a prototype of the product they proposed in the case [@nejatian2025]. Chapter 14,
+Getting hired in product management, returns to this.
+
+With the right tools, one person can take a product from an idea to live software that customers use.
+LinkedIn's Tomer Cohen calls that person a [full-stack product builder](https://www.linkedin.com/pulse/bringing-full-stack-builder-life-tomer-cohen-gy5nf/). This course aims at that
+standard.
+
+## From writing specs to owning outcomes
+
+The change in what product managers deliver comes with a change in what they are held responsible for.
+Marty Cagan and Chris Jones distinguish two kinds of product teams [@cagan2020empowered]:
+
+| Kind of team | What it is given | What it is judged on |
+|---|---|---|
+| **Feature team** | A list of features to build, decided by someone else | Shipping the features on time (**output**) |
+| **Empowered product team** | A problem to solve and a measure of success | Whether the problem got solved (**outcome**) |
+
+A feature shipped on time that no one uses is output with no outcome. An empowered product team is
+expected to keep working on a problem until the measure moves, which means discovering what users
+actually need, trying more than one solution, and watching what happens after launch.
+
+This is the same shift consulting firms are going through as they move from advisor to impact partner,
+with more fees tied to results. In both professions, the people who do well are the ones who stay with
+a problem until it goes away.
+
+## Where a product manager acts like a consultant
+
+A product manager does a consultant's work every week. In product work, **the user is the person being
+consulted**: the product manager interviews them, diagnoses the problem underneath what they say they
+want, structures what they learned, and recommends a solution, which the team then builds.
+
+The parallel holds closely:
+
+| Consulting | Product management |
+|---|---|
+| A client hires the firm to solve a problem | A user adopts the product to solve a problem |
+| Diagnose before you define the client's problem | Discover the user's real problem before you design |
+| Structure the problem with an issue tree | Structure the opportunity and list the riskiest assumptions |
+| A ghost deck of the expected answer | A draft PRD or prototype of the expected solution |
+| Present to a steering committee | Present to a stakeholder review |
+| The engagement ends when the problem is gone | The product cycle ends when the measure moves |
+
+Product managers also consult inside their own company. They advise executives on which problems to
+take on, they negotiate with other teams whose systems the product depends on, and they explain to
+sales and support teams what the product does and why. Each of these is a consulting conversation with
+an internal client. Chapter 1, Make problems go away, makes the case that consulting and product
+management are one job with two kinds of product, and this book uses both vocabularies throughout.
+
+## Kinds of product roles
+
+Product management titles vary by company. The common ones:
+
+| Role | What it emphasizes |
+|---|---|
+| **Associate product manager (APM)** | An entry-level role for new graduates, often in a structured program with training and rotations |
+| **Product manager** | Owns a product area: its users, its problems, and its priorities |
+| **Technical product manager** | Products whose users are developers, or areas such as infrastructure and data where technical depth matters most |
+| **Growth product manager** | Signup, activation, retention, and revenue measures, usually through many small experiments |
+| **Platform product manager** | Shared systems that other product teams build on |
+| **AI-powered product manager** | Any product manager who uses AI tools as a core part of their own work: prototyping, coding, analysis |
+| **AI product manager** | Products where AI is a core feature, which adds knowing what models can and cannot do, how to measure their quality, and how to design around their limits |
+| **Product owner** | In companies that use Scrum, the person who manages the team's backlog; sometimes a separate role from product manager, sometimes the same person |
+| **Product marketing manager** | Positioning, launch, and messaging; works closely with the product manager |
+
+The size of the company changes the job as much as the title does. At a large company, a product
+manager may own one part of one product, with established data, a design system, and specialists to
+call on. At a startup, the product manager may be a founder who also talks to every customer, writes
+the support articles, and builds the first version.
+
+## A short history
+
+Product management as a job title traces to Hewlett-Packard in the 1940s. The idea is older: a 1931
+Procter & Gamble memo by Neil McElroy described "Brand Men" whose responsibilities resembled the later
+role [@mcelroy1931].
+
+![A history of product management. The axis is drawn to scale from 1980; most of the events fall after 2000. Adapted from Aakash Gupta, *The History of Product Management* [@gupta2022history], and Scott Murff.](../images/ch00/pm-history.svg){#fig-pm-history fig-alt="A timeline drawn to scale from 1980 to 2025, with a break before it for the 1940s. 1940s: product manager becomes a job title at Hewlett-Packard. 1980s: Intuit and Microsoft create product management roles. 1986: Harvard Business Review publishes The New New Product Development Game. 1995: Ken Schwaber presents SCRUM Development Process. 2001: the Agile Manifesto is published. 2002: Google starts its Associate Product Manager program. 2008: Marty Cagan publishes Inspired. 2014: Product School is founded. 2015: Dan Olsen publishes The Lean Product Playbook. 2018: Carnegie Mellon starts a master's degree in product management. 2019: U.S. News ranks product manager the top hot job for new MBA graduates. 2022, highlighted: ChatGPT launches, and AI product managers follow. Most of the events fall after 2000." width="100%"}
+
+Software companies such as Intuit and Microsoft created product management roles in the 1980s. Several
+later developments standardized how the work is done: the Scrum development process (work organized
+into short, fixed cycles called sprints), the Agile Manifesto [@beck2001] (a 2001 statement of
+principles favoring working software, delivered in small frequent steps, over long up-front plans),
+Google's Associate Product Manager program, started in 2002, and books such as Marty Cagan's
+*Inspired* [@cagan2017inspired].
+
+Each computing wave widened the field: personal computers in the 1980s, the internet in the 1990s,
+broadband and cloud computing in the 2000s, and smartphones after the iPhone in 2007. In 2011, Marc
+Andreessen wrote that "software is eating the world" [@andreessen2011], and over the following decade
+product manager became one of the most sought-after jobs for new graduates and MBAs. The launch of
+ChatGPT on November 30, 2022 began the next change: AI inside products, and coding agents that let one
+person build what used to take a team.
+
+## A week in the work
+
+Product teams usually work in sprints, short cycles of one or two weeks, each ending with something
+shipped or learned. A week for a product manager on a small team might look like this:
+
+| Day | What happens |
+|---|---|
+| **Monday** | Sprint planning with engineers and the designer. Agree on the one or two problems the team will work on and what "done" means for each. Check last week's numbers. |
+| **Tuesday** | Two interviews with users who cancelled last month. Write up what they said, did, and paid. Brief a coding agent to build a rough prototype of a simpler setup flow. |
+| **Wednesday** | Put the prototype in front of three users and watch where they get stuck. Revise the brief and have the agent fix the two worst problems. Meet with the support lead about the most common complaints. |
+| **Thursday** | Write the spec for the change the engineers will build next sprint, with the prototype attached. Review the analytics on last week's release: did the change move the activation rate? |
+| **Friday** | Stakeholder review: show leaders what the team learned and shipped, and what it will try next. Update the roadmap. |
+
+The work is varied, and much of it is talking to people: users, engineers, designers, sales, support,
+and leaders. The product manager is the person who connects what users need with what the team builds
+and what the business needs. The parts of the week that involve a coding agent were rare in a product
+manager's week a few years ago. They shorten the time between an idea and a version a user can try.
+
+## Why this course teaches building
+
+This course has you build working software with a coding agent from the first week, before you know
+what a backend is. There are three reasons.
+
+**More product managers are expected to build.** Prototypes are now a common way to communicate an
+idea, and some companies test for the ability to build one in their interviews.
+
+**Teams are judged on outcomes.** A product manager who can build and test a version quickly learns
+whether an idea solves the problem before the team has spent a sprint on it.
+
+**Building teaches judgment.** Deciding what to build, briefing an agent precisely, and checking what
+it produced are the same skills as framing a problem, writing a spec, and reviewing a team's work. Each
+build is a short, complete turn of the work, with a result you can see. The goal of the course is good
+judgment, and building gives you many more chances to practice it.
+
+The course does not try to make you a software engineer. It teaches you to build well enough to test
+ideas with real users and to ship small products, and to know what you are asking of an engineer when
+you hand off. Chapter 1 describes the two profiles the course uses to track this: the hex, which asks
+whether you can build it, and the diamond, which asks whether people can rely on you while you build
+it.
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| User | The person who uses the product. The consulting equivalent is the client's people who act on the answer. |
+| Customer | The person or organization that pays for the product. Sometimes the same as the user. |
+| Product manager | The person responsible for the team building the right thing and for whether it works for users and the business. |
+| Product trio | A product manager, a designer, and engineers working as one team. |
+| PRD (product requirements document) | A document describing what to build, for whom, and why. The consulting counterpart is a ghost deck: a draft of the expected answer. |
+| Roadmap | The order in which a team will take on problems. The consulting counterpart is a workplan. |
+| Sprint | A short, fixed cycle of work, usually one or two weeks. |
+| Stakeholder review | A meeting where leaders see what the team learned and shipped. The consulting counterpart is a steering committee. |
+| Output | What the team shipped. |
+| Outcome | The change in user behavior or business results that the output caused. |
+| Feature team, empowered product team | A team given features to build, versus a team given a problem to solve and judged on the outcome. |
+| APM | Associate product manager, an entry-level product role. |
+| Full-stack product builder | One person who can take a product from an idea to live software that customers use. |
+
+## Practice
+
+1. **User or customer?** For each product, name the user and the customer, and say whether they are the
+   same: a hospital scheduling system, a family budgeting app, a payroll tool for restaurants, and a
+   free search engine supported by ads.
+
+2. **Output or outcome?** A team's quarterly goals are: launch a new onboarding flow, raise the share of
+   new users who send their first invoice within a day from 30 to 40 percent (illustrative numbers),
+   and add dark mode. Label each as output or outcome. Rewrite each output as an outcome.
+
+3. **A consulting scenario.** A consulting firm builds a staffing tool for a chain of smoothie shops and
+   hands it to the operations team. Which product management tasks from this chapter does the firm now
+   have to do? Who are the users, and who is the customer?
+
+4. **Consult the user.** Pick a product you use every week. Write the three questions you would ask
+   another user to find the problem underneath a feature they want. Avoid any question that asks them
+   to design the solution.
+
+5. **Read a job posting with a coding agent.** Find two product manager postings at different kinds of
+   companies (a large technology company and a startup, for example) and compare them.
+
+   ```
+   Here are two product manager job postings. [PASTE BOTH]
+   Make a table with one row per responsibility or requirement and one column per posting.
+   Mark which role in this list each posting is closest to: APM, product manager,
+   technical, growth, platform, AI product manager. Then list three things the second
+   posting expects that the first does not. Quote the posting for every claim.
+   ```
+
+## Key ideas
+
+- A product manager is hired by a company to make users' problems go away in a way that also works for
+  the business, and works through a team they usually do not manage.
+- The user and the customer can be different people, and a product the customer buys and the users
+  avoid has not solved the problem.
+- Product managers used to hand engineers documents. More of them now build prototypes and working
+  software with coding agents.
+- Empowered product teams are judged on outcomes (what changed for users and the business), and
+  feature teams on output (what shipped). Consulting firms are making the same shift as they move from
+  advisor to impact partner.
+- In product work, the user is the person being consulted: interview, diagnose, structure, recommend,
+  build.
+- Product roles vary by title and by company size; the core job stays the same.
+- This course teaches building because more product managers are expected to build, teams are judged
+  on outcomes, and building is frequent practice in judgment.

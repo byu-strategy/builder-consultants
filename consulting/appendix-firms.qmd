@@ -1,5 +1,240 @@
 # Consulting firms
 
-::: {.callout-note}
-Draft in progress.
-:::
+This appendix profiles 53 firms that hire management consultants, with an emphasis on firms that have
+hired BYU students or employ BYU alumni. Use it to build your target list (Chapter 14, Getting hired in
+consulting) and to prepare for networking conversations and interviews. It is a starting point: confirm
+anything that matters to your decision with the firm's own website and with people who work there.
+
+## How to read the tables
+
+Firms are grouped by the kind of work they do. What consulting is, at the front of this book, compares
+the groups on projects, hours, pay, and where people go next.
+
+| Column | What it means |
+|---|---|
+| **Founded, headquarters** | As the firm reports them. For firms formed by mergers or spun out of larger firms, the date of the current firm or its oldest predecessor. |
+| **Hires** | Whether the firm hires consultants straight from undergraduate programs, from MBA programs, or both. |
+| **BYU pipeline** | **Recruits at BYU**: the firm runs a recruiting process on campus, so focus on its formal process and its events. **BYU alumni**: the firm employs BYU alumni but does not recruit on campus, so networking with them is the way in. **Network in**: few or no BYU alumni, so you will need cold outreach and the firm's general application. |
+| **Known for** | What distinguishes the firm, in one line. |
+
+Three cautions:
+
+- **Pipelines change.** A firm that hired from BYU last year may not this year, and the reverse. Ask
+  recent BYU hires and the career center.
+- **Offices differ.** The same firm can feel very different from one office or practice to the next.
+  Ask about the office and practice you would join.
+- **The big names are a small share of the jobs.** McKinsey, BCG, and Bain each typically hire about
+  three students a year from BYU. Most BYU students who go into consulting join one of the other firms
+  in these tables.
+
+## MBB
+
+The three largest strategy firms. Chief-executive-level strategy and transformation, private equity due diligence, and growing technology practices. The most demanding hours and travel, and the highest entry pay.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| Bain & Company | 1973, Boston, USA | Undergrad, MBA | Recruits at BYU | Known for results-based work, long client relationships, and a large private equity practice |
+| Boston Consulting Group | 1963, Boston, USA | Undergrad, MBA | Recruits at BYU | Originated the experience curve and growth-share matrix; BCG X builds technology and digital products for clients |
+| McKinsey & Company | 1926, New York, USA | Undergrad, MBA | Recruits at BYU | The largest of the three; strategy, operations, organization, and a large technology and AI practice; publishes McKinsey Quarterly and the McKinsey Global Institute |
+
+## Big Four
+
+The consulting arms of the four largest accounting firms. Strategy through implementation, at very large scale. Hours are usually more predictable than at MBB.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| Deloitte Consulting | 1845, New York, USA | Undergrad, MBA | Recruits at BYU | The largest Big Four consulting practice; strategy, technology, and government work at very large scale |
+| EY-Parthenon | 1991, Boston, USA | Undergrad, MBA | Recruits at BYU | EY's strategy and transactions practice, built on the Parthenon Group, which EY acquired in 2014 |
+| KPMG Advisory | 1897, New York, USA | Undergrad, MBA | Recruits at BYU | KPMG's consulting practice; strong in risk, compliance, deals, and technology |
+| PwC Consulting | 1998, London, UK | Undergrad, MBA | Recruits at BYU | PwC's consulting practice, from strategy through implementation, with offices in most U.S. cities |
+| Strategy& | 1914, New York, USA | Undergrad, MBA | BYU alumni | PwC's strategy practice, formerly Booz & Company; recruits separately from the rest of PwC |
+
+## Strategy boutiques
+
+Strategy firms outside MBB and the Big Four, often concentrated in certain industries or functions.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| Advancy | 1999, Paris, France | Undergrad, MBA | Network in | A Paris-based strategy boutique concentrated in chemicals, life sciences, and consumer goods |
+| Altman Solon | 2020, Boston, USA | Undergrad, MBA | Network in | Strategy work for telecommunications, media, and technology companies only |
+| Arthur D. Little | 1886, Brussels, Belgium | Undergrad, MBA | Network in | Founded in 1886 and often called the first consulting firm; strategy with an emphasis on technology and innovation |
+| Innosight | 2000, Lexington, USA | Undergrad, MBA | BYU alumni | The growth and innovation firm Clayton Christensen co-founded; part of Huron since 2017 |
+| Kearney | 1926, Chicago, USA | Undergrad, MBA | BYU alumni | Operations, procurement, and strategy; shares its origins with McKinsey |
+| L.E.K. Consulting | 1983, London, United Kingdom | Undergrad, MBA | BYU alumni | Strategy and growth work, with large life sciences and private equity practices |
+| OC&C Strategy Consultants | 1987, London, UK | Undergrad, MBA | Network in | Strategy for consumer, retail, and media companies |
+| Oliver Wyman | 1984, New York, USA | Undergrad, MBA | BYU alumni | Strategy with deep financial services and risk expertise; part of Marsh McLennan |
+| Roland Berger | 1967, Munich, Germany | Undergrad, MBA | Network in | A strategy firm founded in Germany; strong in industrial and automotive work |
+| Simon-Kucher & Partners | 1985, Bonn, Germany | Undergrad, MBA | Network in | Pricing and commercial growth; a natural fit for students who like Chapter 7's pricing math |
+
+## Technology and digital
+
+Digital transformation, data, and software that the firm builds and often runs for the client. The firms where the builder consultant's work is closest to the everyday job.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| Accenture Strategy | 1989, Dublin, Ireland | Undergrad, MBA | BYU alumni | The strategy practice inside Accenture, one of the largest technology and consulting firms in the world |
+| Credera | 1999, Dallas, USA | Undergrad, MBA | BYU alumni | Digital, data, and technology consulting, owned by Omnicom |
+| Point B | 1995, Seattle, USA | Undergrad, MBA | Network in | Employee-owned management and technology consulting |
+| Slalom | 2001, Seattle, USA | Undergrad, MBA | BYU alumni | Technology consulting delivered from local offices with limited travel |
+| West Monroe | 2002, Chicago, USA | Undergrad, MBA | Network in | Business and technology consulting, employee-owned |
+
+## Economic consulting
+
+Economic and financial analysis that supports expert testimony in lawsuits and regulatory cases. Heavy on data analysis; less travel.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| Analysis Group | 1981, Boston, USA | Undergrad, MBA | BYU alumni | Economic and financial analysis for litigation, regulation, and strategy |
+| Bates White | 1999, Washington, DC | Undergrad | BYU alumni | Economic consulting for antitrust and complex litigation, with many PhD economists |
+| The Brattle Group | 1990, Cambridge, USA | Undergrad, MBA | BYU alumni | Economic analysis for litigation and regulation, strong in energy |
+| Charles River Associates | 1965, Boston, USA | Undergrad, MBA | BYU alumni | Economic and financial analysis for litigation, regulation, and management consulting |
+| Cornerstone Research | 1989, San Francisco, USA | Undergrad, MBA | BYU alumni | Economic and financial analysis supporting expert testimony in complex lawsuits |
+| NERA Economic Consulting | 1961, New York, USA | Undergrad, MBA | Network in | Economic analysis for litigation and regulation, founded in 1961 |
+
+## Restructuring
+
+Turnarounds and companies in financial distress. Fast, intense, and hands-on.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| AlixPartners | 1981, New York, USA | Undergrad, MBA | BYU alumni | Turnarounds, restructuring, and performance improvement for companies under pressure |
+| Alvarez & Marsal | 1983, New York, USA | Undergrad, MBA | BYU alumni | Turnarounds, restructuring, and interim management with hands-on operators |
+| FTI Consulting | 1982, Washington DC, USA | Undergrad, MBA | BYU alumni | Restructuring, forensic accounting, litigation support, and crisis communications |
+
+## Private equity and transactions
+
+Due diligence and value creation for private equity investors: is this company worth buying, and how can its owner improve it?
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| Alvarez & Marsal Consumer and Retail Group | 2019, New York, USA | Undergrad, MBA | Network in | A&M's group for consumer and retail companies, staffed heavily with former industry executives |
+| Palm Tree LLC | 2010, Los Angeles, USA | Undergrad, MBA | BYU alumni | Mergers and acquisitions advice for private equity firms |
+| Stax (Grant Thornton) | 1994, Boston, USA | Undergrad, MBA | Network in | Commercial due diligence and value creation for private equity firms |
+
+## Life sciences
+
+Strategy for pharmaceutical, biotechnology, diagnostics, and medical device companies. A science background is an advantage.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| ClearView Healthcare Partners | 2007, Newton, USA | Undergrad, MBA | Network in | Life sciences strategy, with many consultants who hold science PhDs |
+| DeciBio Consulting | 2013, Los Angeles, USA | Undergrad, MBA | Network in | Strategy for diagnostics, precision medicine, and life science tools companies |
+| Putnam (Inizio Advisory) | 1988, Boston, USA | Undergrad, MBA | Network in | Life sciences strategy, part of Inizio |
+| ZS Associates | 1983, Evanston, USA | Undergrad, MBA | BYU alumni | Life sciences commercial strategy combined with data science and software |
+
+## Healthcare
+
+Strategy and operations for hospitals, health systems, payers, and health policy.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| The Chartis Group | 2009, Chicago, USA | Undergrad, MBA | BYU alumni | Strategy and operations for hospitals and health systems |
+| Huron Consulting Group | 2002, Chicago, USA | Undergrad, MBA | BYU alumni | Consulting for healthcare, higher education, and commercial clients |
+| Leavitt Partners | 2009, Washington, USA | Undergrad | BYU alumni | Healthcare policy and strategy; founded by former Utah governor Mike Leavitt |
+
+## Government and defense
+
+Consulting and technology for federal agencies and regulated industries.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| Booz Allen Hamilton | 1914, McLean, USA | Undergrad, MBA | BYU alumni | Technology and consulting for U.S. government, defense, and intelligence clients |
+| Guidehouse | 2018, McLean, VA, USA | Undergrad, MBA | BYU alumni | Consulting for government and regulated industries, formed from PwC's public sector practice in 2018 |
+
+## People and organization
+
+Talent, compensation, benefits, and organizational design.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| Korn Ferry | 1969, Los Angeles, USA | Undergrad, MBA | BYU alumni | Organizational consulting, talent strategy, and executive search |
+| Mercer | 1945, New York, USA | Undergrad, MBA | BYU alumni | Workforce, compensation, health, and retirement consulting; part of Marsh McLennan |
+
+## Regional and specialized
+
+Firms with a regional base or a specialty that does not fit the other groups, including several in Utah.
+
+| Firm | Founded, headquarters | Hires | BYU pipeline | Known for |
+|---|---|---|---|---|
+| Bridgespan Group | 2000, Boston, USA | Undergrad, MBA | Unknown | Strategy for nonprofits and philanthropy, founded by Bain leaders |
+| Cicero Group | 2001, Salt Lake City, USA | Undergrad, MBA | Recruits at BYU | A data-driven strategy firm based in Salt Lake City with a strong BYU pipeline |
+| Clarkston Consulting | 1991, Durham, USA | Undergrad, MBA | Network in | Business and technology consulting for life sciences and consumer products |
+| The Keystone Group | 1991, Chicago, USA | Undergrad | Network in | Turnarounds and performance improvement for mid-sized manufacturing and distribution companies |
+| Leader Factor | American Fork, USA | Not listed | BYU alumni | Leadership and psychological safety consulting, based in American Fork, Utah |
+| North Highland | 1992, Atlanta, USA | MBA | BYU alumni | Change and transformation consulting, staffed locally to limit travel |
+| Porsche Consulting | 1994, Bietigheim-Bissingen, Germany | Undergrad, MBA | Network in | Lean operations and strategy, a subsidiary of Porsche |
+
+## Interview steps by firm
+
+The steps each firm listed or that candidates reported, as of January 2026. Firms change their processes, so confirm with the firm and with people who interviewed recently.
+
+| Firm | Steps |
+|---|---|
+| Accenture Strategy | Application → Online Assessment → First Round (2 case + 1 fit/behavioral) → Final Round (2 case + 1 fit/behavioral) |
+| Advancy | Resume → Online Assessment (numerical + logical reasoning) → First Round (15min behavioral screening) → Final Round (2-hour in-person with CEO: 1 interviewer-led case + 1 candidate-led case + behavioral) |
+| AlixPartners | Resume → Recruiter Interview (30 min fit) → First Round (1-2 interviews, 45 min case + fit) → Final Round (2-3 case interviews with senior directors, 45 min each) → Psychological Assessment |
+| Altman Solon | Resume → HR Interview (30 min) → First Round (3 interviews: 15 min fit + 40 min case + 5 min Q&A each) → Final Round (2 interviews: same structure) |
+| Alvarez & Marsal | Resume → Phone Screen (30 min) → First Round (2-3 interviews with case + behavioral) → Final Round (2-3 interviews with case + behavioral) |
+| Alvarez & Marsal Consumer and Retail Group | Resume → First Round (1 behavioral + 1 case) → Final Round (2 case + 1 behavioral) |
+| Analysis Group | Application → First Round (1-2 behavioral interviews, 30 min virtual) → Final Round (4 back-to-back behavioral interviews in-person) |
+| Arthur D. Little | Application → Phone Screen (behavioral + market sizing) → First Round (2 case + behavioral) → Final Round (2 case + behavioral with senior interviewers) |
+| Bain & Company | Application → Testing (aptitude + psychometric) → Phone/Video Screen (20 min behavioral) → First Round (2 case interviews, 40 min each) → Final Round (2 case interviews, 40 min each) |
+| Bates White | Resume → First Round (2-on-1 case + fit/behavioral) → Final Round (3 hrs: case + behavioral + consultant chat) |
+| Booz Allen Hamilton | Application → Recruiter Screen (behavioral) → Hiring Manager Interview (situational/behavioral) → Panel Interview (2-3 people, behavioral/fit) |
+| Boston Consulting Group | Application → Online Assessment (Pymetrics for some offices) → Video Interview → First Round (2 case + behavioral) → Final Round (2 case + behavioral) |
+| The Brattle Group | Resume → First Round (behavioral + case discussion) → Final Round (multiple 1-on-1 interviews + case exercises + lunch with analysts) |
+| Bridgespan Group | Application → Resume Screen → First Round (1-2 case interviews via phone) → Final Round (2-3 case interviews + 1 behavioral interview in-person) → Offer |
+| Charles River Associates | Resume → First Round (behavioral + mini-case, 45 min) → Final Round (3 interviews: behavioral + case + group case, 30 min each) |
+| The Chartis Group | Resume → First Round (2 behavioral/case interviews via Zoom) → Final Round (3 in-person interviews: 1 case, 1 analytic case, 1 behavioral with partner) → Offer within 2-3 days |
+| Cicero Group | Application → HireVue Video Interview → First Round (case + behavioral) → Final Round (45-min case + 30-min behavioral + 1-hour presentation with data analysis) |
+| Clarkston Consulting | Resume → Phone Screen (recruiter) → Subject Matter Expert Interview → Final Round (4 interviews: behavioral + technical + case + partner) |
+| ClearView Healthcare Partners | Application → Resume Review → First Round (behavioral + life sciences case) → Final Round (market sizing case + market entry case + science discussion) |
+| Cornerstone Research | Application → First Round (2 virtual interviews: behavioral + case) → Final Round (4 interviews + lunch with analysts) |
+| Credera | Application → Behavioral Interview (Cappfinity assessment) → Technical Interview → Final Round (senior leader) |
+| DeciBio Consulting | Application → Round 1 (one-way video: market sizing case + behavioral) → Round 2 (live remote: qualitative case + behavioral) → Round 3 (3+ hour case simulation presentation to Hiring Committee) → Final Round (meet the team) |
+| Deloitte Consulting | Application → HR Screen (optional) → First Round (1-2 case + 1-2 behavioral) → Final Round (1-2 case + 1-2 behavioral + group case) |
+| EY-Parthenon | Application → Phone Screen (behavioral, 30 min) → First Round (1 case + 1 fit/behavioral, 30 min each) → Final Round (1 case + 1 fit/behavioral + 1 group case, 30-45 min each) |
+| FTI Consulting | Application → Online Assessment (numerical, verbal, logical reasoning) → First Round (30-60 min behavioral/case with Senior Analyst or Engagement Manager) → Final Round (2-3 interviews with Directors/Partners including case + behavioral) |
+| Guidehouse | Application → Phone Screen (30 min behavioral) → First Round (case + behavioral) → Final Round (3-4 interviews: mix of case + behavioral) |
+| Huron Consulting Group | Resume → Phone Screen (behavioral) → Consultant Screen (behavioral) → Final Round (case + behavioral interviews with consultants and leadership) |
+| Innosight | Application → First Round (2 case interviews, 30 min each + fit questions) → Second Round (5-hour group case with observation + partner interview) |
+| KPMG Advisory | Application → First Round (1 case + 1 behavioral, 30 min each) → Final Round (1 case + 1 behavioral + 1 written case, 30-60 min each) |
+| Kearney | Application → First Round (2 case + fit/behavioral interviews) → Final Round (2 case + 1 fit/behavioral interviews) |
+| The Keystone Group | Resume → Round 1 (behavioral/fit) → Round 2 (1 case + 1 behavioral) → Round 3 (office visit to Chicago to meet team) |
+| Korn Ferry | Application → Resume Screen → First Round (behavioral + case) → Final Round (case + fit interviews) → Offer |
+| L.E.K. Consulting | Online Application → Online Assessments (numerical + verbal reasoning) → First Round (2 case interviews + fit) → Final Round (2 case + fit + 60-min written case) |
+| Leader Factor | Not listed |
+| Leavitt Partners | Application (resume, cover letter, writing sample) → Phone Screen (30 min) → Panel Interview (video/in-person with 3 employees) → Written Case Study (1 hour timed analysis) |
+| McKinsey & Company | Application → McKinsey Solve Game → First Round (2 interviews: case + PEI each) → Final Round (2-3 interviews: case + PEI each) → Offer |
+| Mercer | Resume → Phone/Video Screen (behavioral) → First Round (1-2 case + behavioral) → Final Round (3-4 case + behavioral interviews) |
+| NERA Economic Consulting | Application (resume, cover letter, transcripts) → Phone Screen (behavioral) → Final day (5 rounds: behavioral + technical + case interviews with all levels) |
+| North Highland | Resume → Phone Screen (recruiter) → HR Interview → Manager/Technical Interview → Offer |
+| OC&C Strategy Consultants | Application → Online Assessment (45-min GMAT-style + HireVue) → First Round (2 case + 2 fit) → Final Round (2-4 interviews with Partners) |
+| Oliver Wyman | Application → Phone Screen (case + fit) → First Round (2 interviews: 1 case + 1 fit) → Final Round (3 interviews: 1 case + 1 written case + 1 fit) |
+| Palm Tree LLC | Resume → Behavioral Round (recruiting team) → Peer Fit Interview → Case Study (4-6 hrs) → Technical Review (1 hr with senior member) → Final Rounds (culture fit) |
+| Point B | Application → Phone Screen → Multiple Interview Rounds (behavioral + case scenarios) → Potential Written Work Sample/Business Case Presentation → Offer |
+| Porsche Consulting | Application → HR Phone Screen (30 min, fit questions) → Case Interview Round (CV presentation + market sizing/business case + fit) → Final Round (additional cases + partner interviews) |
+| Putnam (Inizio Advisory) | Resume Screen → Phone Interview (behavioral, for non-core schools) → First Round (2 case interviews + behavioral) → Final Round (2 case + 1 behavioral) |
+| PwC Consulting | Application → Online Assessment (Numerical, Verbal, Inductive Reasoning) → Digital Interview → First Round (Behavioral with Recruiter) → Second Round (2 case + 2 behavioral) → Final Round (2-3 case + behavioral, possible group case or written case) |
+| Roland Berger | Resume & Cover Letter → Online Reasoning Test (90 min: numerical, verbal, figurative) → First Round (case + fit) → Final Round (written case + fit + business knowledge discussion) |
+| Simon-Kucher & Partners | Application → First Round (2 interviews: case + fit) → Final Round (3 interviews: case + fit) |
+| Slalom | Application → Phone Screen (behavioral) → Virtual Interview Rounds (2-3 case + behavioral) → Final Round (case + behavioral + potential written case) |
+| Stax (Grant Thornton) | Application → Phone Screen → First Round (45-min behavioral + 45-min case) → Second Round (behavioral + Excel test + case) → Final Round (30-min behavioral with partner) |
+| Strategy& | Application → Resume Screen → First Round (2 case + fit/behavioral) → Final Round (2 case + fit/behavioral) |
+| West Monroe | Application → Video Interview (HireVue - 2 behavioral questions) → Final day (3 interviews: Case + Skills + Behavioral, 45 min each) |
+| ZS Associates | Application → Online Assessment (quant, verbal, logical) → Video Interview (8 video questions + 3 written) → Case Interviews (2-4 rounds) → Behavioral Interviews |
+
+## Researching further
+
+- **Firm career sites** list current openings, application dates, and each firm's description of its
+  interviews. Treat them as the authority on dates.
+- **Management Consulted** publishes a [firm directory](https://managementconsulted.com/consulting-firms/),
+  resume guides, and a case library. BYU Marriott students can register for free access through the
+  [Marriott registration page](https://managementconsulted.com/marriott-registration/).
+- **LinkedIn** shows which BYU and Marriott alumni work at each firm and in which office: search the
+  firm's people page with BYU as the school.
+- **People** are the best source on culture, hours, and what interviews are really like. The networking
+  section of Chapter 14 describes how to ask.
+
+Data in this appendix was compiled from Management Consulted, Levels.fyi, firm websites, and
+conversations with BYU alumni, and was last updated in January 2026.

@@ -1,5 +1,637 @@
 # Own the work: plans, teams, managing up
 
-::: {.callout-note}
-Draft in progress.
-:::
+By the end of Chapter 5, Structure the problem, you have an issue tree, a Day-1 hypothesis, and a
+ghost deck or PRD draft that shows what the finished answer might look like. None of that moves on
+its own. Work that has no owner and no date tends to stall, and on a team it stalls quietly: each
+person assumes someone else has it. This chapter is about that problem. It covers how to turn a
+structured problem into a plan with owners and dates, what it means to own a piece of the work from
+question to answer, how to keep moving when the information is incomplete, how to keep the person
+you report to informed, and how to work with a team well enough that the combined work is better
+than the parts.
+
+In the diamond (the Consultant Profile from Chapter 1, Make problems go away), this chapter is
+mostly **Ownership**: does the work move? It also covers the team side of **Collaboration**: do the
+people you work with trust you, and do they want you on the next project? Judgment asks whether you
+are doing the right work. Ownership asks whether the right work gets done, on time and complete,
+with the decisions stated rather than left for someone else to make.
+
+In the seven-step loop with a coding agent (Frame, Draft, Brief, Build, Review and redirect, Check,
+Own it), this chapter is the first and last steps applied to a whole project instead of a single
+task. The agent can draft a workplan in a minute. It cannot decide what the team commits to, notice
+that a teammate has gone quiet, or tell the client that the date will slip. Those are yours.
+
+## From issue tree to workplan
+
+A **workplan** (in product work, a **roadmap** and a **sprint plan**) converts structured thinking
+into owners, deliverables, and dates. The issue tree says what questions have to be answered. The
+workplan says who answers each one, what they will produce, and by when.
+
+### The parts of a workplan
+
+| Element | What it says | Example (consulting) | Example (product) |
+|---|---|---|---|
+| Workstream | A major area of work, one person's or one sub-team's piece | Waste analysis | Onboarding |
+| Key question | The question this workstream must answer | Which stores throw away the most fruit, and why? | Why do 80 percent of signups never finish a first quiz? |
+| Analyses or tasks | The specific work that answers it | Waste by store and hour; interviews with two store managers | Watch five new users sign up; log each step of the flow |
+| Deliverable | What exists when it is done | Two slides with action titles, and the model behind them | A shorter flow, deployed behind a release flag |
+| Owner | One named person | One consultant | One builder |
+| Due date | When it is needed | End of week 2 | End of sprint 3 |
+| Dependencies | What has to happen first | The client sends a year of waste logs | The events table exists |
+
+Two rules make a workplan useful. First, each row has **one owner**. "The team" is not an owner;
+when everyone owns something, nobody is accountable when it slips. Other people can help, but one
+person answers for it. Second, each row ends in a **deliverable**, something another person could
+open and check, rather than an activity. "Research competitors" is an activity and can go on
+forever. "A table comparing three competitors on price, hours, and menu size, with sources" is a
+deliverable, and you know when it is done.
+
+### Worked example: a smoothie chain engagement
+
+A regional smoothie chain with 40 stores throws away too much fruit and is short-staffed at the
+lunch rush. The operations vice president has hired a team of three for six weeks. The team's Day-1
+hypothesis (Chapter 5) is that stores prepare fruit to a fixed schedule instead of to expected
+sales, so they over-prepare on slow days and run short on busy ones. The recommendation they expect
+to make includes a web app store managers open each morning to plan prep and staffing.
+
+The workplan, built from the issue tree (dates illustrative):
+
+| Workstream | Key question | Deliverable | Owner | Due | Depends on |
+|---|---|---|---|---|---|
+| Diagnose waste | Where and when is fruit thrown away? | Waste by store, day, and hour, with the three largest patterns named | Consultant A | Week 2 | Waste logs from the client |
+| Demand | Can tomorrow's sales by hour be predicted well enough to plan from? | A simple forecast, tested against the last eight weeks of actual sales | Consultant B | Week 3 | Sales data |
+| Staffing | How does the schedule compare with the lunch rush? | Staff on shift versus orders per hour, for the ten busiest stores | Consultant C | Week 3 | Schedules |
+| The planning app | Will managers use a morning plan? | A deployed app, tested with three people in the store manager role | Consultant B, with A | Week 5 | Forecast; interviews |
+| Recommendation | What should the chain do, and what is it worth? | Final deck and a two-page handoff | Consultant A | Week 6 | All of the above |
+
+Read the dependencies column before anything else. The demand forecast feeds the app, and the app
+feeds the recommendation, so a slip in week 3 moves the end date unless something else changes.
+That is the chain to watch.
+
+### Roadmaps and sprint plans
+
+Product teams split the workplan into two documents with different time horizons.
+
+A **roadmap** shows the outcomes the team intends to pursue over the next few months, in order.
+The useful roadmaps name problems and outcomes ("new users get to a first quiz in under five
+minutes") more than features ("add a tutorial"), because the feature is a guess about how to reach
+the outcome and the guess may change. A common format sorts work into **now**, **next**, and
+**later**, which shows order without promising dates the team cannot know yet. Marty Cagan argues
+that roadmaps listing features with dates tend to be read as commitments, even though many of
+those features will not produce the outcome the team hoped for [@cagan2017inspired].
+
+A **sprint plan** covers a short, fixed period, often two weeks. It states one sprint goal (what
+will be true at the end that is not true now), the work that gets there, and how you will show it
+is done. Mike Cohn's *Succeeding with Agile* is a standard reference on running work in sprints
+[@cohn2009agile]. A sprint ends with a **sprint review**, where the team shows the working result to
+the people it is for, and a **retrospective** ("retro"), where the team looks at how it worked and
+decides what to change next time.
+
+The consulting and product vocabularies describe the same structure:
+
+| Consulting | Product | What it is |
+|---|---|---|
+| Workplan | Roadmap, sprint plan | Who does what, by when |
+| Workstream | Feature area, epic | One person's or team's piece |
+| Scope, statement of work | Requirements, spec | What will and will not be done |
+| Scope creep | Feature creep | The work growing past what was agreed |
+| Weekly check-in, steering committee | Sprint review, stakeholder review | Showing decision makers the work |
+| Lessons learned | Retrospective | What the team will do differently |
+
+### Plan of the day and plan of the week
+
+At a smaller scale, start each day and each week with an explicit plan. Consultants call these the
+**plan of the day** (POD) and **plan of the week** (POW). A POD is three to five lines: what you will
+finish today, and what you need from someone else to do it. A POW is the same for the week, with the
+one thing that has to be done by Friday at the top. Writing it takes a few minutes and makes two
+things visible: whether today's work moves the workplan, and whether you are waiting on someone you
+have not asked yet.
+
+### Sequence for early insight
+
+Order the work so that you learn the most important thing first. Put the analysis or test that could
+kill the Day-1 hypothesis (the riskiest assumption, in Chapter 5's terms) at the front of the plan.
+If the smoothie chain's sales cannot be forecast well enough to plan from, the planning app does not
+make sense, and the team wants to know that in week 2, while there are still four weeks left.
+
+Four principles help:
+
+1. **Test the most uncertain assumption first.** A wrong guess found early is cheap to fix.
+2. **Let early findings guide later work.** The plan for week 4 should depend on what week 2 found.
+3. **Show progress often.** Regular, small results keep the client or product lead informed and
+   confident.
+4. **Create options.** An early finding lets you change direction while there is still time.
+
+A product team does the same thing when it puts a two-day smoke test before a three-week build
+(Chapter 11, Prototype and test).
+
+### Drafting the plan with a coding agent
+
+A coding agent is useful for the mechanical part of planning: turning an issue tree into rows,
+listing dependencies, and checking that dates add up. Give it the tree and the constraints, and ask
+it to flag problems instead of only writing the table.
+
+```
+Here is our issue tree and our constraints. [paste tree]
+Team: three people, each about 12 hours a week. Six weeks. Final readout on [date].
+Draft a workplan as a table: workstream, key question, deliverable, owner, due date, dependencies.
+Each row gets one owner and a deliverable someone else could check.
+Then list: (1) any week where one person has more than 12 hours of work,
+(2) the longest chain of dependencies, and (3) the two rows most likely to slip, and why.
+Do not invent data sources we do not have; mark any row that needs data we have not been promised.
+```
+
+Then do the parts the agent cannot. Read the plan against what you know about the people: who is
+strongest at what, who is away in week 4, which client contact is slow to reply. Agree on it as a
+team. A plan nobody agreed to is a document, and nobody feels bound by it.
+
+## Owning a workstream
+
+Owning a workstream means taking responsibility for your piece from the question to the answer,
+which is more than completing the tasks listed under it. The owner of the waste workstream is
+responsible for knowing where the fruit goes and why. The spreadsheet is a means to that. If the
+spreadsheet is done and the answer is still unclear, the work is not done.
+
+What ownership looks like in practice:
+
+- **Anticipating what is needed** before someone asks. If the readout will need a number, you have
+  it ready, with its source.
+- **Flagging risks and problems early**, while there is still time to do something about them.
+- **Delivering complete work.** A draft you hand over says what is finished, what is not, and what
+  you would do next.
+- **Following up** on outstanding items without being reminded. If you asked the client for data on
+  Monday and it has not arrived by Wednesday, you ask again, and you tell your manager.
+- **Stating decisions instead of asking for them.** "I am going to use the last eight weeks of
+  sales because the earlier data has a gap; tell me by noon if you disagree" moves the work. "What
+  data should I use?" hands the decision back.
+
+What it does not look like: waiting for instructions, handing off work with the hard part left
+undone, or letting an item fall between two people because each assumed the other had it.
+
+### Owning what the agent built
+
+The last step of the loop is **Own it**. When a coding agent wrote the analysis, the slide, or the
+app, you are still the one who answers for it. The client does not care which parts the agent
+wrote. If a number in the deck is wrong, it is your number. If the app shows one store's plan to
+another store's manager, it is your bug.
+
+In practice this means the definition of done from Chapter 2, Working with a coding agent, applies
+to the whole workstream: done means you saw it work. You recomputed a number by hand, you opened
+the deployed app and used it as a store manager would, you read the sources the agent cited.
+Chapter 8, Analysis with data, covers how to check numbers. The ownership point is simpler: the
+agent's work becomes yours the moment you hand it to someone else.
+
+### Risks and bottlenecks
+
+An owner looks ahead for what could stop the work. Four kinds of risk come up on most projects:
+
+| Risk | Example | What to do about it |
+|---|---|---|
+| Data | The client cannot export the waste logs | Ask in week 1; find a proxy (purchase orders minus sales) in case it never arrives |
+| Timeline | The forecast takes twice as long as planned | Start early; build a week of buffer before the readout |
+| Stakeholder | The CFO changes their view of the problem | Meet them early and often (Chapter 13, Get it used, covers prewiring) |
+| Technical | The app cannot read the point-of-sale data | Test the connection with one day of data before building the rest |
+
+A **risk register** is this table kept current, with one owner per risk. On a small team it can be
+four lines at the bottom of the workplan. What matters is that the risk is written down where the
+team sees it, with a named person watching it.
+
+### Reprioritize without losing momentum
+
+The plan will change. New information arrives, a hypothesis is confirmed or killed, a deadline
+moves, or the client asks for something different. Change the plan when:
+
+- A key hypothesis is confirmed or killed, which changes what matters.
+- New information changes the problem itself.
+- Constraints shift: time, people, scope, budget.
+- The client or product lead redirects the work.
+
+Two habits keep a change from becoming chaos. First, change the plan in the open: update the
+document, with the date, what changed, and why. A plan that changed with no record leaves the team
+arguing later about what was agreed. Second, when something is added, say what comes out. Scope
+creep (feature creep, in product) is the work growing past what was agreed, one reasonable request
+at a time. The answer to a new request is often yes, followed by "and to make room, we will drop or
+delay this; is that the right trade?"
+
+## Tolerance for ambiguity
+
+Perfect information does not arrive on a schedule. The data has gaps, the client is unsure what
+they want, users say one thing and do another, and the deadline is fixed. **Tolerance for
+ambiguity** is the ability to make progress anyway: to form a view, state what it rests on, and keep
+moving, while staying ready to change it.
+
+| Approach that stalls | Approach that moves |
+|---|---|
+| Wait for perfect data | Use the best data available and note its limits |
+| Ask clarifying questions until the uncertainty is gone | Make reasonable assumptions and state them |
+| Freeze when uncertain | Form a hypothesis and test it |
+| Report false precision ("waste is 14.37 percent") | Use ranges and sensitivities ("12 to 16 percent; the answer holds anywhere in that range") |
+
+The 80/20 rule applies here: you can often get most of the insight from a small share of the work.
+The skill is knowing when the answer is good enough for the decision it supports. A decision about
+whether to look further at a store needs a rough number. A price printed on a menu needs an exact
+one.
+
+### Making a call with incomplete data
+
+When the data you want does not exist, make the call in four steps:
+
+1. **State the assumption.** "I am assuming fruit is prepared to the same schedule every weekday,
+   because the two managers we interviewed both said so."
+2. **Use a proxy, and say why it is reasonable.** "We do not have waste logs for 12 stores, so I
+   am estimating their waste from purchases minus sales, which matched the logged waste within 10
+   percent at the 28 stores where we have both." (Illustrative numbers.)
+3. **Bound the answer.** "This puts chain-wide waste between $X and $Y a year."
+4. **Name what would change it.** "If weekend prep runs to a different schedule, the estimate is
+   too low."
+
+Then write the conclusion with its confidence attached:
+
+> Based on 28 stores with complete logs and an estimate for the other 12, fruit waste costs the
+> chain between $X and $Y a year. Key assumption: weekday prep follows a fixed schedule.
+> Confidence: medium. We will confirm with two more store visits in week 3.
+
+The same steps apply in product work. You have six users, not six hundred, and you need to decide
+whether to rebuild onboarding. With six users, no test will settle it statistically: one person
+is about 17 percent of the sample. You can state what you saw (four of six stalled at the same step), say what you
+assume (that the next six will stall there too), choose a change that is cheap to undo, and set a
+date to look again.
+
+### Reversible and irreversible decisions
+
+How much evidence a call needs depends on how hard it is to undo. Jeff Bezos, in his letters to
+Amazon shareholders, distinguishes decisions that are like a one-way door (hard or impossible to
+reverse) from those like a two-way door (easy to reverse), and argues that most decisions are the
+second kind and should be made quickly by small groups. That distinction is useful at any scale:
+
+| Easy to reverse (decide fast) | Hard to reverse (slow down, get more evidence) |
+|---|---|
+| Which eight weeks of data to use in a first pass | Telling the client a number in the final readout |
+| A new onboarding screen behind a release flag | Deleting user data, or migrating the database |
+| The order of slides in a draft | Signing a contract, or a price promised to customers |
+| Which store to visit first | Recommending that the chain close stores |
+
+A builder consultant has more two-way doors than before. A coding agent can build a version of the
+app in an afternoon, so trying something is often cheaper than debating it. The habits that keep
+this safe are the ones in Appendix B, Shipping safely: release flags, previews, and backups that
+make a change easy to take back.
+
+### Ambiguity about the problem itself
+
+Sometimes the ambiguity is about what you were asked to do. The client said "reduce waste," and
+it is not clear whether staffing is in scope. Do not guess silently, and do not stop work to wait
+for an answer. Write down your reading of the scope, tell the person who can decide, and keep
+working on the parts that are clearly in scope while you wait. "I am treating staffing as in scope
+because it drives the lunch-rush shortfall; tell me if you see it differently" is a sentence the
+client can answer in one reply.
+
+## Managing up
+
+**Managing up** means keeping the person you report to informed, so they can do their job: answer
+the client, defend the team's work, decide what to change, and avoid surprises. In consulting
+that person is usually the engagement manager (EM), and above them the partner. In product it is the
+product lead or head of product, and often an engineering lead as well. In this course it is the
+professor or TA reviewing your work, and on a client project it can be the client's sponsor.
+
+The rule underneath all of it: **your manager should not hear bad news from someone else first.**
+A missed date reported on Tuesday, with a plan, is a problem the two of you can solve. The same
+missed date discovered on Friday in front of the client damages trust in everything else you have
+said.
+
+### The status update
+
+A good update is short and has the same five parts each time:
+
+1. **Status:** on track, at risk, or behind.
+2. **Progress:** what was finished since the last update, stated as findings where possible.
+3. **Issues:** what is blocking the work or creating uncertainty.
+4. **Asks:** what you need from the reader, and by when.
+5. **Next steps:** what will be done before the next update.
+
+Keep it to what fits on one screen and takes one minute to read. Put the status first, so a reader
+who stops after one line still knows the most important thing.
+
+### Report what you found
+
+The weakest updates list activity. The strongest report what the activity found. Compare (the findings are illustrative):
+
+| Task update | Finding update |
+|---|---|
+| "I analyzed the waste logs for 28 stores." | "Half of all waste is in the first two hours after opening, at stores that prep to a fixed schedule." |
+| "I researched three competitors." | "All three competitors close fruit prep at 2 p.m.; our client preps until close." |
+| "I added event tracking to onboarding." | "Of 80 signups, 16 finished a first quiz. Most of the rest stopped at the upload step." |
+| "I talked to five users." | "Four of five reread their notes instead of testing themselves; none had tried a quiz tool." |
+
+A finding update tells the reader what you now know and why it matters. It also shows that you
+understand your workstream, which is what makes a manager comfortable leaving it with you.
+
+### Two examples
+
+Both use illustrative numbers.
+
+A consulting update to the engagement manager, end of week 2:
+
+> **Status: at risk for the week-3 forecast.**
+> **Progress:** Waste is concentrated in the first two hours after opening at the 28 stores with
+> logs; fixed-schedule prep explains most of it.
+> **Issue:** The client has not sent sales data for the other 12 stores. Without it, the forecast
+> covers 70 percent of stores.
+> **Ask:** Can you raise it with the operations VP on Thursday's call? If it has not arrived by
+> Monday, I will build the forecast on the 28 and estimate the rest.
+> **Next:** Forecast tested against the last eight weeks for the 28 stores, by Friday.
+
+A product update to the product lead, middle of a sprint:
+
+> **Status: on track for the sprint goal (new users reach a first quiz in under five minutes).**
+> **Progress:** The new upload step is live behind a flag for our 20 beta users. Median time to a
+> first quiz dropped from 11 minutes to 4 for the eight who tried it.
+> **Issue:** Two users uploaded scanned PDFs, which the app cannot read yet.
+> **Ask:** Is scanned-PDF support in scope for this sprint, or should I show an error and move on?
+> I recommend the error message for now.
+> **Next:** Turn the flag on for everyone on Thursday if no new problems appear.
+
+Notice the ask in each. A good ask names the decision, gives your recommendation, and says what you
+will do if you do not hear back. That last part lets the work continue even when your manager is
+busy.
+
+### Bring a recommendation with the problem
+
+When you raise a problem, bring at least one proposed answer. "The data is late" is a problem.
+"The data is late; I can build on the 28 stores we have and estimate the other 12, which costs us
+some precision but keeps the date. I recommend that unless you can get the data by Monday" is a
+problem your manager can decide in one sentence. You may be overruled, and that is fine. The
+manager now has a choice instead of a task.
+
+### Managing up to a product lead
+
+A product lead often manages several teams and sees your work through a few windows: the roadmap,
+the sprint goal, the sprint review, and whatever you send them. Three habits help:
+
+- **Tie every update to the sprint goal or the outcome on the roadmap.** "Shipped the new upload
+  page" is output. "Time to a first quiz is down from 11 minutes to 4" is the outcome they are
+  responsible for.
+- **Show working software.** A short demo of the real thing, with real data, in the sprint review
+  answers more questions than a description. Chapter 9, Synthesis and answer first, covers the demo.
+- **Raise trade-offs early.** If the goal will not fit in the sprint, say so in the first few days,
+  with what you would cut, instead of at the review.
+
+## Working as a team
+
+Consulting and product work are both team work. A consulting engagement might have a partner, an
+engagement manager, and two to four consultants. A product team might have a product manager, a few
+engineers, and a designer. With coding agents, teams can be smaller: two or three builder
+consultants can now design, build, and deliver what once took a larger team. That makes each
+person's piece larger, and it makes coordination between them more important.
+
+### Roles
+
+| Consulting role | Product role | What they are responsible for |
+|---|---|---|
+| Partner | Head of product, executive sponsor | The client relationship or product direction; final say on the recommendation |
+| Engagement manager (EM) | Product lead, product manager | The workplan or roadmap, day-to-day coordination, managing the client or stakeholders |
+| Consultant, associate | Product manager, engineer, designer | Owning a workstream end to end: analysis, content, or a feature |
+| Business analyst | Associate product manager, junior engineer | Supporting analyses, research, models, smaller features |
+
+On a small student team the titles matter less than the agreement. Decide who coordinates the
+plan, who is the client's main contact, and who owns each workstream. Write it down. Rotating the
+coordinating role across projects gives each person practice at it.
+
+### Norms
+
+Team norms are the rules the team agrees to work by. Consulting teams tend to hold a standard along
+these lines:
+
+1. **Deliver what you promise.** If you commit to something, it gets done, or you say early that it
+   will not.
+2. **Raise problems early.** A problem hidden for a week is larger when it surfaces.
+3. **Prepare before meetings.** Come having read the material, with your piece ready.
+4. **Give direct feedback.** Kind and honest, about the work.
+5. **Assume positive intent.** Your teammates want the project to succeed too.
+
+Add the working agreements specific to your team in the first meeting: how you will communicate
+(one channel, not five), how fast you will reply, when you meet, how you decide when you disagree,
+and what happens if someone misses a commitment. Teams that write these down early argue less later,
+because the argument happens once, before anyone is behind.
+
+Builder teams need one more set of agreements: how the code and files are shared. Agree on who owns
+which parts of the repository, so two people's coding agents are not editing the same files at the
+same time; how work is merged (through branches and pull requests, Appendix B); and who checks the
+deployed result before the client sees it.
+
+### Working styles
+
+People work differently, and much team friction comes from differences in style that each person
+reads as a difference in effort or respect. Naming the differences reduces it.
+
+| Dimension | One end | Other end |
+|---|---|---|
+| Communication | Direct | Diplomatic |
+| Decision making | Fast, intuitive | Slow, analytical |
+| Work preference | Solo focus | Collaborative |
+| Feedback | Blunt | Gentle |
+| Planning | Structured | Flexible |
+
+In the first meeting, have each person place themselves on each line and say what helps them do
+their best work. A teammate who prefers to think alone before discussing is not disengaged; one who
+decides quickly is not careless. The team needs both, at different moments.
+
+### Psychological safety
+
+Amy Edmondson's research on work teams found that teams learn more when members share a belief that
+it is safe to take interpersonal risks: to admit a mistake, ask a question, or disagree, without
+being embarrassed or punished for it. She called this **psychological safety** [@edmondson1999psychological].
+It matters for the habits in this chapter. A team member who fears looking incompetent will hide a
+slipping date or a broken number until it is too late. Teams build safety through small, repeated
+behavior: thanking the person who raised a problem, admitting your own mistakes in front of the
+team, and responding to bad news by asking what is needed next.
+
+### Giving feedback
+
+Feedback is how a team, and each person on it, gets better. A simple structure is
+**situation, behavior, impact** (SBI):
+
+- **Situation:** when and where it happened.
+- **Behavior:** what the person did, described so that a camera could have recorded it.
+- **Impact:** the effect it had.
+
+> In yesterday's client call (situation), you answered the CFO's question about savings before
+> we had checked the number (behavior). She wrote it down, and if the check changes it, we will
+> have to correct it in front of her (impact).
+
+SBI keeps feedback about behavior, which the person can change, instead of character, which they
+cannot. "You jumped ahead" is a judgment. The SBI version is a fact they can act on. Give feedback
+soon after the event, in private when it is critical, and about one or two things at a time.
+
+### Receiving feedback
+
+1. **Listen fully.** Do not interrupt or defend.
+2. **Ask clarifying questions.** "Can you give me an example?" "What would better have looked
+   like?"
+3. **Thank them.** Giving feedback takes effort, and a defensive response makes the next person
+   less likely to bother.
+4. **Decide what you will do differently,** and do it where they can see it.
+
+You do not have to agree with all feedback. You do have to understand it before you decide.
+
+### Conflict
+
+Teams disagree. Some disagreement is the reason to have a team: different people see different
+parts of the problem.
+
+| Healthy conflict | Unhealthy conflict |
+|---|---|
+| Debating the best approach to a problem | Personal attacks |
+| Pushing back on weak logic | Avoiding hard conversations |
+| Disagreeing about priorities | Letting resentment build |
+| Arguing over what the data shows | Talking about a teammate instead of to them |
+
+When conflict turns unhealthy, four steps help:
+
+1. **Address it directly.** Talk to the person, not about them.
+2. **Describe behavior, not character.** "The draft came in two days after the date we agreed,"
+   not "You are unreliable."
+3. **Seek to understand.** Ask what is going on from their side. A missed date often has a reason
+   the rest of the team did not know about.
+4. **Escalate if needed.** If the two of you cannot resolve it, bring in the engagement manager,
+   product lead, or instructor, together.
+
+Once the team has argued and decided, everyone works to make the decision succeed, including the
+people who argued against it. Amazon's leadership principles call this "disagree and commit." The
+alternative, where people who lost the argument hold back effort, leaves the team with a decision
+nobody is carrying out.
+
+### One voice to the client
+
+A team presents one answer. Before any client meeting or product review, align on the storyline,
+the numbers, and who covers what. A client who hears two consultants give different figures for the
+same savings will doubt both, and a stakeholder who hears the engineer contradict the product manager
+in a review will wonder who is right. Disagree inside the team; present a single recommendation
+outside it. Chapter 9 covers building the storyline; Chapter 13 covers bringing stakeholders along.
+
+## Coachability
+
+Coachability is the habit of seeking feedback, taking it in, and showing improvement quickly. It
+belongs to the Collaboration axis of the diamond because it is how people decide whether working
+with you is worth their effort. A manager gives more time and harder problems to the person who
+applies feedback the first time.
+
+### Seek it
+
+Ask for feedback instead of waiting for it, and ask specifically. "Any feedback?" usually gets
+"looks good." Questions that get useful answers:
+
+- "What is one thing that would make this deck clearer to the CFO?"
+- "Where did you get lost in the demo?"
+- "If you had to cut one slide, which one?"
+- "What would you have done differently on the forecast?"
+
+Ask people who will be honest, including people who see the work differently than you do. A user
+who struggled with your app is a better source than a teammate who built it with you.
+
+### Sort it
+
+When feedback comes from several people at once, sort it before acting on it:
+
+- **Must fix:** errors, anything that would mislead the client or break for a user.
+- **Should fix:** changes that make the work clearer or more useful.
+- **Could fix:** preferences and polish.
+
+Then look across sources for patterns. One person disliking a chart is a preference. Three people
+asking what the same chart means is a problem with the chart. Feedback you have heard more than once
+is the most valuable kind, because it is about you and not only about one piece of work.
+
+### Show it
+
+Coachability is visible only in the next piece of work. Make the change, and where it helps, show
+the before and after: "You said the first draft buried the savings number; it is now the title of
+slide 2." That closes the loop for the person who gave the feedback and makes them more willing to
+give it again.
+
+Coachability also applies to your own record. A sprint retrospective or a post-project review is
+feedback you give yourself: what you planned, what happened, and what you will do differently. A
+coding agent can help you assemble the record (what you committed, when, where you got stuck), and
+it is often more accurate about where the time went than memory is. The decision about what to
+change is yours.
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| Workplan (consulting); roadmap and sprint plan (product) | A plan that turns the structured problem into owners, deliverables, and dates. A roadmap covers months of outcomes in order; a sprint plan covers a short fixed period |
+| Workstream (consulting); feature area or epic (product) | One person's or sub-team's piece of the work, defined by the question it answers |
+| Deliverable | Something another person can open and check, as opposed to an activity |
+| Dependency | Work that has to finish before another piece can start |
+| Sprint | A short, fixed period of work, often two weeks, with one goal |
+| Sprint review (product); check-in or steering committee (consulting) | Showing the people the work is for what was done |
+| Retrospective, retro (product); lessons learned (consulting) | The team's review of how it worked and what it will change |
+| Plan of the day, plan of the week (POD, POW) | A short written plan at the start of each day and week |
+| Scope creep (consulting); feature creep (product) | The work growing past what was agreed, one request at a time |
+| Risk register | A list of what could stop the work, each with a named owner and a response |
+| Tolerance for ambiguity | Making progress with incomplete information: forming a view, stating its basis, and staying ready to change it |
+| Proxy | Data used in place of data you cannot get, with a reason it is close enough |
+| One-way and two-way doors | Decisions that are hard to reverse and decisions that are easy to reverse |
+| Managing up | Keeping the person you report to informed so they are not surprised and can decide quickly |
+| Engagement manager (consulting); product lead (product) | The person who runs the plan day to day and reports to the client or leadership |
+| Psychological safety | A shared belief on a team that it is safe to admit mistakes, ask questions, and disagree |
+| SBI | Situation, behavior, impact: a structure for feedback about behavior instead of character |
+| Disagree and commit | Arguing a decision fully, then working to make it succeed once it is made |
+| Coachability | Seeking feedback, sorting it, and showing improvement in the next piece of work |
+
+## Practice
+
+1. **Build a workplan (consulting).** A regional bakery chain with 15 locations wants to know
+   whether to add a delivery service. Your team of three has four weeks. Draw a short issue tree,
+   then turn it into a workplan with five rows: workstream, key question, deliverable, owner, due
+   date, dependencies. Mark the longest chain of dependencies and the one row you would start on
+   day 1 because it could change everything else.
+
+2. **Rewrite a status update (product).** Rewrite this update to a product lead using the five
+   parts, reporting findings instead of tasks, and ending with an ask that includes your
+   recommendation and what you will do if you do not hear back: "This week I worked on onboarding.
+   I added some tracking and talked to a few users. Still working on the upload page. Will keep
+   going next week."
+
+3. **Make a call with incomplete data.** You are estimating how much a 40-store smoothie chain
+   could save by preparing fruit to forecast instead of to a fixed schedule. You have waste logs
+   for only half the stores. Write the four steps (assumption, proxy, bound, what would change it)
+   and a three-line conclusion with a confidence level. Then classify three decisions on the
+   project as one-way or two-way doors, and say how much evidence each needs.
+
+4. **Plan with a coding agent, then check it.** Give a coding agent the issue tree from exercise 1
+   (or your own project's) and this prompt:
+
+   ```
+   Draft a workplan from this issue tree as a table: workstream, key question, deliverable,
+   owner, due date, dependencies. Team of three, about 10 hours a week each, four weeks.
+   Then list any week where one person is over 10 hours, the longest dependency chain,
+   and the two rows most likely to slip, with reasons. Mark any row that needs data we
+   have not been promised.
+   ```
+
+   Review what it returns. Find at least two things you would change because of something the agent
+   could not know (a person's strengths, a client's habits, a data source that does not exist), and
+   write one sentence on each.
+
+5. **Team charter and feedback.** With your team, write a one-page charter: roles, how you
+   communicate, how fast you reply, how you decide when you disagree, how the repository and files
+   are shared, and what happens when someone misses a commitment. Then each person writes one
+   piece of SBI feedback for another teammate about a real piece of work, and one specific question
+   to ask the instructor or a user about their own work.
+
+## Key ideas
+
+- A workplan (roadmap and sprint plan, in product) turns the issue tree into rows with one owner, a
+  checkable deliverable, a date, and dependencies. Read the dependencies first.
+- Sequence the work so the riskiest assumption is tested first, while there is time to change
+  direction.
+- Owning a workstream means answering its question; finishing its tasks is only part of that. Work a coding agent
+  produced becomes yours when you hand it to someone else.
+- Change the plan in the open, with the date and the reason, and say what comes out when something
+  new goes in.
+- Tolerance for ambiguity means stating assumptions, using proxies, giving ranges, and moving.
+  Spend more evidence on decisions that are hard to reverse.
+- Your manager or product lead should not hear bad news from someone else first. Updates lead with
+  status, report findings, and end with an ask that carries your recommendation.
+- Teams work better with written norms, named roles, agreed ways to share code and files, and enough
+  psychological safety that problems surface early.
+- Coachability is seeking specific feedback, sorting it, and showing the change in the next piece of
+  work.

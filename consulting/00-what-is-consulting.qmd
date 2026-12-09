@@ -1,5 +1,307 @@
 # What consulting is
 
-::: {.callout-note}
-Draft in progress.
+An organization has a problem it cannot make go away on its own. Sales are flat, a new competitor is
+taking share, costs are rising faster than prices, a merger needs two companies to work as one. It
+hires a consulting firm to make that problem go away. That is the whole job, and the rest of this book
+is about doing it well.
+
+This chapter describes the profession before you start practicing it: who hires a consultant and why,
+what consultants hand their clients, how that is changing, the kinds of firms that do the work, where
+the profession came from, and what a week on an engagement looks like. It ends with the reason a
+consulting course now teaches you to build software. Read it before the first case interview.
+
+## Who hires a consultant, and why
+
+A client hires a consultant when a problem matters and the organization cannot solve it alone. The
+reasons fall into four groups:
+
+| Reason | What the client lacks | Example |
+|---|---|---|
+| **Expertise** | Specialized knowledge or a method it has not used before | A regional bank wants to price small-business loans with a model and has no one who has built one |
+| **Capacity** | Enough people to do the work on time | A manufacturer must integrate an acquisition in six months while running both plants |
+| **Objectivity** | Distance from the problem | A family business needs someone outside the family to say which product line should close |
+| **Credibility** | An outside voice the board, investors, or regulators will accept | A private equity firm wants an independent view of a market before it buys a company in it |
+
+The people who hire consultants are usually senior: chief executives, functional leaders such as a
+chief operating officer or chief marketing officer, boards, and private equity partners. Governments,
+universities, hospitals, and nonprofits hire them too. Inside the client, three roles matter, and they
+are often three different people:
+
+- **The buyer** approves the budget and signs the engagement letter (the contract that sets the scope,
+  the fees, and the terms).
+- **The sponsor** owns the problem day to day and is the person the team reports to.
+- **The users** are the people who will act on the answer: the store managers who adopt a new staffing
+  plan, the sales team that uses a new pricing tool.
+
+A recommendation the buyer likes and the users ignore has not made the problem go away. You will meet
+this distinction again in Chapter 13, Get it used, which covers stakeholders, adoption, and handoff.
+
+## What consultants deliver
+
+### Then: documents and meetings
+
+For most of the profession's history, the work product was a set of documents and the meetings in
+which they were presented:
+
+- **Slide decks.** The storyline of findings and a recommendation, built in PowerPoint, presented to a
+  steering committee (the group of client executives who oversee the engagement).
+- **Spreadsheet models.** A market size, a business case, a cost model, built in Excel and handed over
+  as a file.
+- **Reports and memos.** Longer written analyses, often appendices to the deck.
+- **Workshops.** Sessions in which the consultants walk client teams through the analysis and agree on
+  next steps.
+
+Those deliverables still matter. A board that must decide whether to enter a market needs a clear
+recommendation it can read in ten minutes, and a deck is a good format for that.
+
+### Now: more of it is working technology
+
+More consulting deliverables are now working technology that the client keeps using after the
+consultants leave:
+
+- A **pricing tool** that sales representatives use on every quote, in place of a pricing
+  recommendation in a deck.
+- A **dashboard** on live data that the operations team checks each morning, in place of a one-time
+  analysis of last year's numbers.
+- A **website or web application** that store managers use to plan staffing, or that customers use to
+  get a quote, in place of a process diagram that describes what they should do.
+- A **full-stack product**: an application with a database, sign-in, and an interface, which the
+  client runs as part of its business.
+
+Much of what a consultant used to build in Excel can now be a website. A spreadsheet on a shared drive
+that fifty people open and edit becomes fifty slightly different copies. A web application keeps one
+current version, lets many people use it at once, and stores what they enter in a database. A coding
+agent can build a working first version of such a tool in days, which is why this has become practical
+for a consulting team and not only for an engineering department.
+
+Not every deliverable should be software. Chapter 10, Design, gives the test: build software when many
+people will use it, when it will be updated after the engagement, or when it needs to collect data over
+time. A deliverable read once by a few decision makers stays a document.
+
+## From advisor to impact partner
+
+The change in deliverables comes with a change in how firms are paid. Consulting fees take three
+common forms:
+
+| Fee type | How the client pays | Who carries the risk that the problem stays |
+|---|---|---|
+| **Time and materials** | For the hours the team works, at agreed rates | The client |
+| **Fixed fee** | An agreed price for an agreed scope | Shared: the firm absorbs overruns, the client absorbs a weak result |
+| **At-risk or outcome-based** | Part or all of the fee depends on a measured result, such as cost saved or revenue gained | The firm |
+
+An advisor is paid for advice. An impact partner is paid, at least in part, for results. Firms have
+used results-based fees for decades (Bain built its reputation on measurable results for clients), and
+the share of work priced this way is growing. In November 2025, Michael Birshan, McKinsey's managing
+partner for the UK, Ireland, and Israel, told reporters, "We're doing more performance-based
+arrangements with our clients," and said that about a quarter of the firm's global fees came from
+outcome-based pricing [@thompson2025mckinsey].
+
+For you, the consequence is simple. When a fee depends on the outcome, a recommendation that the client
+does not act on earns nothing. The firm has to stay until the problem goes away, which more often means
+building the tool, getting people to use it, and measuring whether it worked. That is the work this
+book teaches.
+
+## Where a consultant acts like a product manager
+
+When the deliverable is a tool the client keeps using, the consultant takes on work that belongs to a
+product manager. The tool has **users** (the people at the client who use it every day), and they are
+often different from the executive who hired the firm. It has a **launch**, and a launch can fail. It
+needs to be **adopted**, which means people choose it over the way they did the work before. And
+someone has to **measure** whether it made the problem go away.
+
+A consultant who builds a pricing tool for a sales team is running a small product cycle inside an
+engagement: discovery with the sales representatives, a prototype, testing, a launch, and a handoff to
+the person at the client who will own it. The product vocabulary in this book (user, prototype,
+adoption, retention) is the vocabulary of that part of the work. Chapter 1, Make problems go away,
+makes the case that consulting and product management are one job with two kinds of product.
+
+## Kinds of firms
+
+Consulting firms differ in the problems they take on, the clients they serve, how they staff work, and
+what life is like inside them.
+
+| Kind | Examples | Typical work |
+|---|---|---|
+| **MBB** (the three largest strategy firms) | McKinsey & Company, Boston Consulting Group, Bain & Company | Strategy and transformation for chief executives and boards; private equity due diligence |
+| **Big Four consulting arms** | Deloitte, PwC (including Strategy&), EY (including EY-Parthenon), KPMG | Strategy, operations, technology, risk, and deals, at very large scale |
+| **Strategy boutiques** | Oliver Wyman, L.E.K., Kearney, Roland Berger, Simon-Kucher | Strategy work, often concentrated in certain industries or functions (pricing, for example) |
+| **Technology and implementation firms** | Accenture, Slalom, West Monroe, Credera | Digital transformation, data, and software built and run for the client |
+| **Economic consulting** | Cornerstone Research, Analysis Group, Charles River Associates | Analysis and expert testimony for lawsuits and regulatory cases |
+| **Restructuring** | Alvarez & Marsal, AlixPartners, FTI Consulting | Turnarounds and companies in financial distress |
+| **Industry specialists** | ZS (life sciences), Huron (healthcare and higher education), Bridgespan (nonprofits), Cicero (Utah-based, data-driven strategy) | Deep work in one sector |
+| **Internal strategy teams** | Corporate strategy or "internal consulting" groups inside large companies | Consulting-style projects for their own company's executives |
+
+The differences matter for your career. The table below summarizes the usual pattern; individual firms
+and offices vary.
+
+| Factor | MBB | Big Four | Boutiques and specialists |
+|---|---|---|---|
+| **Projects** | Chief-executive-level strategy | Strategy through implementation and technology | Specialized domains |
+| **Hours and travel** | Most demanding | Generally more predictable | Varies by firm |
+| **Pay** | Highest at entry | Competitive | Varies widely |
+| **Common next jobs** | Corporate strategy, private equity, technology companies | Corporate functions, industry roles | Roles in the specialty's industry |
+
+The appendix, Consulting firms, profiles more than fifty firms that hire consultants, with where each
+recruits, what its interviews involve, and how strong its ties to BYU are.
+
+## A short history
+
+Management consulting is a little over a century old. Its history explains several habits you will
+pick up in this course.
+
+**Scientific management (1880s to 1920s).** Frederick Winslow Taylor studied factory work with
+time-and-motion studies and argued that work could be measured and improved by method. Arthur D.
+Little, founded in 1886 as a chemical research firm, became one of the first firms to advise on
+broader business questions.
+
+**General management firms (1910s to 1950s).** Booz Allen Hamilton (1914) and McKinsey & Company (1926)
+advised companies on organization, cost control, and management systems. Under Marvin Bower, McKinsey
+built a professional model on the pattern of law firms, with a code of conduct and a structured
+approach to problems that the large firms still use.
+
+**Strategy (1960s and 1970s).** The growth of large, diversified companies after the Second World War
+created demand for advice on where to compete. Bruce Henderson founded the Boston Consulting Group in
+1963, and BCG introduced the experience curve and the growth-share matrix. Bill Bain and colleagues
+from BCG founded Bain & Company in 1973 and built it around long client relationships and measurable
+results.
+
+**Scale and technology (1980s and 1990s).** Firms expanded worldwide and into mergers, privatization,
+and restructuring. Technology consulting grew alongside strategy, led by firms such as Accenture and
+IBM's consulting business, and the accounting firms built large consulting practices.
+
+**Digital, data, and AI (2000 to the present).** The strategy firms added digital and technology arms
+that build software for clients (BCG X and McKinsey's technology practice are examples). Boutiques
+and freelance platforms compete for work the large firms once owned. Coding agents now let a small
+consulting team build working software, and more firms deliver tools along with recommendations.
+
+Frameworks you will use or meet in this course came out of this history or were popularized by it: the
+growth-share matrix, the GE-McKinsey matrix, value chain analysis, zero-based budgeting, and the
+consulting habit of structuring a problem before answering it.
+
+## A week in the work
+
+Consultants usually work in small teams on one engagement at a time, often for several weeks to a few
+months. A
+typical team has a partner who owns the client relationship, an engagement manager (or project leader)
+who runs the work day to day, and two to four consultants or analysts, each of whom owns a workstream:
+one part of the problem, such as the market sizing or the cost model.
+
+A week for a junior consultant might look like this:
+
+| Day | What happens |
+|---|---|
+| **Monday** | Team kickoff for the week. Review the workplan, agree on what each workstream must produce by Friday, and update the storyline. Travel to the client site, if the engagement is on site. |
+| **Tuesday** | Interviews with client employees and customers. Pull data. Brief a coding agent to clean the data set and build the first version of the analysis. |
+| **Wednesday** | Check the agent's work (do the numbers tie, do the sources say this), redirect it, and turn findings into slides. Show a prototype of the tool to two of its future users and note where they get stuck. |
+| **Thursday** | Internal team check-in with the engagement manager. Revise the storyline. Prewire the main findings with the client sponsor so nothing on Friday surprises them. |
+| **Friday** | Working session or steering committee meeting with the client. Agree on decisions and next steps. Travel home. |
+
+The work is demanding, fast, and collaborative. You will be given an unfamiliar problem and expected to
+be useful on it within days. You will be asked for an answer before all the data is in. Your manager
+will rewrite your slides, and reading the rewrite closely is one of the fastest ways to learn. The
+diamond in Chapter 1 (Judgment, Ownership, Communication, Collaboration) describes what makes someone
+good at this week.
+
+The parts of the week that involved a coding agent were not part of a junior consultant's week a few
+years ago. They take time away from building spreadsheets by hand, and the time they free goes to
+interviews, checking, and the client. Chapter 1 discusses where those freed hours go.
+
+## Why this course teaches building
+
+This is a consulting course, and you will spend much of it building software with a coding agent.
+There are three reasons.
+
+**More of the deliverables are software.** If the best answer to a client's problem is a tool that a
+sales team uses every day, a consultant who can only describe that tool in a deck has to hand the job
+to someone else, and the client pays twice and waits longer. A consultant who can build a working
+version can test it with users while the engagement is still running.
+
+**Firms are paid more often for outcomes.** As more fees depend on results, firms value people who can
+carry a recommendation through to something that works and is used.
+
+**Building teaches judgment.** Deciding what to build, briefing an agent precisely, and checking what
+it produced are the same skills as structuring a problem, delegating an analysis, and reviewing it.
+Each build is a short, complete turn of the work, with a result you can see. The goal of the course is
+good judgment, and building gives you many more chances to practice it.
+
+The course does not try to make you a software engineer. It teaches you to recognize which deliverables
+should be software, to build those well enough to test with real users, and to know when to bring in an
+engineer. Chapter 1 describes the two profiles the course uses to track this: the hex, which asks
+whether you can build it, and the diamond, which asks whether a client can rely on you while you build
+it.
+
+::: {.content-visible when-profile="consulting"}
+In this course, Tuesdays teach one chapter and Thursdays are case interviews. Guests from consulting
+firms visit on most Tuesdays; prepare a question for each one. Chapter 14, Getting hired in consulting,
+covers recruiting.
 :::
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| Client | The organization that hires the consulting firm. The product equivalent is the customer, and the people who use what is built are users. |
+| Buyer, sponsor, users | The person who approves the budget, the person who owns the problem day to day, and the people who act on the answer or use the tool. |
+| Engagement | One consulting project, from the signed letter to the handoff. The product equivalent is a product cycle. |
+| Engagement letter | The contract for an engagement: scope, fees, and terms. Also called a statement of work. |
+| Steering committee | The group of client executives who oversee an engagement and make its decisions. In product work, a stakeholder review. |
+| Workstream | One part of an engagement owned by one consultant, such as the cost model or the customer research. |
+| Deliverable | What the team hands the client: a deck, a model, a report, a workshop, or a working tool. |
+| Time and materials | A fee based on hours worked. |
+| Fixed fee | An agreed price for an agreed scope. |
+| At-risk or outcome-based fee | A fee that depends, in part or whole, on a measured result. |
+| Impact partner | A firm paid in part for results and expected to stay until the problem goes away. |
+| MBB | McKinsey, BCG, and Bain. |
+| Big Four | Deloitte, PwC, EY, and KPMG, accounting firms with large consulting practices. |
+| Boutique | A smaller firm that concentrates on an industry or a function. |
+| Builder consultant | A consultant who gives the recommendation and builds the software it recommends. |
+
+## Practice
+
+1. **Buyer, sponsor, users.** A hospital system hires a firm to cut emergency room wait times. Name the
+   likely buyer, sponsor, and users. Write one sentence on what would happen if the team presented only
+   to the buyer.
+
+2. **Document or software?** A regional grocery chain hires a firm to decide which of its 40 stores to
+   remodel first. The team produces (a) a ranking of stores for the board, (b) a model of remodel
+   payback, and (c) a tool store managers use each week to report remodel progress. For each, decide
+   whether it should be a document or software, and give the reason using the three-part test from this
+   chapter.
+
+3. **Fee types.** A firm proposes to reduce a client's freight costs. Write one sentence describing the
+   engagement priced each of three ways: time and materials, fixed fee, and outcome-based. Which would
+   you prefer as the client, and which as the firm? Why?
+
+4. **A product scenario.** A software company's product manager asks an outside firm to find out why
+   small business customers cancel in their second month. Who is the client, and who are the users the
+   firm needs to talk to? What would the firm deliver if it were an advisor, and what if it were an
+   impact partner?
+
+5. **Research a firm with a coding agent.** Pick one firm from the appendix and have an agent draft a
+   one-page profile. Check every claim it makes against the firm's own website before you keep it.
+
+   ```
+   Draft a one-page profile of [FIRM NAME] for a student deciding where to recruit.
+   Cover: what kind of firm it is (MBB, Big Four, boutique, technology, specialist),
+   the industries and functions it concentrates on, how it describes its deliverables,
+   whether any of its work is building software or tools for clients, and how it prices
+   work if it says so publicly. For each claim, give the URL of the page it came from.
+   Mark anything you could not find a source for as "unverified."
+   ```
+
+## Key ideas
+
+- A client hires a consultant to make a problem go away, usually for expertise, capacity, objectivity,
+  or credibility it lacks.
+- The buyer, the sponsor, and the users are often different people, and the problem is gone only when
+  the users act.
+- Deliverables used to be decks, models, reports, and workshops. More of them are now working
+  technology the client keeps using: pricing tools, dashboards, websites, and full applications.
+- Firms are moving from advisor to impact partner, with more fees tied to results. McKinsey has said
+  about a quarter of its global fees are now outcome-based.
+- When a deliverable is a tool, the consultant does product work: users, launch, adoption, and
+  measurement.
+- Firms differ in the problems they solve, the hours and travel they ask for, and where their people go
+  next. The best firm for you is the one that fits your goals.
+- This course teaches building because more deliverables are software, more fees depend on outcomes,
+  and building is frequent practice in judgment.

@@ -39,7 +39,7 @@ book:
     - appendix/c-browser-and-developer-tools.qmd
     - appendix/d-logic-of-value.qmd
     - appendix/e-consulting-and-product-terms.qmd
-        - consulting/appendix-firms.qmd
+    - consulting/appendix-firms.qmd
 format:
   html:
     theme: [cosmo, theme.scss, theme-consulting.scss]

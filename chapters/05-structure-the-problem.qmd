@@ -1,5 +1,557 @@
 # Structure the problem: issue trees, MECE, hypotheses
 
-::: {.callout-note}
-Draft in progress.
+Chapter 4, *Diagnose before you define*, ended with a defined problem: one statement of the gap to
+close, agreed with the person who will act on the answer. A defined problem is still too large to
+work on directly. "What should the bakery chain change so morning sales recover?" is not something
+you can look up, analyze in a spreadsheet, or hand to a teammate on Monday morning. Neither is "how
+can club treasurers know who owes, with less time?"
+
+This chapter covers how to break a defined problem into parts you can answer, how to form an answer
+early so the work has direction, and how to find the part most likely to make that answer wrong.
+Consultants call these steps 2 and 3 of the seven-step process: disaggregate the problem, then
+prioritize the issues. Product managers call the same work mapping opportunities, naming
+assumptions, and finding the riskiest one. In the loop with a coding agent, structure is what turns
+Frame into a Draft and a Brief: an agent can work one branch of a well-built tree, and it cannot
+choose the tree for you.
+
+The two examples from Chapter 4 continue here, and their numbers are still illustrative: a regional
+bakery chain with 14 stores whose morning sales have fallen, and a student builder considering a
+dues tracker for club treasurers.
+
+## Reason from first principles
+
+**The idea:** break a problem into its basic parts, establish the facts about each part, and build
+the answer back up from those facts. The alternative is reasoning by analogy: assuming something
+must be the way it has always been.
+
+Around 2002, Elon Musk priced a rocket by its raw materials (aerospace-grade aluminum, titanium,
+copper, and carbon fiber) and found that they came to about 2% of a typical rocket's price
+[@anderson2012musk]. The other 98% came from how rockets were bought and built: cost-plus government
+contracts that paid suppliers their costs plus a guaranteed profit, layers of subcontractors that
+each added a margin, and rockets that were thrown away after one flight. SpaceX's strategy answered
+each cause: fixed prices, parts built in-house, and reusable rockets.
+
+Reasoning by analogy would have said that rockets are expensive because rockets have always been
+expensive. Breaking the price into parts showed where the cost sat and which parts could change.
+
+The same move applies to smaller problems. "Morning sales are down" becomes transactions times
+average ticket, and transactions become customers who came in, minus customers who left the line.
+"Treasurers spend Sunday on dues" becomes the minutes spent collecting, matching, chasing, and
+reporting. Each part can be measured, and once it is measured, you can see which part changed.
+
+The breakdown works only if the parts pass two tests: they must not overlap, and together they must
+cover the whole. That is MECE.
+
+## MECE: no overlaps, no gaps
+
+**MECE** (pronounced "mee-see") stands for **mutually exclusive, collectively exhaustive**. A list
+of parts is MECE when:
+
+- **Mutually exclusive:** no two parts overlap. Each case falls in exactly one.
+- **Collectively exhaustive:** together the parts cover every case. Nothing falls outside.
+
+Barbara Minto developed and popularized the idea at McKinsey as part of the Pyramid Principle
+[@minto1978pyramid]. Overlapping parts count the same cause twice. A gap can hide the real answer.
+Product teams have no common name for MECE, and they need it as much as consultants do: a list of
+reasons users leave, a set of customer segments, and a list of risks are all better when they are
+MECE.
+
+### Every MECE structure is a partition
+
+A partition splits a set into pieces with no overlaps and no gaps. The logic is the same in every
+MECE structure. What changes is what you are splitting, and whether you can count it.
+
+| | Accounting MECE | Conceptual MECE |
+|---|---|---|
+| What it splits | Things you can count: dollars, customers, hours | Possibilities: causes, options, risks |
+| The test | Do the pieces add up to the total? | Is anything missing or named twice? |
+| Example | Rocket price = materials (about 2%) + everything else (about 98%) | Why the 98% is so high: cost-plus contracts, subcontractor layers, single use |
+| Typical use | Finding where a quantity sits or where it changed | Explaining why, or laying out options and risks |
+
+Accounting MECE applies to any countable unit. Boston Consulting Group's 2016 work for the Dallas
+City Council split the city's roughly 350,000 dogs into three places: with an owner, loose on the
+street, or in the shelter [@bcg2016dallas]. Each dog is in exactly one place, so the pieces sum to
+the whole population, and the problem becomes a question of what flows into and out of each place.
+
+The causes in a conceptual split often cut across the pieces of an accounting split. Cost-plus
+contracts raised labor, overhead, and supplier margins at the same time, and throwing rockets away
+wasted the materials too. The three rocket causes therefore cannot be added up to 98%.
+
+### The two kinds sit on a spectrum
+
+Analysts push a split toward counting as far as the evidence allows.
+
+| Example | How well it adds up |
+|---|---|
+| Dollars, hours, dogs | Exact sums |
+| Customers who left, each tagged with one main reason | Sums once each case is tagged |
+| Price versus volume in a revenue tree | Mostly sums, with a small interaction term |
+| Causes that interact, such as the rocket causes | No defensible way to divide the total |
+| Strategic options | Logic only, unless you assign probabilities |
+
+Three conditions push a split toward conceptual: a case that fits two pieces (a customer who left
+over price and over service), causes that interact, and nothing to count. To move a split toward
+counting, choose a unit of analysis. "Why are customers leaving?" becomes "Of the customers who
+left, how many name each main reason?" Stop before the numbers stop meaning anything.
+
+### Completeness changes the recommendation
+
+BCG showed the Dallas City Council why single actions fail. Picking up every loose dog leads owners
+to replace pets from the large supply of new dogs. A bigger shelter fills up. Spaying and neutering
+alone leaves owned pets roaming. Each fix covers one piece of the system and leaves a gap in
+another, so BCG's seven recommendations were designed to be adopted together [@bcg2016dallas]. A
+structure that missed one of the three places would have produced a recommendation that left the
+problem in place.
+
+### Structures that are MECE by construction
+
+The safest structures are MECE because the arithmetic guarantees it:
+
+- Revenue = price × volume
+- Profit = revenue − costs
+- Transactions = people who came in − people who left without buying
+- Users = never activated + activated and then left + still active
+- Market = segment A + segment B + segment C (when every customer is in exactly one segment)
+- Options = do nothing, do X, do Y
+
+Frameworks taught for case interviews (the four Ps, the three Cs, a profitability tree) are
+partly useful starting points. Check each one against the problem in front of you. A framework that
+is MECE for one question can leave a gap in another.
+
+### Common mistakes
+
+Three mistakes account for most MECE failures:
+
+- **Mixing levels.** "Why are users leaving? The app is slow, they're on Android, they found it
+  confusing, bugs." Speed, platform, confusion, and bugs are not the same kind of thing: Android
+  users can also find it slow, and bugs can be what makes it confusing. Split on one dimension at a
+  time.
+- **A silent "other."** A list of three competitors that leaves out "people who do it themselves"
+  misses the current habit, which is often the largest competitor (Chapter 4).
+- **Splits that cannot be checked.** "Customers are unhappy" and "customers are happy" is MECE and
+  useless, because nothing you could observe separates the two.
+
+## Issue trees
+
+**The idea:** an issue tree applies MECE at every level. The top is your question. Each branch
+splits it into MECE parts, and each part splits again until every leaf is something you can check
+with evidence.
+
+### A tree that finds where the problem is
+
+The bakery's same-store sales decline, broken down by arithmetic first:
+
+```{mermaid}
+%%| eval: true
+%%| label: fig-bakery-tree
+%%| fig-cap: "A diagnostic issue tree for the bakery chain (illustrative). The first two levels are accounting splits that sum to the total, so the data can show which branch holds the decline. The leaves under the morning branch are conceptual causes to test."
+%%| fig-alt: "A tree branching left to right from the question why are same-store sales down. Two branches: number of transactions, and average ticket. Number of transactions splits into morning 7 to 9 a.m., midday, and afternoon. Morning splits into fewer people came in, and people came in and left before buying. People came in and left splits into the line moved too slowly, and what they wanted was sold out."
+%%{init: {'theme':'base','flowchart':{'curve':'basis','wrappingWidth':320,'nodeSpacing':22,'rankSpacing':56},'themeVariables':{'fontFamily':'Inter, Helvetica Neue, Helvetica, Arial, sans-serif','fontSize':'17px','primaryColor':'#F4F6F8','primaryBorderColor':'#D9DEE4','primaryTextColor':'#2C3E50','lineColor':'#8A939C'}}}%%
+flowchart LR
+  Q["Why are same-store<br/>sales down?"] --> T["Number of transactions"]
+  Q --> A["Average ticket"]
+  T --> M["Morning (7 to 9 a.m.)"]
+  T --> D["Midday"]
+  T --> F["Afternoon"]
+  M --> M1["Fewer people came in"]
+  M --> M2["Came in, left before buying"]
+  M2 --> M2a["Line moved too slowly"]
+  M2 --> M2b["What they wanted was sold out"]
+  classDef question fill:#002E5D,stroke:#002E5D,color:#FFFFFF,font-weight:700
+  classDef branch fill:#E6EEF7,stroke:#0057B8,stroke-width:2px,color:#002E5D,font-weight:600
+  class Q question
+  class T,A branch
+```
+
+The value of the tree is in what it rules out. If average ticket is flat and the afternoon is flat,
+two branches close with one cut of the data, and the work concentrates on the morning. A loyalty app
+would act on "fewer people came in," and the point-of-sale data from Chapter 4 says the drop is in
+people who came in and left.
+
+The same structure works for a product after launch. Suppose you launched a study-group finder: 120
+students signed up and 15 used it last week. Why is retention low?
+
+```{mermaid}
+%%| eval: true
+%%| label: fig-retention-tree
+%%| fig-cap: "An issue tree for low retention. The three first-level branches cover every sign-up exactly once, so the data can show which branch contains the problem."
+%%| fig-alt: "A tree branching left to right from the question why do only 15 of 120 sign-ups use it weekly. Three branches: never activated, meaning never joined a group, which splits into did not understand what to do and no group existed for their class; activated, then left, which splits into group never met, group met but was not useful, and their need ended because the exam passed; and still active, which leads to what do these 15 have in common."
+%%{init: {'theme':'base','flowchart':{'curve':'basis','wrappingWidth':320,'nodeSpacing':22,'rankSpacing':56},'themeVariables':{'fontFamily':'Inter, Helvetica Neue, Helvetica, Arial, sans-serif','fontSize':'17px','primaryColor':'#F4F6F8','primaryBorderColor':'#D9DEE4','primaryTextColor':'#2C3E50','lineColor':'#8A939C'}}}%%
+flowchart LR
+  Q["Why do only 15 of 120<br/>sign-ups use it weekly?"] --> A["Never activated<br/>(never joined a group)"]
+  Q --> B["Activated, then left"]
+  Q --> C["Still active"]
+  A --> A1["Didn't understand what to do"]
+  A --> A2["No group existed for their class"]
+  B --> B1["Group never met"]
+  B --> B2["Group met, wasn't useful"]
+  B --> B3["Their need ended (exam passed)"]
+  C --> C1["What do these 15 have in common?"]
+  classDef question fill:#002E5D,stroke:#002E5D,color:#FFFFFF,font-weight:700
+  classDef branch fill:#E6EEF7,stroke:#0057B8,stroke-width:2px,color:#002E5D,font-weight:600
+  class Q question
+  class A,B,C branch
+```
+
+The common instinct is to add features. With the tree, you check the data first. If 90 of the 105
+missing users never joined a group (illustrative), the problem is in the first branch, onboarding or
+empty classes, and no feature for active groups will help.
+
+### Three kinds of tree
+
+Issue trees come in three kinds, and a project often uses more than one.
+
+| Kind | Top of the tree | Branches | Use it when |
+|---|---|---|---|
+| **Diagnostic** ("why") | Why is this happening? | Possible causes | You do not yet know where the problem sits |
+| **Solution** ("how") | How could we close the gap? | Possible actions | You know the cause and need options |
+| **Hypothesis** | Our answer is X | The reasons that would have to hold for X to be right | You have a candidate answer and need to test it |
+
+The two trees above are diagnostic. A solution tree for the bakery would start from "How could the
+chain restore morning sales?" and split into making each order faster, adding capacity at peak, and
+moving demand out of the peak (preorders, for example). The hypothesis tree is the subject of the
+next section.
+
+### The opportunity solution tree
+
+Product teams have their own version of the issue tree. Teresa Torres's **opportunity solution
+tree** starts from one desired **outcome**, branches into the **opportunities** (needs and pains you
+have discovered that could move the outcome), then into candidate **solutions** under each
+opportunity, and finally into the **experiments** that would test each solution
+[@torres2021continuous] (@fig-ost).
+
+![An opportunity solution tree for the dues tracker. Each box sits under one box in the row above, so every experiment traces up to a solution, a discovered pain, and the outcome. A solution with no opportunity above it does not belong on the tree. Opportunity solution tree from Teresa Torres [@torres2021continuous].](../images/ch05/opportunity-solution-tree.svg){#fig-ost fig-alt="A tree with four rows, top to bottom: outcome, opportunities, solutions, experiments. The outcome at the top is: treasurers use the who-has-paid list every Sunday. Under it are two opportunities: matching Venmo payments to the sign-up sheet by hand, highlighted, and a gray dashed placeholder, another pain you heard. Under the highlighted opportunity are two solutions: a gray dashed placeholder, another solution, and the dues tracker app. Under the dues tracker app are two experiments: a concierge test, send the list by hand, tagged value risk, and a spike that reads a Venmo CSV export, tagged feasibility risk. To the right in the solutions row is a box with a red dashed outline, an AI app, connected to nothing above it, labeled no opportunity above it." width="100%"}
+
+The tree enforces one rule: every solution has to sit under an opportunity you actually discovered.
+An "AI app" with nothing above it does not belong. That is the consultant's rule that every analysis
+must ladder up to the key question, applied to a backlog.
+
+### When a tree is good enough
+
+A tree is done when every leaf is a question you could answer with evidence within a few days,
+and when a reviewer cannot find an overlap or a gap at any level. Three or four levels is common.
+Past that, the leaves are usually tasks, and they belong in the workplan (Chapter 6, *Own the work*).
+
+::: {.callout-tip title="Building a tree with an agent"}
+An agent is useful for checking a tree you drew. It is less useful for drawing the first one,
+because it will produce a familiar framework whether or not it fits your problem. Draw the tree
+yourself, then ask:
+
+```text
+Here is my issue tree for [QUESTION]. Check it level by level.
+1. At each level, name any two branches that overlap, with an example
+   case that would fall in both.
+2. At each level, name any case that falls in no branch.
+3. Name any leaf that I could not answer with evidence within a week,
+   and suggest how to split it further.
+Do not rewrite the tree. List the problems and I will decide.
+```
+
+Then decide for yourself which of its findings are right.
 :::
+
+## Hypothesis-driven work: the Day-1 hypothesis
+
+**The idea:** do not wait until you have all the facts to form a view. State an answer early, then
+let the evidence confirm, sharpen, or replace it.
+
+A **Day-1 hypothesis** is your best answer to the key question, written on the first day of the
+work, with the reasons you think it is right. For the bakery: "The chain should cut the morning menu
+to the twelve items that make up most morning sales and add a prep station at peak, because the
+morning decline comes from customers leaving a slow line, a shorter menu speeds each order, and the
+change pays for itself within a year." For the dues tracker: "Treasurers will use a page that matches
+Venmo exports to members, because matching is the most painful part of their week, the export holds
+enough information to match most payments, and the page is faster than the spreadsheet."
+
+Stating an answer early does four things:
+
+- **It focuses the research.** You gather the facts that would test this answer, and you can see
+  which facts are beside the point.
+- **It makes your thinking visible.** A teammate or client can disagree with a sentence. They
+  cannot disagree with a pile of research.
+- **It keeps you from analyzing everything.** Consultants call analyzing everything "boiling the
+  ocean."
+- **It lets you learn in passes.** Each pass adds evidence, and the answer holds, sharpens, or
+  changes.
+
+The risk is confirmation bias: once you have an answer, you notice the evidence for it. Two habits
+guard against it. Write down, at the start, the evidence that would make you drop the hypothesis.
+And keep two or three alternative hypotheses alive until the evidence rules them out. For the
+bakery, the alternatives might be "the competitor took the morning commuters" and "the price
+increase pushed them out." The diagnosis in Chapter 4 weakens both, and neither is ruled out yet.
+
+Product teams use a different name for the same thing. Eric Ries calls the beliefs a startup rests
+on its **leap-of-faith assumptions** and says to test them first [@ries2011lean]. A Day-1
+hypothesis with its reasons is the consultant's version of that list.
+
+## What would have to be true
+
+**The idea:** for any answer to be right, certain conditions must hold. List them, so that each can
+be tested.
+
+The question comes from Roger Martin's strategy practice, and it appears in *Playing to Win*
+[@lafley2013playing]. It turns a vague belief ("this is a good idea") into a list of specific
+conditions. The method:
+
+1. State the hypothesis in one sentence.
+2. Ask: "For this to be right, what would have to be true?"
+3. List three to five conditions. Each should be specific enough that you could find evidence for
+   or against it.
+4. Mark which are most uncertain, and which would sink the answer if false.
+5. Plan how to test the most critical ones.
+
+For the bakery:
+
+| What would have to be true | How sure are we? | If false |
+|---|---|---|
+| Most of the decline comes from customers leaving the morning line | Fairly sure (point-of-sale data, manager interviews) | The recommendation addresses the wrong cause |
+| A shorter morning menu makes each order meaningfully faster | Unsure | The change annoys regulars and saves no time |
+| Regulars will accept fewer morning options | Unsure | Sales fall further |
+| The prep station and menu change cost less than the sales they recover | Unsure until the first two are known | The client loses money on the fix |
+
+The list is the hypothesis tree from the previous section: the answer at the top, and the conditions
+as branches. It also answers a question a client will ask, which is "what would change your mind?"
+A list of conditions you have tested is a stronger reply than your confidence.
+
+## The ghost deck: run the whole loop on day one
+
+**The idea:** draft the final deliverable on day one, with the answer and its reasons written in and
+the evidence left blank. The blanks show what to work on.
+
+A **ghost deck** is a set of slides with action titles (one sentence each, stating the point) and
+empty or sketched bodies. Read in order, the titles tell the whole recommendation. Chapter 9,
+*Synthesis and answer first*, covers action titles and storylines in full. Here the ghost deck is a
+planning tool. For the bakery, the titles might be:
+
+1. Morning sales fell about 15% over two years while the rest of the day held steady.
+2. Most of the morning decline is customers leaving the line before they order.
+3. Orders got slower after the menu added custom options.
+4. Cutting the morning menu to twelve items and adding a prep station restores the line's speed.
+5. Regulars will accept the shorter menu.
+6. The change recovers its cost within a year.
+7. A four-store pilot in March tests the change before rollout.
+
+Titles 1 and 2 already have evidence behind them. Titles 4, 5, and 6 do not, and those are the
+analyses to plan. A title with no possible evidence behind it is a reason to rethink the answer.
+
+The product version of a ghost deck is a draft of the end product: a PRD draft with the problem,
+the user, and what done looks like written and the open questions marked, or a rough mockup of the
+main screen. For a builder consultant, it can be a quick prototype a coding agent builds in an
+hour. All three serve the same purpose: they make the answer concrete enough to see what is missing.
+
+### Discovery is a build
+
+The loop behind the ghost deck can be described with a construction set, a teaching analogy taken
+from the Product Management book. Lay out the pieces, sort them, choose the model you think they
+make, build it one bag at a time, and go get the pieces you find missing.
+
+| Phase | What you do | What you produce | Done when |
+|---|---|---|---|
+| 1. Lay out the pieces | Gather facts from interviews, data, and the current habit, without drawing conclusions | A fact log | You have enough to sort |
+| 2. Sort the pieces | Place the facts on an issue tree | A tree with each fact on one branch | Every fact sits on one branch, and empty branches are visible |
+| 3. Choose the picture on the box | Write the Day-1 answer and its reasons | The hypothesis and a ghost deck | You can say the answer in one sentence |
+| 4. Build one bag at a time | Test each reason against the facts | Each reason marked supported, unsure, or contradicted | Every reason has a mark |
+| 5. Find the missing pieces | Rank the unsure reasons by impact and uncertainty, and plan how to check the top one | A ranked list of open questions | The top question has a test planned; return to phase 1 |
+| 6. Finish the model | Confirm the answer holds and each reason is supported | The answer with its reasons | Someone who reads only the titles would agree |
+| 7. Leave the extra pieces in the box | Cut the facts that do not support a reason | The deck or demo, with backup in an appendix | Every slide supports the answer |
+
+Phases 1 to 5 repeat. A two-week sprint or an engagement week usually runs the loop more than once.
+
+**Where the analogy breaks.** A boxed set comes with a fixed picture and exactly the right pieces.
+Discovery has neither. Your picture in phase 3 is a guess, some pieces are missing until you go and
+get them, and some pieces on the table belong to no model at all. A set that builds three different
+models from the same pieces (a "3-in-1" set) shows the first point: the same facts can support
+different answers, choosing one is a hypothesis, and switching models when the pieces do not fit is
+a normal result.
+
+**Use it as a status question.** "Where are we on the build?" has a short answer that works on an
+engagement and in a sprint: the phase and the top missing piece. "Phase 4. Reason 5 is unsure; we
+need the pilot store's sales for two more weeks."
+
+## The four risks
+
+**The idea:** a product, or a recommendation, can fail in four ways. They do not want it, they cannot
+use it, it cannot be built, or it does not work as a business. Sort what would have to be true into
+those four.
+
+Marty Cagan sorts everything that has to be true for a product into four risks
+[@cagan2017inspired]:
+
+| Risk | The product question | The consulting question | A cheap test |
+|---|---|---|---|
+| **Value** | Will they want it, enough to leave the current habit and pay? | Does it solve the client's problem, and will the client act on it? | Interviews about the last time; a smoke test or presell (Chapter 11) |
+| **Usability** | Can they figure out how to use it? | Can the people who must carry it out do so in their real work? | Put a prototype in front of five users, or walk the new process with one store's staff |
+| **Feasibility** | Can we build it with the time, skills, data, and tools we have? | Can the client implement it with the people, systems, and time they have? | Have an agent build only the hardest piece (a spike); ask operations what would stop it |
+| **Viability** | Does it work as a business: someone pays, costs stay below price, it is legal? | Does it pay back, fit the client's strategy, and survive legal and political review? | A rough unit-economics estimate (Chapter 7); a check with legal or finance |
+
+The four are a MECE split of "will this work?" A failure in any one is enough to sink it.
+
+Cagan's point is that teams over-test feasibility and under-test value, which is the risk most often
+wrong. Coding agents make this worse. An agent can settle feasibility for an ordinary app in an
+afternoon, and a working app is easy to mistake for proof of value. It proves only that you could
+build it. The same trap exists in consulting: a detailed financial model of a recommendation can
+make it feel settled before anyone has checked whether the stores will carry it out.
+
+For a builder consultant, the four risks cover both halves of the job. A recommendation with
+software attached (a pricing tool, a dashboard, a scheduling app for the bakery's prep station)
+carries all four risks for the recommendation and all four for the software.
+
+## The riskiest assumption
+
+**The idea:** your riskiest assumption is the condition that is both most uncertain and most fatal
+if false. Test it before anything else.
+
+Much of the time spent on other parts is wasted if the riskiest assumption fails. For the dues
+tracker:
+
+| What would have to be true | Risk | Uncertainty | Fatal if false? |
+|---|---|---|---|
+| Treasurers find matching payments painful enough to switch | Value | High (we've talked to two) | Yes |
+| Treasurers can get their Venmo history into the app | Feasibility | High (Venmo closed its API, the connection other apps use to read its data, to new developers in 2016; account holders can download a statement as a CSV file) | Yes |
+| Treasurers can learn it in under five minutes | Usability | Medium | No, fixable |
+| A club will pay $5 a month | Viability | High | Not this semester; a free tool is fine for now |
+
+![The dues tracker's assumptions, placed by how uncertain they are and what happens if they are false. Value goes first; the Venmo check is cheap, so run it the same week. Risk categories from Marty Cagan.](../images/ch05/riskiest-assumption.svg){#fig-riskiest fig-alt="A two by two grid. Left to right is how uncertain are we, low to high. The top row is fatal if false; the bottom row is fixable if false. The top right quadrant is shaded and labeled riskiest: test first. It holds number 1, value, matching payments hurts enough to switch, drawn as a solid blue dot, and number 2, feasibility, they can connect their Venmo history, drawn as an outlined dot. The bottom right quadrant, unsure but survivable, holds viability, a club pays 5 dollars a month. The bottom left quadrant, safe to leave for later, holds usability, they learn it in five minutes, near the middle line. The top left quadrant, fatal but already known, is empty." width="100%"}
+
+Two assumptions are uncertain and fatal: value and the Venmo data. Value comes first, because if
+treasurers do not care, the data question never matters. The feasibility one is cheap to check (an
+hour of reading and a spike) and could rule out the idea in its current form, so check it the same
+week.
+
+For the bakery, the riskiest assumption is "regulars will accept fewer morning options." The cause
+is fairly well established, and the cost can be estimated from a spreadsheet. Whether regulars stay
+with a shorter menu cannot be known from the client's data. That is why title 7 of the ghost deck is
+a pilot: the recommendation itself includes the test of its riskiest assumption.
+
+Write the result as one line you could paste into a workplan or a sprint plan: "Our riskiest
+assumption is ___, and this week we will test it by ___." Chapter 11, *Prototype and test*, covers
+how to design the smallest test, and how to scope a minimum viable product (MVP) around it.
+
+## Prioritize the tree
+
+**The idea:** some branches deserve work and others do not. Work first on the branches that would
+change the answer.
+
+A full issue tree has more branches than any team can analyze. Rank them on three questions:
+
+- **Impact:** if we are wrong about this branch, does it change the recommendation or what we build?
+- **Uncertainty:** how confident are we already?
+- **Feasibility:** can we actually check it with the time, data, and access we have?
+
+Work first on the branches that are high impact, high uncertainty, and checkable. A high-impact
+branch you are already sure of needs a source cited, and little more work. A high-impact, uncertain branch
+you cannot check is a risk to name to the client or the team, and to design around.
+
+Consultants and product managers use different words for the same ranking. Consultants prioritize
+the issues by impact and feasibility; product teams prioritize the backlog by impact and effort.
+Chapter 11 covers feature prioritization methods for a backlog.
+
+### Exclude what does not decide
+
+Knowing what not to analyze is as important as knowing what to analyze. The **"so what" test**: for
+any question you could investigate, ask "if we knew the answer, would it change our
+recommendation, or what we build?" If not, skip it, and say so in writing so nobody does it later.
+
+Student teams often spend a week sizing the whole market for a product whose real open question is
+whether ten people will use it twice. Consulting teams spend days building a full competitor profile
+when the decision turns on the client's own morning data. In both cases the work is real and the
+answer does not depend on it.
+
+### From the tree to the plan
+
+The prioritized tree is the input to the next step. Each high-priority branch becomes a workstream
+or a sprint goal, with an owner, an analysis, and a date. Chapter 6, *Own the work*, covers turning a
+tree into a workplan or roadmap. When every branch has an answer, the tree becomes the storyline:
+the answered question goes at the top, the branches become the reasons, and the analysis under each
+branch becomes the evidence. Chapter 9 picks up from there.
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| **Disaggregate** (consulting); **break down, map opportunities** (product) | Split a problem into smaller parts that can be worked separately |
+| **First principles** | Reasoning from the basic parts and the facts about each, instead of by analogy |
+| **MECE** | Mutually exclusive, collectively exhaustive: no overlaps, no gaps |
+| **Accounting MECE** | A split of something countable, where the parts sum to the total |
+| **Conceptual MECE** | A split of possibilities (causes, options, risks), checked for gaps and overlaps |
+| **Issue tree** (consulting); **opportunity solution tree** (product) | A question split into MECE parts, level by level, until each leaf can be checked with evidence |
+| **Diagnostic, solution, and hypothesis trees** | Trees that ask why, ask how, or test a candidate answer |
+| **Day-1 hypothesis** (consulting); **leap-of-faith assumptions** (product) | A best answer stated early, with the reasons it would be right |
+| **What would have to be true** | The conditions that must hold for an answer to be right, each testable |
+| **Ghost deck** (consulting); **PRD draft, rough mockup, quick prototype** (product) | A draft of the final deliverable with the answer written in and the evidence left blank |
+| **Action title** | A slide title that states the slide's point in one sentence |
+| **Four risks** | Value, usability, feasibility, viability |
+| **Riskiest assumption** | The condition that is most uncertain and most fatal if false |
+| **Spike** | A short build of only the hardest piece, to test feasibility |
+| **Prioritize the issues** (consulting); **prioritize the backlog** (product) | Rank the work by impact, uncertainty, and feasibility or effort |
+| **"So what" test** | Ask whether knowing the answer would change the decision; if not, skip it |
+| **Boiling the ocean** | Analyzing everything instead of what decides the answer |
+
+## Practice
+
+1. **Fix the split (both).** Each list below fails MECE. Name the overlap or the gap, then redraw it
+   with a structure that is MECE by construction.
+   - "Why are users leaving? (a) the app is slow, (b) they're on Android, (c) they found it
+     confusing, (d) bugs."
+   - "The client's competitors: the two national chains and the new bakery downtown."
+   - "Our options: grow revenue, enter a new market, or cut costs."
+
+2. **An issue tree for a company (consulting, with an agent).** Take the company you diagnosed in
+   Chapter 4's practice, or the bakery. Write a Day-1 hypothesis for what the company should do,
+   in one sentence with three reasons. Build a hypothesis tree, three levels deep, with the reasons
+   as branches. Then use an agent to check it:
+
+   ```text
+   My key question is: [QUESTION]. My Day-1 hypothesis is: [ONE SENTENCE].
+   Here is my hypothesis tree: [PASTE TREE].
+
+   1. Check each level for overlaps and gaps. Give an example case for each
+      problem you find.
+   2. For each leaf, name the evidence that would support it and the evidence
+      that would contradict it, and where I could get each.
+   3. Give me two alternative hypotheses a skeptical client might hold, and
+      what evidence would separate them from mine.
+   Do not change my hypothesis. I will decide what to keep.
+   ```
+
+   Mark the one leaf that, if answered, would most change your recommendation, and write the ghost
+   deck titles for your answer.
+
+3. **Four risks for a product (product).** For a product you are building or considering, write the
+   hypothesis in one sentence, then list five things that would have to be true. Label each with its
+   risk (value, usability, feasibility, viability), its uncertainty, and whether it is fatal. Circle
+   the riskiest assumption and write the line: "My riskiest assumption is ___, and this sprint I will
+   test it by ___." Then check: is your riskiest assumption a feasibility risk? If so, are you sure
+   value is settled, or is feasibility the one that is easiest to work on?
+
+4. **Where are we on the build? (both).** For your current project or sprint, name your phase (1 to
+   7), write the Day-1 answer with three reasons, mark each reason supported, unsure, or
+   contradicted, and name the one missing piece that would most change the answer. Give the status
+   in two sentences, as you would to a manager or engagement lead.
+
+5. **I'm the right hire because (recruiting).** Treat your candidacy as a hypothesis. Complete:
+   "I'm the right hire for [role] because I bring [strength 1], [strength 2], and [strength 3]."
+   Check that the three are MECE: no two describe the same strength, and together they cover what
+   the role asks for. List what would have to be true for each (for example, "my analytical work is
+   strong enough to show in a case interview"), mark the riskiest, and name how a networking
+   conversation, a practice case, or a project could test it this month. Then map your resume bullets
+   to the three strengths and remove any bullet that supports none of them.
+
+## Key ideas
+
+- A defined problem is still too large to work on. Break it into parts that can each be answered
+  with evidence.
+- Reason from first principles: split the problem into its basic parts and establish the facts about
+  each, instead of assuming it must be the way it has always been.
+- MECE means no overlaps and no gaps. Prefer splits that are MECE by arithmetic, and push conceptual
+  splits toward counting where the evidence allows.
+- An issue tree applies MECE at every level, and its value is in what it rules out. The opportunity
+  solution tree is the product version, and both require every piece of work to trace up to the
+  question.
+- State a Day-1 hypothesis and a ghost deck early, list what would have to be true, and write down
+  what would change your mind.
+- A product or a recommendation can fail on value, usability, feasibility, or viability. Teams test
+  feasibility most and value least, and coding agents make that easier to do.
+- Find the riskiest assumption, the one most uncertain and most fatal if false, and test it first.
+- Prioritize branches by impact, uncertainty, and feasibility, and skip any question whose answer
+  would not change the decision.

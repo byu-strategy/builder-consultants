@@ -1,5 +1,684 @@
 # Estimation and business math
 
-::: {.callout-note}
-Draft in progress.
+Sooner or later someone asks a number question about the problem you are trying to make go away.
+A partner asks how big the opportunity is before the firm commits a team to it. A client asks
+whether opening four more shops will raise or lower profit. A product lead asks whether the
+company makes or loses money on each user. An interviewer asks how many smoothies a campus shop
+sells in a day and watches how you get there.
+
+None of these questions needs a perfect answer. Each needs a defensible one, produced quickly,
+with the assumptions in view so that someone else can disagree with a specific step. This chapter
+covers the four kinds of math that come up most: sizing a market, estimating under pressure, the
+profit and break-even math of a case, and the unit economics and pricing of a product, including
+the per-use cost that AI features add.
+
+In the seven-step loop from Chapter 1, Make problems go away, this math shows up twice. At
+**Frame**, you write down the answer you expect before anyone builds anything: "I think this
+market is around $100 million a year." At **Check**, you recompute a number by hand to see whether
+what the agent built agrees with you. A coding agent can build a 400-row financial model in a few
+minutes. It cannot tell you whether $1.3 billion is a believable size for a smoothie market in one
+city. You can, if you have done the rough math first.
+
+Every number in this chapter's worked examples is illustrative: made up to show the method, and
+round so the arithmetic is easy to follow. When you size a real market, each of these numbers
+becomes a fact you look up, an assumption you state, or a question for the client.
+
+## Why rough math matters
+
+Rough math does three jobs in consulting and product work.
+
+**It bounds the problem.** Before a team spends three weeks on an analysis, someone should know
+whether the answer is in the millions or the billions. A $5 million opportunity and a $500 million
+opportunity call for different teams, different timelines, and different levels of executive
+attention. The same holds for a product team: a feature that could reach 200 customers deserves
+less investment than one that could reach 20,000.
+
+**It catches errors.** A model built in a spreadsheet or in Python can be wrong in ways that look
+right. A formula points at the wrong column, a join doubles the rows, a percentage is entered as
+35 instead of 0.35. If you estimated the answer at $120 million first, a model that says $1.2
+billion stops you. Chapter 8, Analysis with data, covers checking in detail; the rough estimate is
+the first check, and you make it before the model exists.
+
+**It shows how you think.** In a case interview the number matters less than the path. An
+interviewer wants to see you break a question into pieces, state what you are assuming, do clean
+arithmetic, and say what the answer means. A client or a product lead wants the same thing for the
+same reason: they can trust an answer whose steps they can follow and challenge.
+
+The common habit behind all three: **state your assumptions, keep the numbers round, check the
+answer against something you already know, and say what it means.**
+
+## Market sizing
+
+Market sizing estimates how much of something is bought in a defined place over a defined time.
+Consulting teams size markets to decide whether a client should enter, invest, or exit. Product
+teams size markets to decide whether a problem is worth solving and to set a target. The product
+vocabulary adds three labels:
+
+| Term | What it means | Smoothie example |
+|---|---|---|
+| **TAM**, total addressable market | Everyone who could buy this kind of product, if you had no competitors and no limits | All smoothies bought at shops in the metro area |
+| **SAM**, serviceable addressable market | The part of TAM your business model and geography can reach | Smoothies bought near the locations the chain could open |
+| **SOM**, serviceable obtainable market | The part of SAM you can realistically win in a set period | The share the chain could take in five years |
+
+Consultants use the same distinctions without always using the acronyms: "the market," "the part
+we can serve," "what we can win."
+
+### Define what you are sizing
+
+Most sizing errors start before any arithmetic, with a vague question. "How big is the smoothie
+market?" could mean any of these:
+
+- **Units or dollars?** Smoothies sold, or revenue from smoothies?
+- **Where?** One city, one state, the country?
+- **When?** Per day, per year, in five years?
+- **Which channel?** Shops only, or also grocery-store bottles and blenders at home?
+- **Whose spending?** Consumers, or the businesses that supply the shops?
+
+Before you calculate, say the question back in one sentence that answers each of these: "I will
+estimate annual revenue from smoothies sold at shops in the metro area, in today's dollars." That
+sentence also tells the person who asked whether you understood them, which is cheaper to learn
+now than after twenty minutes of math.
+
+### Top-down
+
+A **top-down** estimate starts from a large known population and narrows it with percentages:
+
+> people in the area × share who buy × purchases per buyer × price
+
+It is fast and uses numbers that are easy to find or defend (population, household counts, total
+industry revenue). Its weakness is the percentages: "25 percent of people buy a smoothie at a shop
+in a typical week" is a guess unless you have a survey, and a guess multiplied by a large number
+can be far off.
+
+### Bottom-up
+
+A **bottom-up** estimate starts from the units that sell the product and adds them up:
+
+> number of shops × smoothies per shop per day × days open × price
+
+It uses numbers you can observe: you can count shops on a map, stand outside one for an hour, read
+a menu board. Its weakness is coverage: you may miss shops you did not know about, or assume every
+shop sells like the one you watched.
+
+When you can, do both. If two methods built from different assumptions land near each other, you
+have more reason to believe either one. If they disagree by a factor of five, one of the
+assumptions is wrong, and finding which one is usually the most useful thing you learn.
+
+### Worked example: a smoothie chain enters a new metro
+
+A regional smoothie chain with 40 shops is deciding whether to enter a new metro area of about 1.2
+million people. The CEO asks the team: how big is the smoothie-shop market there, and how many
+shops could the chain support? (All numbers illustrative.)
+
+**Top-down.**
+
+| Step | Assumption | Result |
+|---|---|---|
+| People in the metro | 1,200,000 | 1,200,000 |
+| Share who buy a smoothie at a shop in a typical week | 25% | 300,000 buyers a week |
+| Smoothies per buyer per week | 1.2 | 360,000 smoothies a week |
+| Weeks per year | 52 | 18.7 million smoothies a year |
+| Average price | $7.00 | about $131 million a year |
+
+**Bottom-up.**
+
+| Step | Assumption | Result |
+|---|---|---|
+| Smoothie shops in the metro (counted on a map) | 120 | 120 shops |
+| Smoothies per shop per day | 400 | 48,000 a day |
+| Days open per year | 360 | 17.3 million smoothies a year |
+| Average price | $7.00 | about $121 million a year |
+
+The two estimates are $131 million and $121 million, about 8 percent apart. Say "roughly $120 to
+$130 million a year" and move on. False precision ("$126.4 million") claims a confidence the
+assumptions do not support.
+
+**The so-what.** The number only matters for the decision it informs. If the chain could reach 10
+percent of the market within five years, that is about $12 million a year. The bottom-up method
+says an average shop sells about $1 million a year (400 × 360 × $7 = $1,008,000). So the chain
+could support roughly 12 shops in the metro, which is the answer the CEO needs: "The metro is a
+$120 to $130 million market. At 10 percent share, it supports about 12 of our shops."
+
+### Sanity checks
+
+Before you present a size, test it against things you already know.
+
+- **Per person.** $130 million divided by 1.2 million people is about $108 per person per year,
+  or about $2 a week. Is that plausible for an average across everyone, including people who never
+  buy a smoothie? It is in a believable range. If the answer had been $2,000 per person a year, an
+  assumption would be off by a factor of ten.
+- **Per unit.** The bottom-up method implies about 400 smoothies a day per shop. If a shop is open
+  12 hours, that is about 33 an hour, or one every two minutes. A busy shop can do that at lunch,
+  but not all day. That suggests 400 might be high for an average shop, and it tells you where to
+  get better data: a few hours of counting outside two shops.
+- **Against an anchor.** If the chain's own 40 shops average $1 million each, your per-shop
+  assumption is in line with the client's actual data, which is the best anchor you have.
+- **Order of magnitude.** Ask whether the answer is in the right power of ten: is this a $10
+  million, $100 million, or $1 billion market? Most large sizing errors are off by a factor of ten
+  or more, which the order-of-magnitude question catches.
+
+### Which assumption matters most
+
+Every estimate rests on a few assumptions, and they do not matter equally. A **sensitivity** check
+changes one assumption at a time and watches the answer move.
+
+In the top-down estimate, if the weekly buying share is 15 percent instead of 25, the market is
+about $79 million; at 35 percent it is about $184 million. That single assumption moves the answer
+by more than a factor of two. The price assumption matters less: $6 or $8 instead of $7 moves the
+answer by about 14 percent either way. So the team's next hour goes to the buying share: find a
+survey, ask the client for loyalty-card data from a similar metro, or count customers.
+
+This habit carries into every model you build later. When you present a number, say which
+assumption it depends on most and what the answer would be if that assumption were wrong.
+
+### Sizing a software market
+
+The same methods apply to a product. Suppose a product team is considering a scheduling app for
+independent smoothie and juice shops: the app drafts each week's staff schedule from sales history
+and staff availability. Bottom-up sizing counts buyers and multiplies by what each would pay:
+
+> independent shops in the target region × share that schedule hourly staff × price per shop per
+> year
+
+With an illustrative 5,000 independent shops, 80 percent scheduling hourly staff, and $720 a year
+per shop, the serviceable market is about $2.9 million a year. That is a real number for a small
+team and a small number for a venture-funded company, and both readings are useful. It tells the
+team whether to stay focused on smoothie shops or to plan from the start for restaurants,
+bakeries, and other shops with hourly staff.
+
+Be skeptical of top-down TAM figures in pitch decks ("the restaurant software market is $X
+billion, and if we get 1 percent..."). They describe a market the product does not serve yet and
+skip the question of why anyone would choose it. A bottom-up count of buyers you can name and
+reach is the number to plan with. Chapter 13, Get it used, covers choosing the first segment, the
+beachhead, in detail.
+
+## Estimation under interview pressure
+
+Consulting case interviews often include a market-sizing or estimation question, and product
+management interviews ask them too ("How many rides does a ride-share app give in a city in a
+day?"). The interviewer usually does not know the true answer either. They are watching your
+process.
+
+::: {.content-visible when-profile="consulting"}
+In this course you practice this every Thursday in the paired case interviews. Use the steps below
+for every estimation question, and ask your partner to note which step you skipped.
 :::
+
+### Steps to say out loud
+
+1. **Clarify.** Restate the question in one sentence that fixes units, place, and time. Ask
+   anything that would change the structure: "Do you mean shop smoothies only, or also bottled?"
+2. **Pick an approach and say why.** "I'll go bottom-up from shops, since I can picture one shop's
+   day more easily than I can guess the share of people who buy smoothies."
+3. **Write the equation before any numbers.** "Smoothies per day = hours open × customers per hour
+   × smoothies per customer." The interviewer can now follow and correct the structure before you
+   spend time on arithmetic.
+4. **State each assumption with a short reason.** "About 12 hours open, since campus shops open
+   for breakfast and close in the evening."
+5. **Compute where they can see it.** Write numbers down, keep units next to them, round as you go.
+6. **Sanity-check.** "That's one smoothie every two minutes all day, which seems high outside
+   lunch."
+7. **Say the so-what.** Tie the number to the decision: "So a second register would only help at
+   lunch."
+
+### Worked example: one campus shop's day
+
+The interviewer asks: "How many smoothies does a smoothie shop on a university campus sell on a
+weekday?" (Numbers illustrative.)
+
+A demand-side approach would start from students on campus. A supply-side approach starts from what
+the shop can make, and campus shops are often limited by how fast they can serve at peak, so
+supply is a good first approach here:
+
+| Period | Hours | Smoothies per hour | Total |
+|---|---|---|---|
+| Peak (late morning and lunch) | 3 | 60 (one per minute, two blenders) | 180 |
+| Off-peak | 9 | 20 | 180 |
+| Day | 12 | | **360** |
+
+Sanity check from the demand side: if 20,000 students are on campus on a weekday and about 2
+percent buy a smoothie at this shop, that is 400. The two approaches agree within about 10 percent.
+So-what: half the day's sales happen in three hours, so the shop's capacity at lunch determines its
+revenue, and a faster blender or a second line matters more than longer hours.
+
+### Arithmetic habits that save time
+
+- **Use powers of ten for big numbers.** 1.2 million × 25% × 1.2 is 1.2 × 10^6^ × 0.25 × 1.2 =
+  0.36 × 10^6^ = 360,000. Count the zeros once, at the end.
+- **Round to friendly numbers, and say so.** 52 weeks becomes 50; 365 days becomes 360 or 350.
+  Round some numbers up and some down so the errors partly cancel.
+- **Keep units on every line.** "360,000 smoothies a week" catches the mistake of multiplying a
+  weekly number by 365.
+- **Percent of a percent.** 25 percent of people, of whom 40 percent buy at chains, is 10 percent
+  of people. Multiply the decimals: 0.25 × 0.4 = 0.1.
+- **Divide by checking.** To divide 460,000 by 4.34, ask how many 4s go into 460,000: about
+  115,000. Then adjust down a little, since 4.34 is more than 4: about 106,000.
+- **Name a range when you are unsure.** "Somewhere between 300 and 500, and I'll use 400" is more
+  credible than a single number stated with false confidence.
+
+### Common mistakes
+
+- Starting to calculate before the question is clear, then answering a different question.
+- Making an assumption silently, so the interviewer cannot tell whether a wrong answer came from
+  bad arithmetic or a bad assumption.
+- Spending a minute on precise arithmetic ("7 times 18.72 million is...") that rounding would have
+  made easy.
+- Stopping at the number. An estimate without a so-what leaves the interviewer to finish the
+  thinking.
+- Defending a wrong assumption when the interviewer pushes back. If they offer a better number,
+  take it, thank them, and redo the step. That shows coachability, which Chapter 6, Own the work,
+  covers.
+
+## Case math: profitability and break-even
+
+Many consulting cases are profitability cases: "Our client's profits fell last year. Why, and what
+should they do?" Product teams face the same question about a product line or a feature: why is
+this losing money? The math is the same.
+
+### The profit tree
+
+Profit breaks down into pieces that do not overlap and together cover everything, the MECE
+structure from Chapter 5, Structure the problem:
+
+```
+Profit
+├── Revenue
+│   ├── Price per unit
+│   └── Units sold
+│       ├── Units per location (or per customer)
+│       └── Number of locations (or customers)
+└── Costs
+    ├── Variable costs (rise with each unit: ingredients, cups, card fees, model calls)
+    └── Fixed costs (do not change with units in the short run: rent, base staffing, software, overhead)
+```
+
+The tree tells you where to look. If profit fell, either revenue fell, costs rose, or both, and
+each branch splits until you find the specific driver. Work one branch at a time and ask for data
+at each split. Do not try every branch at once.
+
+A useful distinction: **margin** (profit as a percent of revenue) and **profit** (dollars) can move
+in different directions. A business that grows revenue with lower-margin sales can earn more
+dollars at a lower margin, or fewer dollars at a higher one. Say which one you mean.
+
+### Worked example: why did the chain's profit fall?
+
+The smoothie chain's profit fell from $5.0 million to $2.7 million in one year. (Numbers
+illustrative.)
+
+| | Year 1 | Year 2 | Change |
+|---|---|---|---|
+| Shops | 40 | 44 | +4 |
+| Revenue per shop | $1.00M | $0.95M | −5% |
+| **Revenue** | $40.0M | $41.8M | +$1.8M |
+| Variable costs, % of revenue | 35% | 38% | +3 points |
+| Variable costs | $14.0M | $15.9M | +$1.9M |
+| Fixed costs per shop | $450K | $460K | +$10K |
+| Shop fixed costs | $18.0M | $20.2M | +$2.2M |
+| Corporate overhead | $3.0M | $3.0M | 0 |
+| **Profit** | $5.0M | $2.7M | −$2.3M |
+| Profit margin | 12.5% | 6.4% | −6.1 points |
+
+Profit fell $2.3 million. Break the change into its pieces:
+
+- **Revenue rose $1.8 million.** Four new shops added revenue, but revenue per shop fell 5 percent.
+- **Variable costs rose $1.9 million.** Two causes. If the rate had stayed at 35 percent, the
+  extra revenue alone would have added $0.63 million (35% × $1.8M). The other $1.25 million comes
+  from the rate rising 3 points (3% × $41.8M). Something made each smoothie more expensive to make:
+  fruit prices, waste, discounting, or a shift toward lower-margin items.
+- **Shop fixed costs rose $2.2 million.** Most of that is the four new shops (4 × $460K = $1.84M);
+  the rest is a $10K increase per shop across all 44.
+
+So the decline has two main drivers of similar size: the variable-cost rate and the new shops'
+fixed costs. That leads to the next questions, which are requests for data: Is revenue per shop
+down at the original 40 shops (a same-store decline), or only because the new shops are still
+ramping up? Which ingredients or products drove the variable-cost rate? Each question sends you
+down one branch of the tree.
+
+In an interview, say this structure out loud before you ask for data: "Profit fell because revenue
+grew less than costs. I'd like to split it into the new shops and the existing shops, and look at
+the variable-cost rate separately." That sentence shows the interviewer the tree.
+
+### Break-even
+
+**Break-even** is the volume at which revenue exactly covers costs. Below it, you lose money;
+above it, you make money. The math needs one idea, contribution margin:
+
+- **Contribution margin per unit** = price minus variable cost per unit. It is what each unit sold
+  contributes toward fixed costs.
+- **Break-even units** = fixed costs ÷ contribution margin per unit.
+
+Product teams use the same formula per customer instead of per unit, which the next section covers.
+
+**Worked example: when does a new shop break even?** A new shop has $460,000 a year in fixed
+costs. Each $7 smoothie carries 38 percent variable costs, so the contribution margin is $7 ×
+(1 − 0.38) = $4.34. (Numbers illustrative.)
+
+| | Calculation | Result |
+|---|---|---|
+| Break-even smoothies per year | $460,000 ÷ $4.34 | about 106,000 |
+| Break-even smoothies per day (360 days) | 106,000 ÷ 360 | about 294 |
+| Average shop's sales | | 400 a day |
+| Profit at 400 a day | 144,000 × $4.34 − $460,000 | about $165,000 a year |
+
+A shop at the chain's average clears break-even comfortably. A new shop selling 250 a day in its
+first months loses money, which may explain part of the profit decline above. If the chain's new
+shops typically take a year to reach 300 a day, the CEO should expect each new shop to cost money
+for most of its first year.
+
+**Payback.** If opening a shop costs $350,000 to build out, and a mature shop earns $165,000 a
+year, the build-out pays back in about $350,000 ÷ $165,000 ≈ 2.1 years of mature operation, plus
+whatever the ramp-up year loses. Clients often decide on payback because it is easy to compare
+across investments.
+
+### Price changes and volume
+
+A common case question: "If we cut prices 10 percent, how much more do we need to sell to make the
+same profit?" The answer depends on the contribution margin, and it is usually more than people
+expect.
+
+At $7 and 38 percent variable costs, each smoothie contributes $4.34, a 62 percent contribution
+margin. A 10 percent price cut takes $0.70 off every smoothie, so each now contributes $3.64. To
+earn the same total contribution, volume must rise by $4.34 ÷ $3.64 − 1 ≈ 19 percent.
+
+The general form: required volume increase = price cut ÷ (contribution margin % − price cut). Here
+that is 10% ÷ (62% − 10%) ≈ 19%. The lower the margin, the more volume a price cut needs: at a 30
+percent margin, a 10 percent cut needs 50 percent more volume. This is why discounting often
+lowers profit even when it raises sales.
+
+## Unit economics
+
+**Unit economics** looks at one customer (or one order, or one location) and asks whether it makes
+money. Consultants often call the same analysis **customer profitability** or cost to serve. The
+logic: if each customer brings in more than they cost to serve, you need enough customers to cover
+fixed costs. If each customer costs more than they bring in, more customers make the problem worse.
+
+### The building blocks
+
+- **Fixed costs** do not change with the number of customers in the short run: a hosting plan,
+  salaries, an office.
+- **Variable costs** grow with each customer or each use: payment processing fees, support time,
+  hosting that scales with use, and, for an AI product, model calls.
+- **Contribution margin per customer** = price minus variable cost per customer.
+- **Gross margin** = contribution margin ÷ price, as a percent. (Accountants define gross margin
+  from cost of goods sold, which may not match your variable costs exactly. For a small product,
+  treating them as the same is a reasonable start; say so when you do.)
+- **Break-even customers** = fixed costs ÷ contribution margin per customer.
+- **Churn** is the share of customers who leave each month. With a steady monthly churn rate, the
+  average customer stays about 1 ÷ churn months: 3 percent monthly churn means about 33 months.
+- **Lifetime value (LTV)** = contribution margin per month × average months a customer stays.
+  Using revenue instead of margin overstates it, and for an AI product, where each user has a real
+  cost, the overstatement is large.
+- **Customer acquisition cost (CAC)** is what you spend, in money and time, to win one paying
+  customer: ads, sales demos, free trials, your hours.
+- **Payback period** = CAC ÷ contribution margin per month: how long until a new customer has paid
+  back what it cost to win them.
+
+A common rule of thumb is that LTV should be at least three times CAC. Treat it as a starting
+point for discussion. It depends on how confident you are in the churn estimate, and early churn
+numbers from a few dozen customers are not very reliable.
+
+### Every AI call is a cost
+
+Software that does not call a model costs almost nothing extra to serve one more user. A product
+that calls a language model pays for every call, priced by **tokens**, the units of text a model
+reads and writes. Chapter 12, How software works, explains tokens and how to read the cost of one
+call. For pricing you need four numbers:
+
+- **Cost per core action** = input tokens × input price + output tokens × output price. The core
+  action is the one thing a user does that triggers a model call, such as drafting one schedule.
+- **Actions per user per month**, which varies a lot between light and heavy users.
+- **Cost per user per month** = cost per action × actions per month.
+- **Gross margin per user** = (price − cost to serve) ÷ price.
+
+The consequence: with traditional software, your heaviest users are often your best customers.
+With an AI product, your heaviest users can cost more than they pay.
+
+### Worked example: a SaaS scheduling app
+
+Return to the scheduling app for smoothie shops. Call it Crewplan (a made-up product). It charges
+$60 per shop per month. Each time a manager asks for a schedule draft, the app sends about 20,000
+tokens (sales history, staff availability, rules) and gets back about 4,000 tokens (the schedule
+and its reasoning). At illustrative model prices of $3 per million input tokens and $15 per million
+output tokens (check your provider's pricing page for current rates):
+
+| | Calculation | Result |
+|---|---|---|
+| Cost per schedule draft | 20,000 × $3/1M + 4,000 × $15/1M | $0.12 |
+| Typical shop: 30 drafts a month | 30 × $0.12 | $3.60 |
+| Heavy shop: 400 drafts a month (a manager who regenerates after every change) | 400 × $0.12 | $48.00 |
+
+Other variable costs per shop per month: hosting $3.00, payment processing $1.80 (about 3 percent
+of the charge), and support $6.00. Fixed costs are $9,000 a month. (All illustrative.)
+
+| | Calculation | Result |
+|---|---|---|
+| Contribution margin, typical shop | $60 − $3.00 − $1.80 − $6.00 − $3.60 | $45.60 (76%) |
+| Contribution margin, heavy shop | $60 − $3.00 − $1.80 − $6.00 − $48.00 | $1.20 (2%) |
+| Break-even, all typical shops | $9,000 ÷ $45.60 | 198 shops |
+| Average model cost if 1 in 5 shops is heavy | 0.8 × $3.60 + 0.2 × $48.00 | $12.48 |
+| Contribution margin with that mix | $60 − $3.00 − $1.80 − $6.00 − $12.48 | $36.72 (61%) |
+| Break-even with that mix | $9,000 ÷ $36.72 | 246 shops |
+
+Then the customer-level numbers, with 3 percent monthly churn and an illustrative $400 CAC (a sales
+demo and a setup call):
+
+| | Calculation | Result |
+|---|---|---|
+| Average customer life | 1 ÷ 0.03 | about 33 months |
+| LTV, margin-based | $36.72 ÷ 0.03 | about $1,224 |
+| LTV, revenue-based (wrong) | $60 ÷ 0.03 | $2,000 |
+| LTV : CAC | $1,224 ÷ $400 | about 3.1 |
+| Payback | $400 ÷ $36.72 | about 11 months |
+
+Three lessons from the tables:
+
+1. **Measure the distribution, not only the average.** A fifth of customers being heavy users moved
+   break-even from 198 shops to 246. The average cost per user hides the customers who erase your
+   margin.
+2. **Margin-based LTV changes decisions.** The revenue-based LTV of $2,000 would say the team can
+   spend up to about $667 to acquire a shop and stay at 3:1. The margin-based number says about
+   $400.
+3. **The fixes are product decisions.** Include a monthly allowance of drafts with paid top-ups,
+   reuse the parts of the prompt that repeat on every call (caching), use a smaller and cheaper
+   model where testing shows it is good enough, or redesign the feature so a manager edits a draft
+   instead of regenerating it. Each is something a builder consultant can propose and build.
+
+The same table works for a consulting client. A team advising a company on an AI feature should be
+able to show the cost per action, the light and heavy users, and the margin at the proposed price.
+A recommendation to "add AI to the product" without that arithmetic leaves the client to discover
+the cost after launch.
+
+## Pricing
+
+Pricing is the number where value, cost, and competition meet. Chapter 3, What is worth building,
+covers value creation and capture and the revenue models (subscription, usage-based, freemium, and
+others). This section covers the number itself.
+
+### Ceiling, reference, floor
+
+A price sits between a ceiling and a floor, with the alternatives as a reference point:
+
+| Level | What sets it | Where you learn it |
+|---|---|---|
+| **Ceiling: value** | What the problem costs the customer today, in money and hours | Discovery interviews (Chapter 4), the client's own data |
+| **Reference: alternatives** | What they pay now for the current workaround or a substitute | Interviews, competitors' price pages |
+| **Floor: cost to serve** | Variable costs per customer: model calls, hosting, fees, support | The unit economics above, your logs |
+
+Three classic approaches each start from one level. **Cost-plus** adds a margin to your cost; it is
+simple, and it ignores what the customer would pay. **Competitive** pricing sets the price relative
+to alternatives; it works when customers already have a clear reference price. **Value-based**
+pricing starts from what the problem is worth to the customer. Start from value when you can, and
+check it against the floor. Madhavan Ramanujam and Georg Tacke argue for settling what customers
+will pay before the product is built, so that the product is designed around a price that works
+[@ramanujam2016monetizing].
+
+**Worked example: value for Crewplan.** Suppose discovery interviews show a shop manager spends
+about four hours a week building the schedule by hand, and the owner values that time at $20 an
+hour. (Illustrative.) That is $80 a week, or about $347 a month (80 × 52 ÷ 12). The current
+workaround is a spreadsheet, which costs nothing in money and a lot in hours. At $60 a month the
+app costs about a sixth of the time it saves, an easy decision for an owner who believes the
+saving. The floor, the typical shop's cost to serve, is $14.40. The price sits well inside the
+range, with room to absorb some heavy users.
+
+**How not to find the ceiling.** Do not ask customers "What would you pay?" and price in the
+middle of their answers. People invent a number for a hypothetical question. Add up what the
+problem already costs them instead: the workaround they pay for, the hours lost, the substitute
+they buy. The strongest evidence is someone paying: a preorder, a paid pilot, a signed letter.
+Chapter 4, Discovery, covers the difference between what people say, do, and pay.
+
+### Flat, usage, or both
+
+**Flat subscription** pricing is simple to buy and predictable for the customer, and it leaves you
+carrying the heavy-user risk. **Usage pricing** (per action, credits, tiers with allowances)
+tracks your cost but makes the customer think about every click. Many AI products combine them: a
+flat price that includes an allowance, with paid top-ups beyond it.
+
+A **free tier** makes sense when a free user costs little and some convert or bring others. For an
+AI product, every free user runs up model cost, so a free tier needs a usage cap. For a new
+product, a few people paying a small amount teaches more than many people using it free, because
+payment is the evidence that the problem is worth solving.
+
+### How consulting work is priced
+
+Consulting has its own pricing math. Firms have traditionally charged **time and materials** (an
+hourly or daily rate for each person, plus expenses) or a **fixed fee** for a defined scope. A
+growing share of work uses **outcome-based** or **at-risk** fees, where part of the fee depends on
+results the client can measure, such as costs saved or revenue gained. Chapter 1 describes why
+firms are moving in this direction.
+
+An at-risk fee changes the consultant's math. Under time and materials, the firm earns the same
+whether the recommendation works or not. Under an at-risk fee, the firm earns its full fee only
+if the problem actually goes away, so the firm cares about adoption and results, and it needs a
+baseline and a measurement plan agreed before the work starts. If the client and the firm cannot
+agree on how "costs saved" will be measured, they cannot agree on the fee.
+
+## Using a coding agent for business math
+
+A coding agent can turn any of this chapter's tables into a working model in minutes: a
+spreadsheet with formulas, or a Python script that runs a hundred scenarios. Use it, and keep the
+human steps of the loop.
+
+**Frame first, on paper.** Before you brief the agent, write the structure and your expected
+answer: "Break-even should be around 200 to 250 shops." If you cannot write the structure, the
+agent will invent one, and you will not be able to tell whether it is right.
+
+**Ask for formulas, labeled inputs, and sources.** A model a client can audit keeps every
+assumption in one labeled place and calculates everything else from them. Ask the agent to mark
+each input as a fact (with a source) or an assumption. Language models can produce
+plausible-looking numbers from memory, such as a population, a market size, or a model price. Any
+number without a source is an assumption until you check it.
+
+```
+Build an Excel model of Crewplan's unit economics using the xlsx skill.
+Put every input on an Assumptions sheet in blue cells, each labeled
+"fact (source)" or "assumption". Calculate everything else with formulas,
+no typed-in results. Include a typical shop, a heavy shop, and a mix
+input for the share of heavy shops. Show break-even shops, margin-based
+LTV, LTV:CAC, and payback. Then add a sensitivity table for break-even
+as the heavy-shop share goes from 0% to 40% in 5-point steps.
+I expect break-even between 200 and 250 shops at a 20% heavy share.
+Tell me if your model disagrees and why.
+```
+
+```
+Here is my market-sizing estimate for smoothie shops in a metro of
+1.2 million people (pasted below). Don't redo it. Check my arithmetic
+line by line, flag any step where the units don't match, and tell me
+which single assumption moves the answer most.
+```
+
+**Check by hand.** Pick one number in the agent's model, such as break-even for the typical shop,
+and recompute it yourself with a calculator. If yours and the model's agree, you have some reason
+to trust the rest. If they disagree, find out why before you show anyone. Chapter 8, Analysis with
+data, makes this check a routine.
+
+**Own the answer.** The model is a tool for a decision. Write the one-sentence answer yourself:
+"Crewplan breaks even at about 250 shops if a fifth of shops are heavy users; a monthly allowance
+of 60 drafts would bring that back to about 200."
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| Market sizing | Estimating how much of something is bought in a defined place and time |
+| TAM, SAM, SOM | Total addressable market (everyone who could buy), serviceable addressable market (the part you can reach), serviceable obtainable market (the part you can win in a set period); product vocabulary for what consultants call the market, the part we can serve, and what we can win |
+| Top-down estimate | Starts from a large population and narrows it with percentages |
+| Bottom-up estimate | Starts from the units that sell (shops, customers) and adds them up |
+| Triangulate | Estimate the same number two ways and compare the results |
+| Sanity check | Testing an answer against something you already know, such as spending per person |
+| Sensitivity | How much the answer changes when one assumption changes |
+| Order of magnitude | The power of ten an answer falls in: millions, tens of millions, billions |
+| Profit tree | Profit split into revenue (price × units) and costs (fixed and variable), used to find what drove a change |
+| Margin | Profit as a percent of revenue |
+| Fixed costs | Costs that do not change with volume in the short run |
+| Variable costs | Costs that rise with each unit sold or each use, including model calls |
+| Contribution margin | Price minus variable cost, per unit or per customer; what each contributes toward fixed costs |
+| Break-even | The volume (units or customers) at which revenue covers all costs: fixed costs ÷ contribution margin |
+| Payback | How long an investment or a new customer takes to earn back what it cost |
+| Unit economics / customer profitability | Whether one customer, order, or location makes money; the first term is more common in product work, the second in consulting |
+| Churn | The share of customers who leave each period |
+| Lifetime value (LTV) | Contribution margin per month × average months a customer stays |
+| Customer acquisition cost (CAC) | What it costs, in money and time, to win one paying customer |
+| Tokens | The units of text a language model reads and writes, which set the price of each call |
+| Cost per core action | What one model-backed action costs: input tokens × input price + output tokens × output price |
+| Value-based pricing | Setting price from what the problem is worth to the customer |
+| Cost-plus pricing | Setting price as cost plus a markup |
+| Time and materials, fixed fee, at-risk fee | Ways consulting work is priced: by hours, by scope, or partly by measured results |
+
+## Practice
+
+1. **Consulting: size a market two ways.** A bakery chain asks whether a metro area of 800,000
+   people could support a new location of its fresh bread delivery service. Estimate annual
+   spending on bakery bread delivery top-down and bottom-up. State every assumption, label which
+   ones you would check first, and write the one-sentence answer the client needs. Then do a
+   per-person sanity check.
+
+2. **Case interview, timed.** With a partner, take turns on this prompt with a five-minute limit:
+   "How many smoothies are sold in one day at all the smoothie shops within a mile of campus?"
+   The listener notes which of the seven steps the speaker skipped and whether the so-what was
+   stated. Switch, and use a different approach (supply side or demand side) from your partner.
+
+3. **Profitability case.** A smoothie shop's monthly revenue is unchanged from last year, but its
+   profit is down 30 percent. Draw the profit tree, list the three questions you would ask the
+   owner first, and explain what answer to each would send you down which branch. Then compute:
+   with $7 smoothies, 40 percent variable costs, and $30,000 a month in fixed costs, what is
+   monthly break-even volume?
+
+4. **Product: unit economics of your AI feature.** For a product you are building (or the
+   Crewplan example), estimate input and output tokens for the core action, look up current prices
+   on the provider's pricing page, and compute cost per action. Estimate actions per month for a
+   light and a heavy user. Predict your break-even number of paying users before you compute it.
+   Then find the share of heavy users that would make contribution margin zero, and name one
+   product change that would keep the heavy user profitable.
+
+5. **With a coding agent: build and check a model.** Brief an agent to build your answer to
+   exercise 3 or 4 as a spreadsheet with labeled inputs and formulas. Use a prompt like:
+
+   ```
+   Build this unit-economics model as an Excel file with the xlsx skill.
+   Inputs in blue on one sheet, each labeled fact or assumption, every
+   other cell a formula. Add a sensitivity table for break-even against
+   price and against the share of heavy users. Before you build, read my
+   expected answer below and tell me afterward whether the model agrees.
+   ```
+
+   Then recompute one output by hand. Write two sentences: did your number match, and what would
+   you change in the brief next time?
+
+## Key ideas
+
+- Rough math bounds the problem, catches errors in bigger models, and shows how you think. Do it
+  before anyone builds the detailed model.
+- Define the question precisely (units, place, time, channel) before you calculate.
+- Estimate top-down and bottom-up when you can. Agreement builds confidence; disagreement points to
+  the assumption to check.
+- Sanity-check every estimate per person, per unit, against an anchor, and by order of magnitude,
+  and name the assumption the answer depends on most.
+- In an interview, say the structure before the numbers, state each assumption, compute where the
+  interviewer can see, and end with the so-what.
+- Profit is revenue minus costs; split each branch until you find the driver. Break-even is fixed
+  costs divided by contribution margin, and lower margins make price cuts more expensive.
+- Unit economics asks whether one customer makes money. For an AI product, every call is a cost, so
+  measure the heavy users and use margin-based lifetime value.
+- Price from value, check against the floor set by cost to serve, and prefer evidence of payment to
+  answers about what people would pay.

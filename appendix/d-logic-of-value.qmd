@@ -1,5 +1,284 @@
 # The logic of value
 
-::: {.callout-note}
-Draft in progress.
-:::
+This appendix is the economics underneath the value stick in Chapter 3, [What is worth
+building](../chapters/03-what-is-worth-building.qmd#creating-value-and-capturing-it). The chapter
+uses the stick as a teaching picture: willingness to pay at the top, willingness to sell at the
+bottom, and price and cost dividing the value the customer, the firm, and the suppliers create
+together. This appendix derives the picture. It shows that producer surplus, accounting profit,
+economic profit, and finance's return on invested capital minus the cost of capital are one idea
+seen at four levels of cost recognition, and it connects that idea to the customer's willingness to
+pay and the suppliers' willingness to sell.
+
+It goes into more detail than the course needs. It is here for readers who want the derivation, and
+for consultants who need to move between a client's income statement and a strategy conversation.
+
+## One idea, four disciplines
+
+Accountants speak of profit. Economists speak of surplus. Financiers speak of returns above the
+cost of capital. Strategists speak of value creation and capture. These are usually taught in
+separate courses as separate subjects. They are successive refinements of a single quantity,
+distinguished by which costs each one recognizes.
+
+Start with the most permissive measure and subtract your way down:
+
+$$
+\begin{aligned}
+\text{Producer Surplus} &= \text{Revenue} - \text{Variable Costs} \\[4pt]
+\text{Accounting Profit} &= \text{Revenue} - \text{Explicit Costs (variable} + \text{fixed)} \\[4pt]
+\text{Economic Profit} &= \text{Revenue} - (\text{Explicit} + \text{Implicit Costs}) \\[4pt]
+\text{Financial Economic Profit} &= (\text{ROIC} - \text{WACC}) \times \text{Invested Capital}
+\end{aligned}
+$$
+
+Each line recognizes one more cost than the line above it. Producer surplus recognizes only variable
+costs. Accounting profit adds fixed costs. Economic profit adds the implicit opportunity cost of the
+owners' capital. Financial economic profit states that same opportunity cost as a required return on
+invested capital (ROIC is return on invested capital; WACC is the weighted average cost of capital),
+so the residual is in the language investors use.
+
+| Measure | Definition | Costs subtracted | Discipline |
+|---|---|---|---|
+| **Producer surplus** | Revenue minus variable costs | Variable only | Microeconomics |
+| **Accounting profit** | Revenue minus explicit costs | Explicit (cash) costs | Accounting |
+| **Economic profit** | Revenue minus explicit and implicit costs | All, including opportunity cost | Economics and strategy |
+| **Financial economic profit** | (ROIC minus WACC) times invested capital | Opportunity cost of capital, as WACC times capital | Finance and strategy |
+
+![One idea at four levels of cost recognition. A single revenue bar splits into four claims, and each profit measure is the span it keeps once the costs to its left are dropped. Economic profit is the residual that finance restates as return above the cost of capital.](../images/d/A1-profit-continuum.svg){#fig-d-profit-continuum fig-alt="A horizontal revenue bar divided left to right into four segments: variable costs, fixed costs, normal profit, and economic profit. Below it, four bracketed spans show producer surplus keeping the last three segments, accounting profit keeping the last two, economic profit keeping only the final segment, and financial economic profit restating that same segment as ROIC minus WACC times capital." width="100%"}
+
+The rest of this appendix goes through the chain in order: what producer surplus measures, the three
+claims on it, the same fact read as a waterfall of revenue, and the customer and supplier sides,
+which connect back to the value stick.
+
+## What producer surplus measures
+
+For a single firm producing $Q^*$ units at price $P^*$, producer surplus is the area between price
+and the marginal cost curve, summed over output:
+
+$$
+PS = \int_0^{Q^*} \left[ P^* - MC(q) \right] \, dq = R - VC
+$$
+
+Every unit sold contributes its price above the marginal cost of making it, and those contributions
+sum to the amount the firm has to work with. Two cautions.
+
+It is not the market welfare triangle. The triangle in an economics textbook is drawn on a market
+supply-and-demand graph, and its area is the surplus of all producers together. For one firm the
+shape is usually not a triangle, and the number is that firm's own short-run operating surplus.
+
+It is not yet profit. Fixed costs and the cost of capital have not been taken out:
+
+$$
+\text{Accounting Profit} = PS - FC
+$$
+
+Producer surplus is necessary for profit and not sufficient. If fixed costs exceed producer surplus,
+the firm generated real surplus and still lost money.
+
+## The three claims on producer surplus
+
+If producer surplus is the amount to be divided, the next question is who has a claim on it. There
+are three claimants, in order of priority:
+
+$$
+\underbrace{PS}_{\text{firm's surplus}} = \underbrace{FC}_{\text{fixed factors}} + \underbrace{NP}_{\text{normal return to capital}} + \underbrace{EP}_{\text{residual the firm captures}}
+$$
+
+- **Fixed costs (FC)** are the payments required to keep productive capacity in place: plant,
+  equipment, salaried staff, rent, depreciation.
+- **Normal profit (NP)** is the implicit cost of the owners' own capital and effort: the return they
+  could have earned elsewhere at similar risk. It is a cost, even though it never appears on an
+  income statement.
+- **Economic profit (EP)** is whatever is left after both. It is the only tier that represents value
+  the firm captures above every cost, explicit and implicit.
+
+This decomposition is not the standard textbook framing, and the rest of the appendix depends on it.
+It makes the perfect-competition result intuitive. In long-run competitive equilibrium, entry drives
+economic profit to zero, but producer surplus stays positive:
+
+$$
+EP = 0 \quad \Longrightarrow \quad PS = FC + NP
+$$
+
+The surplus is still there. All of it goes to fixed costs and the normal return to capital, with
+nothing left over. Two facts that sound contradictory are both true: economic profit is zero, and
+accounting profit is positive. They coexist because accounting profit is exactly the normal return,
+the implicit cost that accounting never books:
+
+$$
+EP = \Pi_A - NP = 0 \quad \Longrightarrow \quad \Pi_A = NP
+$$
+
+A firm in competitive equilibrium earns positive accounting profit, enough to compensate its owners
+for the opportunity cost of their capital, and no more.
+
+## The same fact as a waterfall of revenue
+
+The decomposition above starts from surplus and asks what reduces it. Start instead from revenue and
+ask who gets paid, and the identity rearranges into a waterfall:
+
+$$
+R = VC + FC + NP + EP
+$$
+
+Read from the bottom up, this is a priority stack, the same structure a financier would recognize
+from a capital structure:
+
+1. **Variable costs** are paid first: suppliers, labor, and materials. If they are not covered,
+   production stops. This is the senior claim.
+2. **Fixed costs** are paid next: overhead, leases, depreciation. They must be covered to keep
+   capacity in place.
+3. **Normal profit** comes next: the return required to keep capital invested at all. In a
+   competitive long run this tier is fully funded and no more.
+4. **Economic profit** is the residual: junior, uncertain, and the only tier with real upside. It
+   exists only where the firm has an advantage the market cannot compete away.
+
+Each dollar of revenue goes to one of these four tiers. Divide through by revenue and each term
+becomes the share of each sales dollar going to that claimant, an economic income statement in
+proportional terms:
+
+$$
+1 = \frac{VC}{R} + \frac{FC}{R} + \frac{NP}{R} + \frac{EP}{R}
+$$
+
+![Revenue as a priority stack. The four tranches are paid in order of priority, variable costs first, economic profit last. Producer surplus is everything above variable cost; economic profit is whatever remains once every senior claim is paid.](../images/d/A1-revenue-waterfall.svg){#fig-d-revenue-waterfall fig-alt="A vertical stacked bar representing revenue. From the bottom up: variable costs (paid first, senior), fixed costs, normal profit, and economic profit (paid last, junior, the residual). A left-hand axis marks increasing priority of claim toward the bottom. Right-hand brackets mark the full bar as revenue and the top three tranches as producer surplus, equal to revenue minus variable costs." width="100%"}
+
+One condition applies to the whole chain. The firm produces at all only when price covers average
+variable cost. Below that shutdown point the firm produces nothing, and every term is zero:
+
+$$
+P \ge AVC \quad \Longrightarrow \quad Q^* > 0 \quad \Longrightarrow \quad PS = R - VC
+$$
+
+## Closing the loop: the customer and the suppliers
+
+Everything so far is the firm's side. It stops at revenue, which is what the customer paid. The
+customer was often willing to pay more, and that gap is value too: **consumer surplus**, willingness
+to pay minus price. Add it to the waterfall and the identity runs from the customer's willingness to
+pay down to the firm's residual:
+
+$$
+WTP = VC + FC + NP + EP + CS
+$$
+
+Read from left to right, a dollar of willingness to pay is realized as revenue at the point of sale,
+covers the firm's variable and fixed costs and the required return on its capital, and ends in
+economic profit, with whatever the customer did not have to pay captured by the customer as
+consumer surplus.
+
+The suppliers are inside this identity, in $VC$ and $FC$. Those are what the firm pays its
+suppliers, and each supplier would have accepted somewhat less: its willingness to sell. The
+difference is the suppliers' surplus, $SS$. The owners' capital is a supplier too, and $NP$ is
+exactly its willingness to sell, so it has no surplus. The bottom of the value stick, total
+willingness to sell, is therefore:
+
+$$
+WTS = VC + FC + NP - SS
+$$
+
+Subtract it from willingness to pay, and the value created splits into the three shares the value
+stick shows:
+
+$$
+\text{Value Created} = WTP - WTS = \underbrace{CS}_{\text{customer}} + \underbrace{EP}_{\text{firm}} + \underbrace{SS}_{\text{suppliers}}
+$$
+
+This is the value stick, derived. The customer, the firm, and the suppliers create the value
+together, and price and cost divide it into what each of the three captures. In the chapter's
+due-date app, with your own time counted as free and no fixed costs, the \$4 the student captures is
+$CS$, the \$3 you capture is $EP$, and the \$1 the hosting provider captures is $SS$.
+
+![The firm's view of the value stick. Willingness to pay splits into the four cost-and-return claims the firm must fund (variable cost, fixed cost, normal profit, economic profit) plus the consumer surplus the customer captures. The suppliers' surplus is not drawn separately: it sits inside variable and fixed costs, as the part of each payment above what the supplier would have accepted.](../images/d/A1-value-decomposition.svg){#fig-d-value-decomposition fig-alt="A tall vertical bar spanning from a variable cost floor at the bottom to willingness to pay at the top. From bottom to top the bands are variable costs, fixed costs, normal profit, economic profit, and consumer surplus. A price line sits between economic profit and consumer surplus. Left brackets mark revenue and producer surplus; right brackets mark economic profit as what the firm captures, consumer surplus as what the customer captures, and the two together as what the customer and the firm capture, above all costs and normal returns." width="100%"}
+
+## Who created the value?
+
+The value stick shows how much value a deal creates and how it is divided. It does not show which
+party created which part. Take the due-date app: the student would pay \$10, you pay hosting \$3,
+and the hosting provider would accept \$2. It is tempting to say you created \$7 (\$10 minus \$3)
+and the provider created \$1 (\$3 minus \$2). Those numbers add up to the \$8 total, but \$3 is a
+negotiated price. If the provider charges \$4 and nothing else changes, the same reasoning gives \$6
+and \$2, with the same app, the same servers, and the same student. A measure of creation should not
+move when only a price moves.
+
+Brandenburger and Stuart's measure of one party's contribution is its **added value**: the value
+created with that party present, minus the value created without it. Game theorists call the same
+quantity marginal contribution [@brandenburger1996; @brandenburger2013invisible]. It depends on who
+could replace the party:
+
+| Party removed | What remains | Value created without that party | Added value |
+|---|---|---|---|
+| Hosting provider, no other host exists | No app | \$0 | \$8 minus \$0 = \$8 |
+| Hosting provider, the next-best host would accept \$3 | The same app on the other host | \$10 minus \$3 = \$7 | \$8 minus \$7 = \$1 |
+| You, no other app exists | No product | \$0 | \$8 minus \$0 = \$8 |
+
+Added values do not have to sum to the total. In the first and third rows, the provider and you each
+have an added value of \$8, because each is needed for the deal to exist at all. Together those are
+twice the \$8 created, so no division of the \$8 can assign each dollar to a single creator. That is
+the precise sense in which the three parties create the value together.
+
+Added value does link creation to capture. Brandenburger and Stuart show that under certain
+conditions a party's added value is an upper bound on what it can capture [@brandenburger1996]. The
+condition in their later account is that the division of value is in the core of the game, meaning
+no group of parties can take more than that group brings [@brandenburger2013invisible]. The
+reasoning is short: if one party took more than it adds, the others would be left with less than
+they could create without it, and they would make that deal instead. So in this example, if the
+division is in the core, the provider capturing \$1 means it added at least \$1, and the student
+capturing \$4 means the student added at least \$4. A party's share sets a minimum on its
+contribution. The example does not say how much higher the contribution is, because it does not say
+whether other hosts exist. That is the question the [five
+forces](../chapters/03-what-is-worth-building.qmd#five-forces) ask about suppliers.
+
+## Where strategy enters
+
+This framework makes the role of strategy precise. Operations and finance decide how efficiently a
+firm creates value: how low it can push $VC$ and $FC$, how little capital it can tie up. None of
+that determines whether the firm captures any of the value. That is set by the economic profit tier,
+and the economic profit tier is set by market power.
+
+In perfect competition, $EP \to 0$. The whole gap goes to customers and suppliers, and the firm
+earns only its normal return. Strategy is the work of creating and defending an advantage
+(differentiation, cost advantage, network effects, brand, or innovation) that lets a firm hold price
+up toward willingness to pay and sustain $EP > 0$ over time. This is why Chapter 3 reads Porter's
+five forces as a diagnostic of one thing: how much economic profit the industry will let a firm
+capture.
+
+The framework also clarifies two familiar strategic moves.
+
+**Red ocean versus blue ocean** [@kim2005blue] is redistribution versus expansion. In a fixed
+market, total value created is fixed, and competition only changes how it is divided. A firm can
+take share from rivals, convert consumer surplus into economic profit by raising price toward
+willingness to pay, or bargain suppliers down. All three move the interior lines of the stick
+without changing its height. A blue ocean, in this language, moves the ends of the stick: value
+innovation lifts willingness to pay and cuts cost at the same time, enlarging the value created
+instead of redividing it.
+
+**Schumpeter's creative destruction** [@schumpeter1942capitalism] is the dynamic version. Positive
+economic profit attracts entry and imitation, which is the force that competes $EP$ back toward
+zero. The firm's answer is to keep moving the ends of the stick, creating new value faster than the
+old margin is competed away. Economic profit, in this view, is a temporary rent that a firm has to
+keep renewing.
+
+For a consultant, the same chain is a way to read a client's problem. Falling accounting profit can
+come from rising variable or fixed costs (an operations question), from a falling price with costs
+unchanged (a market-power question, which the five forces address), or from a fall in what
+customers will pay (a value-creation question). The income statement shows the symptom; the stick
+shows which of the three it is.
+
+## Where this sits
+
+None of the individual pieces here is new. What is uncommon is putting them in one chain. Marshall
+gave us the geometry of consumer and producer surplus but did not tie it to accounting statements
+[@marshall1890principles]. Brandenburger and Stuart defined value created as willingness to pay
+minus willingness to sell, and value captured as each party's share of it, framed as bargaining
+rather than as a cost decomposition [@brandenburger1996]. Oberholzer-Gee turned that into the value
+stick used to teach it [@oberholzergee2021]. The finance literature made the residual tier
+operational as economic value added, ROIC minus WACC times capital, and treated it as a financial
+metric unconnected to surplus [@stewart1991quest]. Porter built strategy around sustaining returns
+above the cost of capital without linking it back to welfare economics
+[@porter1980competitivestrategy]. Teece and Thiel emphasized that creating value and capturing it
+are separate problems [@teece1986; @thiel2014].
+
+The identity $WTP = VC + FC + NP + EP + CS$, with the suppliers' share inside the costs, connects
+these pieces. The quantity economists call surplus, accountants call profit, financiers call return
+above the cost of capital, and strategists call value captured is one continuous thing, measured at
+different levels, running from willingness to pay through the firm's income statement and capital
+structure to competitive advantage.

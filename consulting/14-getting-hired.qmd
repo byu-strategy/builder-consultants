@@ -1,5 +1,395 @@
 # Getting hired in consulting
 
-::: {.callout-note}
-Draft in progress.
-:::
+A consulting firm has a problem of its own: it has to hire people its clients can rely on, and it has
+to decide from a resume, a few conversations, and a few hours of interviews. Recruiting is how the firm
+makes that problem go away, and your job as a candidate is to make the decision easy. Everything in
+this book applies. You diagnose what the firm needs, structure your candidacy as a hypothesis, gather
+evidence for it, and communicate it answer first.
+
+This chapter covers the recruiting process from the first conversation to the offer: the timeline,
+researching firms, networking, the resume, the case interview and its formats, the personal experience
+interview, and how to build stories that hold up when an interviewer probes them. Read it before
+recruiting season, and come back to it as each step arrives.
+
+## What firms are hiring for
+
+Firms say what they look for in different words, but it reduces to the four axes of the diamond from
+Chapter 1:
+
+| Diamond axis | What a firm looks for | Where it shows up in recruiting |
+|---|---|---|
+| **Judgment** | Structures an unfamiliar problem, makes sensible assumptions, reaches a sound answer | The case interview; how you chose your target firms |
+| **Ownership** | Takes responsibility for results and keeps moving without complete information | Your stories; how you run your own search |
+| **Communication** | States the answer first, clearly and briefly | Every answer in every interview; your resume |
+| **Collaboration** | Builds trust, works well on a team, takes feedback | Networking; the personal experience interview; how you treat the interviewer |
+
+A builder consultant adds the hex: evidence that you can build working software with a coding agent and
+judge whether it works. Firms that build tools and software for clients value it, and it sets you apart
+at firms that do not ask for it yet.
+A link to something you built and shipped is evidence a resume line cannot match.
+
+## The recruiting timeline
+
+Consulting recruiting happens early. Firms fill most summer internships for undergraduates about a year
+in advance, and they fill many full-time positions from their own interns. If you want an internship
+the summer before your senior year, much of the recruiting happens in the spring and summer of your
+junior year, and the preparation starts before that.
+
+| When | What to do |
+|---|---|
+| **About 18 months before the internship** | Learn what consultants do. Join a consulting club (at BYU, MCA). Start a target list of firms. |
+| **12 to 18 months before** | Network steadily. Write and revise your resume. Start case practice. Take this course. |
+| **9 to 12 months before** | Applications open at many firms. Keep networking. Practice cases weekly and prepare your stories. |
+| **6 to 9 months before** | Peak interview season at most firms. Mock interviews before each real one. |
+| **After the offer** | Decide, then keep in touch with the people who helped you. |
+
+Firms change their timelines from year to year, and the trend has been toward earlier dates. Check each
+target firm's career site and ask the people you network with when applications open for your class
+year. Treat that date as a deadline you plan backward from, the way you would plan a workplan
+(Chapter 6, Own the work).
+
+## Researching firms
+
+Start wide. The appendix, Consulting firms, profiles more than fifty firms. Most students hear about a
+handful and apply only to those, which leaves out most of the jobs.
+
+### Beyond "MBB or bust"
+
+A common mistake is treating McKinsey, BCG, and Bain as the only outcome worth having. Each of the
+three typically hires about three students a year from BYU, from the whole university and all majors,
+and hundreds of qualified candidates compete for those places. Preparation matters a great deal, and so
+does luck.
+
+Three facts should shape your list:
+
+- **MBB is not now or never.** Many consultants at those firms started elsewhere: at a Big Four
+  practice, a boutique, or in industry, then moved after two or three years or after business school.
+- **MBB tenure is short by design.** These firms run on "up or out": consultants who are not promoted
+  on schedule leave, and many leave by choice within a few years for jobs in industry. Many boutique and
+  Big Four practices offer longer careers with more predictable hours.
+- **Fit matters more than rank.** Ask what you want from your work and your life. Do you want to be
+  home for dinner most nights? Do you want time for church service, family, and community? Do you want
+  deep expertise in one industry or broad exposure to many? BYU students have joined more than thirty
+  consulting firms, and the best one for you is the one where you will do good work and grow.
+
+### What to find out about each firm
+
+For each firm on your list, build a one-page profile:
+
+1. **What kind of firm it is** and what problems it solves (see the table in What consulting is).
+2. **Industries and functions** it concentrates on.
+3. **Deliverables.** Does it build tools and software for clients, or mainly advise? A firm with a
+   technology practice is a natural place for a builder consultant.
+4. **Hiring.** Does it hire undergraduates? Does it recruit at BYU, or will you need to network your
+   way in? What does its interview process involve?
+5. **People.** Which BYU alumni work there, in which offices?
+6. **Your fit.** Where are you strong for this firm, and where are you not yet?
+
+A coding agent can draft these profiles quickly. Check every claim against the firm's own website and
+the people you talk to, because agents state guesses with the same confidence as facts.
+
+```
+I am an undergraduate building a target list of consulting firms. For each firm below,
+draft a one-page profile: type of firm, industries and functions, whether it builds
+software or tools for clients, whether it hires undergraduates, its interview steps,
+and its main U.S. offices. Give the source URL for every claim and mark anything
+unsourced as "unverified." Firms: [LIST]
+Then make a comparison table with one row per firm.
+```
+
+## Networking
+
+Networking is how you learn what a firm is really like and how people at the firm come to know you.
+At firms that recruit at BYU, it helps you stand out from a large pool. At firms that do not, it is
+usually the only way in.
+
+### Build trust
+
+Chapter 13, Get it used, introduces the trust equation:
+
+$$\text{Trust} = \frac{\text{Credibility} + \text{Reliability} + \text{Intimacy}}{\text{Self-orientation}}$$
+
+It applies to networking directly. You build **credibility** by doing your homework on the person and
+the firm. You build **reliability** by following up when you said you would. You build **intimacy**
+(the sense that the conversation is safe and personal) by being honest about your interests and
+curious about theirs. And you keep **self-orientation** low by not asking for a job in the first
+conversation, by listening more than you talk, and by offering something back when you can: an
+article, an introduction, a thank-you that shows what you learned.
+
+### A 30-minute conversation
+
+| Part | Time | What to do |
+|---|---|---|
+| **Opening** | 2 to 3 minutes | Thank them and say briefly who you are and why you asked to talk to them in particular |
+| **Their story** | 10 to 15 minutes | Ask how they came to the firm, what they work on, and what they wish they had known |
+| **Your questions** | 10 to 15 minutes | Ask questions you could not answer from the website: how work is staffed, what separates strong first-year consultants, how the firm is using AI and building tools for clients |
+| **Closing** | 2 to 3 minutes | Thank them, ask whom else you should talk to, and agree on any next step |
+
+Send a short thank-you within a day that names one thing you learned. If they suggested someone else
+to talk to, write back after that conversation too.
+
+### Keep a tracker
+
+Keep a spreadsheet with one row per person: name, firm and role, how you met, the date of the last
+contact, what you learned, what you committed to, and the next step. Review it weekly. It tells you
+whom you owe a follow-up, which firms you know too little about, and whether you are on pace.
+
+Plan the campaign the way you would plan a workstream. Set a target number of conversations, start with
+warm connections (BYU alumni, people a friend or professor can introduce), add firm events and
+information sessions, and use cold outreach on LinkedIn or email for the rest. Expect many messages to
+go unanswered, and send more than you need.
+
+## The resume
+
+### Your resume is a hypothesis
+
+A consulting resume states a hypothesis: "I am the right hire because of X, Y, and Z," with the
+evidence for each. Chapter 5, Structure the problem, teaches hypothesis-driven work; apply it here.
+Each bullet is a proof point. Together they should cover the diamond without repeating each other,
+which is MECE applied to a page (mutually exclusive, collectively exhaustive).
+
+### Count the shiny objects
+
+A recruiter reading a stack of resumes spends seconds on each one. What they remember are the things
+that stand out on a quick read. Call each one a shiny object, and count yours. Examples:
+
+| Shiny object | It counts when |
+|---|---|
+| A strong GPA | It is high and it is listed |
+| A strong test score | It is listed |
+| Quantitative coursework | A STEM major or minor, or named courses in statistics, calculus, programming, or econometrics |
+| Leadership | A named role leading people: president, captain, manager, team lead, mission leadership |
+| An internship with clear impact | The bullet states a result, with a number |
+| A name everyone knows | A well-known company, firm, or organization |
+| A second language | Listed with a fluency level |
+| International experience | A mission, study abroad, or work abroad |
+| Excellence in another domain | Top-tier achievement in music, athletics, competitions, or awards |
+| Something you built | A product, app, website, model, or business you built and shipped, with a link or a number (users, revenue) |
+
+Two things raise most students' count. The first is listing a shiny object you already have and left
+off: a GPA, a language, an award. The second is rewriting an internship bullet so it states a result.
+The last row is the one this course helps you add.
+
+### Write bullets that lead with the result
+
+| Weak | Strong |
+|---|---|
+| "Responsible for sales analysis" | "Found an underserved customer segment; the sales plan built on it raised regional sales 15%" |
+| "Worked on financial models" | "Built the valuation model the board used to approve a $50M acquisition" |
+| "Helped with marketing" | "Launched a campus campaign that reached 2,000 students and signed up 300" |
+| "Built a website for a club" | "Built and launched a scheduling app for a 120-member club; it replaced a shared spreadsheet and is used weekly" |
+
+(The examples are illustrative.) Each strong bullet starts with an action verb, gives the scope, and
+ends with a result you can defend in an interview. Quantify what you can: money, people, time, users,
+percentages. Keep it to one page. Have someone who has recruited for consulting read it, and expect to
+revise it several times.
+
+## The case interview
+
+The case interview is the center of consulting recruiting. The interviewer describes a business
+problem, and you work through it out loud. It tests the same skills this book teaches: defining the
+problem, structuring it, estimating, analyzing data, synthesizing, and recommending. The interviewer is
+watching how you think as much as whether you reach the right answer.
+
+### How a case runs
+
+1. **Listen.** Write down the prompt. Note the client, the question, and any numbers.
+2. **Clarify.** Ask one or two questions to confirm the objective and the scope ("Is the goal profit or
+   market share?" "Are we looking at the U.S. only?").
+3. **Structure.** Ask for a minute or two, then lay out a structure for the problem that is tailored to
+   this case, MECE, and prioritized. Say which branch you would explore first and why (Chapter 5).
+4. **Analyze.** Ask for the data you need. Set up the math before you calculate, and say what each
+   result means for the decision (Chapter 7, Estimation and business math).
+5. **Synthesize.** Pull the findings together into an answer.
+6. **Recommend.** State the recommendation first, then two or three reasons, the main risks, and the
+   next steps (Chapter 9, Synthesis and answer first).
+
+### Formats
+
+Cases come in several formats. Firms mix them, and the same firm may use different formats in
+different rounds.
+
+| Format | What happens | What to practice |
+|---|---|---|
+| **Candidate-led** | You drive: you decide what to explore, ask for data, and move the case forward. Common at many firms. | Taking the lead without waiting for prompts; summarizing where you are as you go |
+| **Interviewer-led** | The interviewer asks a series of specific questions (a structure, then a chart, then a calculation, then a recommendation). McKinsey's case is known for this format. | Answering each question crisply, then connecting it back to the overall problem |
+| **Market sizing** | Estimate a number with no data: how many smoothie shops are in Utah, how large the market is for a product. Often part of a larger case. | Choosing top-down or bottom-up, stating assumptions, rounding, checking the answer for sense (Chapter 7) |
+| **Written case** | You get a packet of exhibits, analyze them alone in a set time, and present a few slides. Common in final rounds at some firms. | Reading exhibits quickly, finding the two or three that matter, building an answer-first storyline |
+| **Group case** | Several candidates work a case together while assessors watch. | Contributing without dominating, building on others' ideas, keeping the group moving |
+| **Online assessment** | A test or game before the first interview. McKinsey uses Solve, a game-based assessment of problem solving [@mckinsey_solve]; other firms use numerical and verbal reasoning tests or recorded video interviews. | Following each firm's instructions; for reasoning tests, timed practice |
+
+This course adds formats that rehearse the builder consultant's work. In a **build case**, you
+structure a request and then build the smallest working answer with a coding agent while the
+interviewer watches. In a **data case**, you work a messy data set to an answer and one chart. In a
+**repo case**, you diagnose a client's broken application and explain the cause to a non-technical
+owner. In a **scoping case**, you turn a vague request into a scope, an estimate, and a list of what
+will not be built. In a **stakeholder case**, the interviewer plays a difficult client. Firms that build
+software for clients ask questions like these, and practicing them also makes the classic case easier,
+because each one exercises the same judgment.
+
+### Practicing cases
+
+You learn cases by doing them with a partner who gives honest feedback, many times. Practice both
+roles: giving a case teaches you what interviewers notice. Build up in stages: first the structure and
+the math, then full cases, then cases with missing or contradictory information, then full mock
+interviews under real conditions. Track your feedback across sessions, and work on the one or two
+patterns that recur.
+
+Interviewers score cases on a few dimensions:
+
+| Dimension | Strong | Weak |
+|---|---|---|
+| **Structure** | Tailored to the problem, MECE, prioritized; adapts as new facts arrive | Generic framework, or no prioritization |
+| **Analysis** | Clean setup, accurate math, says what each number means for the decision | Messy setup, errors, numbers with no "so what" |
+| **Recommendation** | A clear position with reasons, risks, and next steps that a chief executive could act on | "It depends," or a summary of the analysis with no answer |
+
+A coding agent can be a practice partner between sessions with people. It cannot replace them, because
+it does not react the way an interviewer does, but it can give you more repetitions.
+
+```
+Act as a consulting case interviewer. Give me a candidate-led profitability case for a
+regional bakery chain. Do not give me data until I ask for it. After my structure,
+tell me in two sentences whether it was MECE and tailored. At the end, score me 1 to 4
+on structure, analysis, and recommendation, quoting what I said as evidence for each
+score, and name the one thing that would most improve my next case.
+```
+
+## The personal experience interview and fit questions
+
+Most consulting interviews pair the case with questions about you. McKinsey calls its version the
+Personal Experience Interview (PEI): the interviewer asks you to describe one real experience and then
+probes it in depth for several minutes. Other firms call it a behavioral or fit interview and may ask
+several shorter questions. The aim is the same: to predict how you will act on a team and with a client
+from how you have acted before.
+
+### Behavioral questions
+
+Behavioral questions start "Tell me about a time when..." Common topics:
+
+- **Leadership and initiative.** A time you led without formal authority, or acted on a problem before
+  anyone asked you to.
+- **Problem solving.** A complex problem you solved, or a decision you made with incomplete
+  information.
+- **Teamwork and conflict.** A time you worked with someone difficult, or a team project that went
+  wrong.
+- **Influence.** A time you changed someone's mind when you had no authority over them.
+- **Failure and feedback.** A real failure and what you changed afterward; tough feedback and how you
+  used it.
+- **Impact.** The accomplishment you are proudest of.
+
+The interviewer will probe: "What did *you* do?" "What would you do differently?" "What was the
+hardest part for you?" A story that holds up under probing has specific details (names of roles,
+numbers, dates) and a clear account of your own actions, with credit given to others where it is due.
+
+### Fit questions
+
+| Question | What they want to know | What a good answer does |
+|---|---|---|
+| "Walk me through your resume" | Can you tell a coherent story about your choices? | Two minutes, in order, showing how your choices led to consulting |
+| "Why consulting?" | Do you understand the work, and is this a considered choice? | Gives specific reasons from your experience (the spark, the fit, the goal). Prestige and pay do not count as reasons |
+| "Why this firm?" | Have you done the research, and do you want this firm in particular? | Names people you met, work the firm does, and parts of its culture that fit you, with examples |
+| "Why should we hire you?" | What is your value to the firm? | Two or three strengths, each with evidence, tied to what the firm needs |
+
+Answer "why this firm" with things you could only know from research and conversations. If the answer
+would work for any firm, it is not an answer.
+
+## PARADE stories
+
+Build your stories before you need them. This course uses PARADE, a structure for stories that answer a
+behavioral question and connect it to the job:
+
+| Element | What it covers | Example opening |
+|---|---|---|
+| **P**roblem | The situation and what was at stake, in two or three sentences | "Our club's membership had fallen by a third in two years, and the university was about to cut our funding." |
+| **A**ction | What *you* did, specifically. Say "I," not "we." | "I interviewed twelve former members and found that most left because meetings conflicted with labs..." |
+| **R**esult | The outcome, quantified where you can | "Membership recovered to 90 members by the next fall, and funding was renewed." |
+| **A**pplication | How the experience connects to consulting | "That is the same diagnose-before-you-define work a consultant does with a client." |
+| **D**ifferentiation | What made your approach different from the obvious one | "Everyone assumed the problem was marketing; I asked the people who had left." |
+| **E**vidence | The numbers and specifics that prove it | "Attendance, survey results, the funding decision" |
+
+(The example is illustrative.) PARADE extends STAR (Situation, Task, Action, Result), which you may
+already know. The last three elements are what make a story memorable: the link to the job, what set
+your approach apart, and proof.
+
+Build a bank of six to ten stories that together cover the topics above. Each should take about two
+minutes to tell, lead with the point, and flex to more than one question: a story about rebuilding a
+club can answer questions about leadership, problem solving, and influence. A story about something
+you built, with users and a result, is a strong addition: it shows ownership, judgment, and the builder
+skills this course teaches.
+
+Rehearse out loud and time yourself. If a story runs long, cut setup, not action or result. Have a
+partner probe each story the way an interviewer would, and fix the ones that fall apart.
+
+## Mock interviews and feedback
+
+A mock interview is worth what you do with the feedback. Treat each one like the real thing: dress, time
+limits, no notes. Ask the interviewer for one or two specific things to improve, write them down, and
+work on them before the next mock. After several, look for patterns: feedback you hear three times is
+the thing to fix. Chapter 6, Own the work, covers coachability; recruiting is a good place to practice
+it.
+
+When feedback is about a story, revise the story. When it is about a case skill (structure, math,
+synthesis), practice that skill alone with short drills before your next full case.
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| Case interview | An interview in which you solve a business problem out loud. The product counterpart is a product sense or product design interview. |
+| Candidate-led case | A case in which you decide what to explore and drive the analysis. |
+| Interviewer-led case | A case in which the interviewer asks a set series of questions. |
+| Market sizing | Estimating a number, such as a market's size, from assumptions with little or no data. |
+| Written case | A case worked alone from a packet of exhibits, then presented. |
+| Personal Experience Interview (PEI) | McKinsey's interview about one real experience, probed in depth. Elsewhere, a behavioral or fit interview. |
+| Behavioral question | A "tell me about a time" question about how you acted before. |
+| Fit question | A question about your motivation and choices: why consulting, why this firm. |
+| PARADE | Problem, Action, Result, Application, Differentiation, Evidence: a structure for behavioral stories. |
+| STAR | Situation, Task, Action, Result: a shorter structure for behavioral stories. |
+| Story bank | A prepared set of stories that together cover the common behavioral topics. |
+| Shiny object | Anything on a resume a recruiter would remember after a quick read. |
+| Networking tracker | A spreadsheet of every networking contact, what you learned, and the next step. |
+| Up or out | A promotion system in which people who are not promoted on schedule leave the firm. |
+
+## Practice
+
+1. **Count your shiny objects.** Count the shiny objects on your current resume. Then list any you have
+   and left off. Rewrite your weakest internship or job bullet so it states a result.
+
+2. **One PARADE story.** Write one story in PARADE form, under 300 words. Tell it to a classmate in two
+   minutes, and have them ask three probing questions. Revise the part that did not hold up.
+
+3. **A consulting scenario.** You have conversations scheduled with a BYU alum at a Big Four strategy
+   practice and with a partner at a healthcare boutique. Write three questions for each that you could
+   not answer from the firm's website, and one thing you could offer each of them.
+
+4. **A product scenario.** A software company's product team is interviewing you for an internship and
+   asks you a case: "Our invoicing app's second-month cancellations doubled last quarter. What would you
+   do?" Structure it as you would a consulting case. Then write two sentences on how the answer would
+   change if you could build and test a prototype during the internship.
+
+5. **Practice with a coding agent.** Run a mock behavioral interview with an agent, then compare its
+   feedback with a human partner's.
+
+   ```
+   Act as an interviewer at a consulting firm. Ask me one behavioral question about
+   leadership. After my answer, ask two probing follow-ups, one at a time, the way a
+   real interviewer would. Then tell me: what my personal contribution was, in one
+   sentence; whether my result was specific; and which PARADE element was weakest.
+   Quote my words for each point.
+   ```
+
+## Key ideas
+
+- Recruiting is the firm's problem of hiring people clients can rely on; your job is to make the
+  decision easy with evidence.
+- Firms hire for the diamond: judgment, ownership, communication, and collaboration. Something you
+  built and shipped is strong evidence of the hex.
+- Recruiting happens about a year before the internship, and the dates keep moving earlier. Plan
+  backward from them.
+- Look beyond MBB. Many firms offer strong work and careers, and fit matters more than rank.
+- Network to build trust: do your homework, listen, follow up, and keep a tracker.
+- A resume is a hypothesis with proof points. Count your shiny objects and write bullets that lead with
+  results.
+- Cases come in several formats; all of them test structure, analysis, and a clear recommendation.
+- Build a bank of PARADE stories that hold up under probing, and practice until you can tell each in two
+  minutes.

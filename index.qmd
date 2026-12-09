@@ -1,18 +1,83 @@
 # Welcome {.unnumbered}
 
+**Make problems go away.** That is the job this book teaches, whether the person with the problem is a
+client who hired a consulting firm or a user who adopted a product.
+
+A management consultant and a product manager are hired for the same reason: someone has a problem
+and needs it gone. The consultant's product is often a recommendation, an analysis, or, more and more,
+working software. The product manager's product is software that users adopt. The skills underneath
+are the same: find the real problem, structure it, answer it with evidence, build what solves it, and
+get it used. With coding agents, one person can now do more of that work end to end. This book calls
+that person a builder consultant.
+
+STRAT 325 (Management Consulting) and MSB 341 and MBA 693R (Product Management) teach the same 13
+chapters, one per session, and both prepare you for the AI Foundry.
+
 ::: {.content-visible when-profile="consulting"}
-This is the book for STRAT 325, Management Consulting. Tuesdays follow this book. Thursdays are
-case interviews.
+## How this course uses the book
+
+Tuesdays teach one chapter. Thursdays are case interviews, which apply it. Read the chapter before
+Tuesday. Start with **What consulting is**, before the first Thursday (Jan 7).
+
+| Session | Date | Chapter |
+|:-:|---|---|
+| 1 | Tue Jan 12 | 1. Make problems go away |
+| 2 | Tue Jan 19 | 2. Working with a coding agent |
+| 3 | Tue Jan 26 | 3. What is worth building: strategy and value |
+| 4 | Tue Feb 2 | 4. Diagnose before you define: discovery |
+| 5 | Tue Feb 9 | 5. Structure the problem: issue trees, MECE, hypotheses |
+| 6 | Tue Feb 23 | 6. Own the work: plans, teams, managing up |
+| 7 | Tue Mar 2 | 7. Estimation and business math |
+| 8 | Tue Mar 9 | 8. Analysis with data and a coding agent |
+| 9 | Tue Mar 16 | 9. Synthesis and answer first |
+| 10 | Tue Mar 23 | 10. Design: processes, flows, interfaces, specs |
+| 11 | Tue Mar 30 | 11. Prototype and test |
+| 12 | Tue Apr 6 | 12. How software works, and where AI fits |
+| 13 | Tue Apr 13 | 13. Get it used: trust, adoption, measurement |
+
+Feb 16 runs a Monday schedule, so there is no Tuesday class that week.
+
+Two chapters are specific to this course: **What consulting is** (read first) and **Getting hired in
+consulting** (read before recruiting season). The appendices hold reference material: coding agent
+setup, shipping software safely, the browser and developer tools, the logic of value, a table of
+consulting and product terms, and a guide to consulting firms.
 :::
 
 ::: {.content-visible when-profile="product"}
-This is the book for MSB 341 and MBA 693R, Product Management. Wednesdays follow this book. Mondays
-meet jointly with Professor Sampson's section.
+## How this course uses the book
+
+Wednesdays teach one chapter. Mondays meet jointly with Professor Sampson's section. Read the chapter
+before Wednesday. Start with **What product management is**, before the first class (Wed Jan 6).
+
+| Session | Date | Chapter |
+|:-:|---|---|
+| 1 | Wed Jan 13 | 1. Make problems go away |
+| 2 | Wed Jan 20 | 2. Working with a coding agent |
+| 3 | Wed Jan 27 | 3. What is worth building: strategy and value |
+| 4 | Wed Feb 3 | 4. Diagnose before you define: discovery |
+| 5 | Wed Feb 10 | 5. Structure the problem: issue trees, MECE, hypotheses |
+| 6 | Wed Feb 24 | 6. Own the work: plans, teams, managing up |
+| 7 | Wed Mar 3 | 7. Estimation and business math |
+| 8 | Wed Mar 10 | 8. Analysis with data and a coding agent |
+| 9 | Wed Mar 17 | 9. Synthesis and answer first |
+| 10 | Wed Mar 24 | 10. Design: processes, flows, interfaces, specs |
+| 11 | Wed Mar 31 | 11. Prototype and test |
+| 12 | Wed Apr 7 | 12. How software works, and where AI fits |
+| 13 | Wed Apr 14 | 13. Get it used: trust, adoption, measurement |
+
+Two Wednesdays are not in the table: Jan 6 (the first day: the course and **What product management
+is**) and Feb 17 (the week with no Tuesday class; a build session).
+
+Two chapters are specific to this course: **What product management is** (read first) and **Getting
+hired in product management**. The appendices hold reference material: coding agent setup, shipping
+software safely, the browser and developer tools, the logic of value, and a table of consulting and
+product terms.
 :::
 
-**Make problems go away.** That is the job, whether the person with the problem is a client or a
-user.
+## How each chapter is built
 
-STRAT 325 and MSB 341 teach the same curriculum from this book, and both prepare students for the
-AI Foundry. The course teaches the work of a builder consultant: a person who gives a client a
-recommendation and builds the software it recommends.
+Each chapter opens with the problem it helps you make go away. It ends with **Words used in this
+chapter** (both the consulting and the product term for each idea), **Practice** (at least one
+consulting scenario, one product scenario, and one exercise with a coding agent), and **Key ideas**.
+
+This is a first draft for Winter 2027. Expect it to change during the semester.

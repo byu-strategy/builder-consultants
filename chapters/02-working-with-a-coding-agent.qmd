@@ -1,5 +1,633 @@
 # Working with a coding agent
 
-::: {.callout-note}
-Draft in progress.
-:::
+[Chapter 1](01-make-problems-go-away.qmd) described a loop with seven steps, six of them yours. This
+chapter is about the step in the middle: getting a coding agent to build what you briefed, safely, and
+knowing whether it did. The problem it makes go away is a common one for new users. You have a
+deliverable to produce and an agent that can produce it, and you have almost no control over what the
+agent does or whether it is right.
+
+By the end of the chapter you will have built two small things with an agent, one for a consulting
+deliverable and one for a product, and you will know how to direct an agent with three questions you
+answer for every agent you use:
+
+1. **What can it see?** The agent knows only what is in front of it at the moment it works.
+2. **What may it do?** Instructions advise; permission rules, hooks, and sandboxes enforce.
+3. **How will you know it worked?** The agent's report is a claim. Your check is the evidence.
+
+The chapter is tool-neutral. It uses two coding agents as examples, Anthropic's **Claude Code** and
+OpenAI's **Codex**, and gives the command for each where they differ. The ideas carry over to other
+agents. Step-by-step installation for both, and a fuller comparison, are in [Appendix A, Coding agent
+reference](../appendix/a-coding-agent-reference.qmd).
+
+## What an agent is
+
+**An agent is a model in a loop with tools.** The **model** is a large language model, such as Claude
+or GPT: a program that takes in text (and images) and writes text back. On its own, a model can only
+write. It stores nothing between requests, and it has no access to your computer.
+
+The **harness** is the program around the model that makes up for all three limits. Claude Code and
+Codex are harnesses. Each one builds a request for the model (your message, its standing instructions,
+the files it has read so far, the list of tools it may use), sends it, reads the reply, and carries out
+any **tool call** the model asks for: read this file, edit that line, run this command. The result goes
+back into the conversation, and the model decides the next step. The model asks; the harness acts, and
+only after checking whether the action is allowed.
+
+This explains a difference you may already have noticed. In a chat window in your browser (claude.ai,
+chatgpt.com), the model can write you a plan or a memo. It cannot open the spreadsheet on your laptop,
+because the harness around it has no route to your files. In Claude Code or Codex, the same model reads
+your project folder, writes files, runs code, sees the error, and fixes it. Same model, different
+harness, different reach.
+
+| | Web chatbot | Coding agent |
+|---|---|---|
+| **Setup** | None; a browser | An install and a sign-in |
+| **Your files** | Only what you upload, one conversation at a time | Your project folder, read directly |
+| **Running code** | Limited, in a sandbox on the vendor's servers | Any language, on your computer |
+| **Output** | Text you copy and paste | Files saved in your project |
+| **Best for** | Thinking, drafting, practicing a case | Building and analyzing: decks, models, apps, data |
+
+A short way to remember the difference: a web chatbot knows a great deal about the world and nothing
+about your project; an agent also sees exactly what you are working on. **Rule of thumb: if the work
+needs to read your files, write files, or run code, use an agent. Otherwise, use whichever is
+faster.**
+
+### The agent's loop: gather context, act, check
+
+Every turn of an agent has three phases, and the loop repeats until the task is done or you stop it.
+
+![You send a message. Inside one turn, the model calls a tool, reads the result, and decides again, as many times as it needs, then replies. Tools gather context (read, search), act (edit, run commands), or check (run tests, open the app). You review the reply and send the next message. The figure uses Claude Code's labels; Codex works the same way.](../images/ch02/ch01-agent-loop.svg){#fig-ch02-agent-loop fig-alt="Two loops. On the left, You: you send a message into one turn and get a reply back, then review and test before the next message. Inside the turn, the Model either calls a tool or replies. A tool call goes to Tools, which run on your computer and come in three kinds: Gather (read, search), Act (edit, run commands), and Check (run tests, open the app). The result is added to the conversation and goes back to the model. Esc stops a turn." width="100%"}
+
+| Phase | What the agent does | What goes wrong here |
+|---|---|---|
+| **Gather context** | Reads files, searches the project, reads your instructions | It never opened the file that mattered, or your instruction was not in front of it |
+| **Act** | Edits a file, writes a new one, runs a command | It edited the wrong file, or ran a command you did not want |
+| **Check** | Runs the code, the tests, or the app, and reads the result | It skipped the check, or the check could not detect the problem |
+
+**Worked example.** You tell the agent: "The delete button on my to-do app doesn't work." A good run:
+
+1. *Context:* it reads `app.py` (the app's code), finds the code that runs when the button is clicked,
+   and reads `todos.json` (the file where the to-dos are saved).
+2. *Act:* it notices the code removes the item from the list but never saves the file, and adds the
+   save.
+3. *Check:* it runs the app, deletes an item, reloads, and confirms the item is gone. Then it reports.
+
+Now three bad runs, one per phase. It "fixes" the wrong button because it never opened `app.py`
+(context). It rewrites the whole file and breaks the add feature (act). It announces "Fixed!" without
+reloading the app (check). That gives you a debugging checklist for the agent itself: **when a result is
+wrong, ask which phase failed.** Each has a different fix: give it the file or the rule, narrow the
+request, or give it a way to verify its work.
+
+This is the agent's loop, which runs in seconds inside step 4 (Build) of your seven-step loop. You are
+part of it too: you can interrupt a turn at any point (press `Esc`), add context, or redirect. A useful
+way to think of the agent is as a fast, capable new hire who has no memory and takes you literally.
+Brief it well, check its work, and do not assume it knows what you did not tell it. The comparison
+breaks in one place: a new hire learns from yesterday. The agent does not, unless the lesson is written
+in a file it reads (see [Instruction files](#instruction-files), below).
+
+## The tools you will use
+
+### The terminal
+
+Most of what a coding agent does happens on the **command line**: a way to control your computer by
+typing commands instead of clicking. The window you type them in is the **terminal** (Terminal on a
+Mac; PowerShell or Git Bash on Windows; or the terminal panel inside VS Code). The program that reads
+each command and runs it is the **shell**.
+
+The command line was always the most capable way to use a computer: commands are exact, can be chained,
+and can be saved and run again. It was also the hardest to learn, which is why windows and buttons took
+over for most people. An agent removes the hard part. You describe what you want in plain language, and
+the agent writes and runs the commands. That is why both Claude Code and Codex are built to run in a
+terminal.
+
+You do not need to memorize commands, because the agent types them. You do need to recognize the
+common ones, because the agent will ask your permission to run them, and you should approve only what
+you can read.
+
+| Command | What it does |
+|---|---|
+| `pwd` | Print the folder you are in |
+| `ls` | List files in the current folder (`ls -la` includes hidden files, such as `.claude`) |
+| `cd foldername`, `cd ..`, `cd ~` | Move into a folder, up one level, or to your home folder |
+| `mkdir my-project` | Make a folder |
+| `cat file.txt` | Show a file's contents |
+| `cp a.txt b.txt`, `mv a.txt b.txt` | Copy a file; move or rename a file |
+| `rm file.txt`, `rm -r folder` | Delete a file, or a folder and everything in it |
+| `git status`, `git commit` | See what changed since your last saved version; save a version |
+
+Three things to know:
+
+- Paths with spaces need quotes: `cd "My Folder"`.
+- `rm` deletes permanently. Nothing goes to the Trash. Read every `rm` an agent asks to run.
+- On Windows, set VS Code's terminal to Git Bash so these commands work as written. [Appendix
+  A](../appendix/a-coding-agent-reference.qmd) shows how.
+
+### VS Code
+
+**Visual Studio Code** is a free code editor from Microsoft. It puts a file browser, an editor, and a
+terminal in one window, and both Claude Code and Codex offer extensions for it. You will use it to see
+the files the agent creates, read the changes it makes, and run the agent in its terminal panel. Other
+editors built on VS Code, such as Cursor, work the same way.
+
+### Claude Code and Codex
+
+You need one coding agent. Either of these two works for everything in this book.
+
+| | Claude Code | Codex |
+|---|---|---|
+| **Made by** | Anthropic | OpenAI |
+| **Sign in with** | A Claude account on a paid plan (Pro or higher), or an API key | A ChatGPT account; the free plan works, with usage limits |
+| **Start a session** | `claude` in the project folder | `codex` in the project folder |
+| **Project instruction file** | `CLAUDE.md` | `AGENTS.md` |
+| **Desktop app** | The Code tab in the Claude desktop app | Codex mode in the ChatGPT desktop app |
+| **Undo the agent's file edits** | `/rewind` restores files it edited with its edit tool | No built-in undo for files; use git |
+| **Run one prompt from a script** | `claude -p` | `codex exec` |
+
+Plans, prices, and features change every few weeks. [Appendix A](../appendix/a-coding-agent-reference.qmd)
+gives the install steps for macOS and Windows, a longer comparison, and the date it was last checked.
+When the appendix and the vendor's documentation disagree, the documentation is right.
+
+Each agent comes in several **surfaces**: the terminal, a VS Code extension, a desktop app, and a cloud
+version that runs on the vendor's computers. On your own laptop, the surfaces run the same agent and
+read the same configuration files, so what you learn in one carries to the others. The terminal has
+every feature and is what this book shows. The desktop apps are easier for reviewing changes side by
+side and previewing an app. A cloud session runs on another computer and sees only what you have pushed
+to GitHub, not the files on your laptop.
+
+## Your first two builds
+
+### A product: a to-do app
+
+Open VS Code, open its terminal (**Terminal > New Terminal**), and make a folder for the project:
+
+```bash
+mkdir my-first-app
+cd my-first-app
+claude      # or: codex
+```
+
+Name folders and files in lowercase with hyphens (`customer-surveys-2027.csv`, not
+`Customer Surveys (final).csv`). Spaces and capitals cause small problems across operating systems,
+and agents handle plain names more reliably.
+
+Now paste this prompt:
+
+```text
+Build me a simple to-do list app using Streamlit. Use a JSON file as the database.
+Run it and tell me the address to open it in my browser.
+```
+
+**Streamlit** is a Python library that turns a short Python script into a web page, with no HTML or
+JavaScript. **JSON** is a plain-text format for storing data as named values, such as
+`{"task": "Call the client", "done": false}`. Both are good choices for a first build because there is
+very little between your request and a working page.
+
+As the agent works, label what it does: when is it gathering context, when is it acting, and does it
+check that the app runs before it says it is done? The agent will ask permission before it installs
+anything or runs a command. Read the command first; then approve it.
+
+Open the app, add three tasks, mark one done, and close and reopen the browser tab. If the tasks are
+still there, the JSON file is doing its job. If they are not, tell the agent exactly what you saw.
+
+### A consulting deliverable: a chart and a memo
+
+Agents are as useful for analysis and documents as for apps. Make a second folder and put a data file in
+it: a CSV export of anything with dates and amounts (your bank transactions with personal details
+removed, a public dataset, or a small file you make up and label as illustrative). Then run the
+seven-step loop from Chapter 1.
+
+First, **frame and draft by hand**: write the question ("Which category of spending grew most this
+year?"), the answer you expect, and the one chart that would show it. Then brief the agent:
+
+```text
+In this folder is spending.csv. My question: which category of spending grew most
+from the first half of the year to the second? I expect it is food.
+1. Load the file and print the row count and the columns.
+2. Compute spending by category for each half and the change.
+3. Make one bar chart of the change by category, saved as change.png, with an action
+   title that states the answer.
+4. Write a one-page memo, memo.md, that states the answer in the first sentence.
+Show me the numbers you used for the chart.
+```
+
+Then **review and check**: open the chart, read the memo, and recalculate one category's change by
+hand in a spreadsheet. If your number and the agent's differ, find out why before you trust anything
+else in the memo. [Chapter 8, Analysis with data](08-analysis-with-data.qmd) builds on this.
+
+Notice what happened. The agent wrote and ran Python, made an image, and wrote a document, and you
+never opened Excel or PowerPoint. The output format (a chart, a memo, a slide deck, a spreadsheet with
+live formulas, a website) is a choice you make in the brief. The agent is the production step for all
+of them.
+
+## Directing the agent
+
+### Small steps, checked as you go
+
+Agents work best in a conversation of small requests, each one checked before the next.
+
+**Less effective:**
+
+```text
+Build me a problem tracker app with all the features.
+```
+
+**More effective:**
+
+```text
+I want to track problems I notice during the day. Start simple: a way to add a
+problem with a title and a description. We'll add ratings later.
+```
+
+Then:
+
+```text
+That works. Add a timestamp so I know when I captured each one.
+```
+
+```text
+Now let me rate each problem on how often it happens: daily, weekly, monthly, rarely.
+Use a dropdown.
+```
+
+Each small request is one short turn of the agent's loop, and you check the result before the next.
+The same holds for consulting work: ask for the data loaded and counted before you ask for the
+analysis, and the analysis before the chart. When a step depends on the one before, do them in order
+and check each.
+
+Conversation is how you explore. Once you know what you want to keep, write it down as a spec (a
+written description of what the thing should do), so the next session, or the next agent, does not
+have to rediscover it from a chat log. [Chapter 10, Design](10-design.qmd) covers specs.
+
+### It knows only what it can see
+
+**The agent can use only what is in its context window**: all the text the model has in front of it at
+one moment. Whatever is not in the window does not exist for the agent. That includes the conversation
+you had yesterday, the decision you made in your head, and the file it never opened.
+
+The window fills from several sources: the harness's own instructions, your instruction file, the
+descriptions of any skills, your messages and the agent's replies, and the results of every tool call
+(the files it read, the output of commands). The window is finite. As it fills, the harness clears old
+tool output and then summarizes the conversation, and instructions from early in the conversation can
+be lost in the summary.
+
+**Worked example.** On Monday you tell the agent, "Never use a database for this project; JSON files
+only." On Wednesday you start a new session and ask for a search feature. The agent adds a database. It
+did not disobey you. Monday's sentence was in Monday's window, and Wednesday's window never contained
+it. The fix is to put the rule in a file the agent reads at the start of every session.
+
+| What you want | Claude Code | Codex |
+|---|---|---|
+| See what is filling the window | `/context` | `/status` |
+| Summarize the conversation to free space and keep going | `/compact` | `/compact` |
+| Start a new, empty conversation (the instruction file still loads) | `/clear` | `/clear` or `/new` |
+| Write a starter instruction file from the project | `/init` | `/init` |
+
+The practical rule: **anything that must survive goes in a file the agent re-reads, not in a chat
+message.**
+
+### Instruction files {#instruction-files}
+
+An **instruction file** is a plain-text Markdown file the agent reads automatically at the start of every
+session. Claude Code reads `CLAUDE.md`; Codex reads `AGENTS.md`. Both sit in the project's top folder,
+and both can also live in your home folder (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`) for
+preferences that apply to every project. When more than one applies, they are combined, and the more
+specific file is read last.
+
+**What to write in it.** Write what the agent cannot work out by reading the files: decisions,
+constraints, and traps. The code shows which library you used. It does not say why, which file breaks if
+edited carelessly, or which actions must never happen without asking. A useful set of sections, from the
+AI Foundry's [Agent Team Kit guide to writing CLAUDE.md](https://github.com/ai-foundry-byu/agent-team-kit/blob/main/docs/WRITING-CLAUDE-MD.md):
+
+| Section | What goes in it |
+|---|---|
+| What this project is | One paragraph: what it is, who it is for, and the tools it uses |
+| Commands | How to run it, test it, and build it, one line each |
+| Where things go | Which folder holds which kind of file, so new work lands in the right place |
+| Conventions | Naming, formatting, the words used with the client or users |
+| Definition of done | The checks that must pass before work counts as finished |
+| Leave alone unless asked | Lines the agent must not cross on its own, such as pushing to GitHub or deleting data |
+
+A consulting project gets the same treatment. For a pricing engagement, the instruction file might say:
+the client's name and the question; where the raw data lives and that it is never edited (copies only);
+that every number in a deck must trace to a file in `analysis/`; the template to use for slides; and
+"never email or upload anything."
+
+Two habits keep it useful. **Keep it short**: every line is in every request, and long files are
+followed less reliably (Anthropic's documentation suggests under 200 lines for `CLAUDE.md`). And
+**update it in the same step as the change**: an out-of-date instruction file misdirects every session
+that reads it.
+
+Both tools also keep a **memory** the agent writes for itself, such as a command it worked out or a
+correction you gave it. It lives in your home folder on one computer, so teammates and cloud sessions
+never see it. When a saved note matters to the project, move it into the instruction file, which you
+write and can share.
+
+If your team uses both agents, put the shared rules in `AGENTS.md` and make `CLAUDE.md` a single line
+that imports it (`@AGENTS.md`). [Appendix A](../appendix/a-coding-agent-reference.qmd) has the details.
+
+### Skills
+
+A **skill** is a procedure you teach the agent once and reuse: a folder holding a file named `SKILL.md`
+with instructions, plus any reference files or scripts it needs. You run it by name, and the agent can
+also load it on its own when your request matches the skill's description. Claude Code reads skills from
+`.claude/skills/`; Codex reads them from `.agents/skills/`. The file format is the same.
+
+```markdown
+---
+name: interview-synthesis
+description: Synthesizes interview notes into findings. Use when the user shares notes
+  from customer, user, or stakeholder interviews.
+---
+
+From the interview notes provided, produce:
+1. A one-paragraph summary.
+2. Findings, each supported by at least two interviews, ordered by how many people said it.
+3. Quotes that show each finding in the interviewee's own words.
+
+Rules:
+- Separate what people did from what they said they would do.
+- Mark any finding that rests on one interview as "single source."
+```
+
+The `description` matters most: the agent reads it to decide when the skill applies, so a vague
+description means the agent never uses the skill on its own.
+
+Why not put the same instructions in the instruction file? Because the instruction file is read on every
+turn, and a skill's full instructions load only when it is used. The rule of thumb: **standing facts go
+in the instruction file; a procedure you need sometimes goes in a skill.** Two signals that a procedure
+should become a skill: you have explained it to an agent twice, or it is expensive to get wrong (a
+release, a send to a client, a change to live data), so the steps should be fixed instead of improvised.
+
+### Advice versus enforcement
+
+**An instruction is advice the agent usually follows. A permission rule or a hook runs every time.**
+Anthropic's documentation says it directly: `CLAUDE.md` is context, not enforced configuration. The model
+reads your instruction file, weighs it against everything else in the window, and decides. If a later
+message says "looks good, push it," the model may push, whatever the file said.
+
+![Advice goes into the model, and a later message can outweigh it. A permission rule or hook sits between the model and the tool, so it applies every time. The labels are Claude Code's; Codex has the same two layers (instructions in `AGENTS.md`; rules, a sandbox, and hooks).](../images/ch02/ch02-advice-vs-enforcement.svg){#fig-ch02-advice-enforcement fig-alt="Two zones. Advice: a CLAUDE.md card saying never push to GitHub and a message card saying looks good, push it, I'm giving you permission, both feed The model, which weighs both and may decide to push. It proposes git push to a highlighted box in the Enforcement zone holding permission rules, deny Bash(git push *), and a PreToolUse hook where exit 2 blocks. If allowed, the tool runs. If blocked, the reason goes back to the agent." width="100%"}
+
+If a rule must hold every time (never read the file of passwords, never push without asking, never
+delete the raw data), it needs a mechanism the harness enforces:
+
+| Mechanism | What it is | Claude Code | Codex |
+|---|---|---|---|
+| **Permission rule** | An allow, ask, or deny entry the harness checks before a tool runs | `permissions` in `.claude/settings.json` | Rules files in `~/.codex/rules/`, with `allow`, `prompt`, or `forbidden` |
+| **Sandbox** | An operating-system boundary on which folders commands may write and which sites they may reach | Off by default; `/sandbox` turns it on | On by default; commands run inside it |
+| **Hook** | Your own script the harness runs at a set point, such as before every tool call; it can block the call | `hooks` in `.claude/settings.json` | `.codex/hooks.json` |
+
+For example, this Claude Code setting makes the agent stop and ask you before it pushes to GitHub or
+deploys, even in its most permissive everyday mode, and blocks it from reading your secrets file:
+
+```json
+{
+  "permissions": {
+    "ask":  ["Bash(git push *)", "Bash(vercel *)"],
+    "deny": ["Read(./.env)"]
+  }
+}
+```
+
+The same push rule in Codex, in `~/.codex/rules/default.rules`:
+
+```python
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+)
+```
+
+One limit to know: a rule matches the command as the agent writes it. `git push origin main` matches;
+a script that pushes from inside (`node scripts/publish.js`) does not. For those, read the script before
+you approve it. You do not need to write hooks in your first weeks. You do need to know that "I told it
+not to" and "it cannot" are different guarantees.
+
+### Blast radius
+
+**An action's blast radius is everything it can change if it goes wrong. Before you let an agent work
+without watching, ask two questions about each kind of action: how far does it reach, and can I undo
+it?** The farther an action reaches, the fewer ways you have to undo it, and the less you should let
+the agent do it without you.
+
+![How far an action reaches decides how you undo it. The first column is Claude Code's `/rewind`; Codex has no file undo, so in Codex every file edit belongs in the second column. Git restores files you committed, and nothing recalls an action that has left your laptop.](../images/ch02/ch02-blast-radius.svg){#fig-ch02-blast-radius fig-alt="A grid of three columns and three rows. The columns are three kinds of action. Two stay on your laptop: the agent edits a file with its edit tool; a command deletes a folder, such as rm -rf drafts/. One reaches other people, highlighted: it leaves your laptop, as a push, a deploy, a write to the live database, or an email. Row how to undo it: /rewind; git, only if you committed; no undo, only a new fix later. Row so you: let it run without asking; commit before it runs; approve it yourself." width="100%"}
+
+Every action an agent takes falls into one of three groups:
+
+1. **The agent edits a file with its own edit tool.** In Claude Code, `/rewind` restores the file. You
+   can let these run.
+2. **A command changes files on your laptop**, such as deleting a folder or moving files, or any edit in
+   an agent with no file undo, such as Codex. Git can bring back any file as it was in your last
+   **commit** (a saved version of the project). A file you never committed is gone. Commit before you
+   start.
+3. **The action leaves your laptop**: a push to GitHub, a deploy to a live website, a write to a live
+   database, an email to a client. Nothing on your laptop can recall it. You can make a new change
+   afterward, but by then a teammate may have pulled the code, users may have seen the page, and the
+   email is in someone's inbox. Approve each of these yourself, or run them yourself.
+
+That gives a simple standing rule, worth putting in your instruction file: **commit freely, never push
+without asking.** A commit stays on your laptop and can be undone; a push reaches other people.
+
+The agents give you controls that match the groups. Each lets the agent run more on its own:
+
+| What you want | Claude Code | Codex |
+|---|---|---|
+| Plan only; no edits to your files | Plan mode (`/plan`) | `/plan` |
+| Approve every action yourself | Manual mode | Read Only (`--sandbox read-only`) |
+| Edits in the project run; other actions ask | Accept edits mode | Auto, the default (`--sandbox workspace-write`) |
+| A second model reviews actions in place of you | Auto mode | No direct equivalent |
+| Everything runs with no checks | `--dangerously-skip-permissions` | `--yolo` |
+
+In Claude Code, `Shift+Tab` cycles the modes, and the status bar shows the current one. Use the last
+row only inside an isolated container with nothing else on it, never on your own laptop.
+
+**Worked example.** You want the agent to restyle every slide in a 30-slide deck while you get lunch.
+How far does it reach? Files in this project, on your laptop. Can you undo it? With git, if you commit
+first. So commit, and let it run with edits allowed. Now you want it to email the deck to the client.
+How far does it reach? The client's inbox. Can you undo it? No. That one waits for you.
+
+### Delegation and parallel work
+
+Agents can hand work to other agents. A **subagent** is a helper that starts with an empty context
+window, does one task, and returns only a summary. Its purpose is to keep noisy work out of your main
+conversation: a subagent can read fifty files or a long log and send back three lines. It knows only
+what it was told, so the task you give it must be specific ("list every file that mentions the discount
+rate, with the line") instead of vague ("look into the pricing code"). Both Claude Code and Codex
+support subagents.
+
+You can also run more than one agent session at once, such as one building a chart while another drafts
+a memo. Two sessions editing the same folder will overwrite each other's work, so parallel sessions
+need separate copies of the files. Git's **worktrees** provide that: a second folder on its own branch,
+sharing the same history. Claude Code supports them directly; for Codex, the ChatGPT desktop app offers
+them.
+
+Two cautions. Every subagent and every session spends its own usage, and every result comes back for
+you to review. For a student project, the limiting resource is usually your time to review, more than
+the agent's speed. And work where each step depends on the last belongs in one session, in order:
+
+```text
+Let's build sign-in first. In this order, checking each before the next:
+1. Connect to the database.
+2. A sign-in page at /login.
+3. Send signed-out visitors to /login.
+```
+
+### Reaching beyond your folder
+
+By default an agent works with your files, your terminal, and the web. Your GitHub issues, your
+database, your deploys, and your email are outside its reach until you connect them. There are three
+ways, best tried in this order:
+
+| Route | What it is | Example |
+|---|---|---|
+| **A command-line tool** | A program for the service that the agent runs in the terminal, using your login | `gh` (GitHub), `vercel` (deploys) |
+| **An MCP server** | A program or web address that adds one system's actions to the agent as new tools. MCP, the Model Context Protocol, is an open standard for this [@mcp2024] | A browser the agent can drive; a database it can query |
+| **A direct API call** | A request the agent writes itself, sent with your key | A short script that pulls data from a service |
+
+A useful signal: if you keep copying data into the chat from another tool, connect the tool instead.
+Two costs come with each connection. It adds to what fills the context window, and a server that brings
+in outside content (web pages, messages other people wrote) can carry instructions that try to steer the
+agent. Connect only servers you trust, and give database connections read-only access unless you mean
+otherwise.
+
+## Done means you saw it work
+
+**Passing tests the agent wrote prove little. Read the changes, run the thing, and check the behavior
+you asked for.** An agent stops when the work looks done to it. If the only check is one the agent
+wrote itself, the check can be wrong in exactly the way the work is wrong.
+
+Your definition of done has three checks:
+
+1. **Read the diff**: the lines added and removed in each changed file (`/diff` in either agent, or the
+   change view in VS Code or the desktop app). Did it change anything you did not ask for?
+2. **Run it.** Open the app and use it the way a user would; open the deck and read it the way the
+   client will; rerun the analysis.
+3. **Confirm the behavior you asked for**, including the edge case you care about, against criteria you
+   wrote before the build.
+
+**Worked example (product).** You ask for "a due date on each task; overdue tasks show in red." The
+agent adds the feature and a test: a task due yesterday is overdue. The test passes. You run the app,
+and every task due today is red. The code compared the due date (midnight at the start of the day) with
+the current time, so a task due today counted as overdue from the moment the day began. The agent's
+test and the agent's code missed the same case. Your criterion, "a task due today is not overdue,"
+caught it.
+
+**Worked example (consulting).** You ask for a chart of revenue by region. It looks right, and the
+agent reports the total as $4.2 million (an illustrative number). You open the source file and sum the
+column yourself: $3.7 million. The agent loaded a file that repeated its header row every 500 rows, and
+the rows after each header were read twice. The chart was neat and wrong. The tie-out caught it.
+
+Three habits make checking cheaper:
+
+- **Ask for evidence instead of a report.** "Show me the command you ran and its output," "print the
+  row counts," "screenshot each screen." A claim of success is not evidence of it.
+- **Give the agent a check it can run.** A test, a row count that must match, a screenshot to compare
+  against a sketch. Then it can find its own mistakes before you do. Agents can also drive a browser to
+  click through an app ([Appendix C, Browser and developer
+  tools](../appendix/c-browser-and-developer-tools.qmd)).
+- **Match the check to the risk.** If the diff shows the whole effect (a changed label, a corrected
+  typo), reading the diff is enough. If the change can fail in ways the diff does not show (a new
+  layout, a form that saves data, a number that feeds a recommendation), run it and use it.
+
+## Deploying a prototype
+
+A prototype on your laptop can be shown to someone sitting next to you. A prototype at a web address
+can be used by a client, a store manager, or ten users in different cities. Deploying is how a build
+becomes something other people can use, which is the point of building it.
+
+All three of the common routes start from your code on **GitHub**, a website that stores your project's
+history and shares it. The agent can set up the repository and push it for you (with your approval,
+since a push leaves your laptop).
+
+| Route | Good for | How |
+|---|---|---|
+| **Streamlit Community Cloud** | Streamlit apps, such as your to-do app | At share.streamlit.io, connect your GitHub repository and choose the app file |
+| **Vercel** | Web apps built with frameworks such as Next.js | At vercel.com, sign up with GitHub and import the repository. Each push redeploys |
+| **GitHub Pages** | Static sites: a memo, a report, a portfolio | In the repository, **Settings > Pages**, then choose a source |
+
+Before you deploy anything with real data or real users, read [Appendix B, Shipping
+safely](../appendix/b-shipping-safely.qmd): keys and passwords stay out of the code, and a public address
+means anyone can reach it. How the pieces of a web app fit together is the subject of [Chapter 12, How
+software works](12-how-software-works.qmd).
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| **Coding agent** | A model in a loop with tools: it reads files, writes and runs code, checks the result, and repeats. Claude Code and Codex are examples |
+| **Model** | The language model itself: text in, text out, with no memory between requests and no access to your computer |
+| **Harness** | The program around the model that builds each request, checks and runs tool calls, and manages what the model sees |
+| **Tool call** | A request from the model to read a file, edit one, run a command, or similar; the harness checks it and runs it |
+| **Agent's loop** | Gather context, act, check. When a result is wrong, ask which phase failed |
+| **Terminal**, **shell** | The window you type commands in, and the program that runs them |
+| **Context window** | All the text the model has in front of it at one moment. What is not in it does not exist for the agent |
+| **Instruction file** | `CLAUDE.md` (Claude Code) or `AGENTS.md` (Codex): standing facts and rules the agent reads at the start of every session |
+| **Skill** | A reusable procedure in a `SKILL.md` file that loads only when it is used |
+| **Permission rule** | An allow, ask, or deny entry the harness checks before a tool runs |
+| **Sandbox** | An operating-system boundary on what commands can write and reach |
+| **Hook** | A script the harness runs at a set point, such as before each tool call, that can block the action |
+| **Blast radius** | Everything an action can change if it goes wrong |
+| **Commit** / **push** | Save a version of the project on your laptop / send your commits to GitHub, where others can see them |
+| **Diff** | The lines added and removed in each changed file |
+| **Subagent** | A helper agent with its own empty context window that returns only a summary |
+| **MCP server** | A program that adds an outside system's actions to the agent as tools |
+| **Deploy** | Put a build at a web address where other people can use it |
+| **Spec** / **PRD** | A written description of what the thing should do, used to brief the agent and check the result. Consulting's closest term is the scope in a statement of work |
+
+## Practice
+
+1. **Label the loop (either world).** Ask your agent to make one small change to your to-do app, such
+   as sorting tasks by due date. Watch the transcript instead of the result. Label each step context,
+   action, or check. Did it check its own work before saying it was done? If not, what check would you
+   have asked for?
+
+2. **Write an instruction file (consulting).** A client, a 40-store smoothie chain (illustrative),
+   has asked your team to find why fruit waste is high. You have a folder with a year of sales by store,
+   waste logs, and two interview transcripts. Write the `CLAUDE.md` or `AGENTS.md` for this project in
+   under 30 lines, using the sections in this chapter. Include at least one line under "Leave alone
+   unless asked." Then decide which of your lines needs enforcement instead of advice, and write it as a
+   permission rule.
+
+3. **Sort the instructions (product).** You have four things to tell an agent working on your
+   product: "We use Supabase for the database," "To publish a release: write release notes, bump the
+   version, commit, then push," "Never push to main without asking me," and "The app's users are
+   landscaping business owners on their phones." Say which belongs in the instruction file, which in a
+   skill, and which needs a permission rule. Explain each choice in one sentence.
+
+4. **Blast radius.** For each task, name the group it belongs to (edit with undo, change on your laptop,
+   leaves your laptop), how you would undo it, and the mode or rule you would use: (a) restyle every
+   page of an app; (b) delete old files in `scripts/`; (c) push to GitHub; (d) send the final deck to the
+   client by email; (e) explore an unfamiliar project and explain how it works.
+
+5. **Build, then prove it works (product, with a coding agent).** Before you build, write two acceptance
+   criteria and one edge case for a feature in your to-do app. Then brief the agent:
+
+    ```text
+    Add a due date to each task. Overdue tasks show in red.
+    Acceptance criteria:
+    - A task due yesterday is red.
+    - A task due today is not red.
+    Run the app, add one task of each kind, and show me a screenshot.
+    Then show me the diff.
+    ```
+
+    Check both criteria and your edge case yourself. Write one sentence on whether the agent's report
+    was right, and one on what it missed, if anything.
+
+## Key ideas
+
+- An agent is a model in a loop with tools. The model writes text; the harness (Claude Code, Codex)
+  reads files, runs commands, and checks each action before it runs. The same model reaches further in a
+  harness that runs on your computer.
+- Every agent turn gathers context, acts, and checks. When a result is wrong, ask which phase failed:
+  missing context, the wrong action, or a skipped check.
+- Use an agent when the work needs to read your files, write files, or run code. Use a chatbot when you
+  only need to think or draft.
+- The agent knows only what is in its context window. Standing facts and rules go in the instruction
+  file (`CLAUDE.md` or `AGENTS.md`); a procedure you need sometimes goes in a skill.
+- Instructions are advice. Permission rules, sandboxes, and hooks are enforcement. If a rule must hold
+  every time, enforce it.
+- Before letting an agent run unwatched, ask how far each action reaches and whether you can undo it.
+  Commit freely; approve anything that leaves your laptop yourself.
+- Done means you saw it work: read the diff, run it, and check the behavior against criteria you wrote
+  before the build. Tie out at least one number by hand.
+- Deploying puts a build where other people can use it, which is how a prototype starts making a problem
+  go away.

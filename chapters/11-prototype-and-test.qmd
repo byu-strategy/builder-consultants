@@ -1,5 +1,759 @@
 # Prototype and test
 
-::: {.callout-note}
-Draft in progress.
+By this point in the work you have a problem worth solving (Chapter 4, Discovery), a structured
+view of what would have to be true (Chapter 5, Structure the problem), and a design for the
+solution (Chapter 10, Design). You do not yet know whether the solution makes the problem go away.
+The client has not used it, the users have not tried it, and the riskiest assumption is still an
+assumption.
+
+This chapter is about finding out, at the lowest cost that still gives you an honest answer. It
+covers the smallest test that answers your riskiest assumption, the decision to commit, how to
+scope the first version and cut the rest, how to rank what is left, and how to put a prototype in
+front of real people, watch what they do, and fix what you see. In the seven-step loop from
+Chapter 1, this is where Check stops meaning "it runs on my laptop" and starts meaning "a person
+who has the problem used it and the problem got smaller."
+
+The same work goes by two sets of names. A consultant calls a small trial of a recommendation a
+**pilot**; a product team calls a small release a **beta**. A consultant worries about **scope
+creep**; a product team worries about **feature creep**. The method underneath is the same, and
+this chapter uses examples from both.
+
+## The prototype is the recommendation made testable
+
+A traditional consulting recommendation arrives as a deck. It says what the client should do and
+why, and it asks the steering committee to imagine the result. The committee then argues about
+the imagined result, because that is all anyone in the room has to look at.
+
+A builder consultant can bring the result itself. If the recommendation is "give branch managers a
+pricing tool that flags quotes below target margin," the team can build a working version of that
+tool, load it with a sample of the client's real quotes, and hand it to three branch managers for
+a week. The recommendation stops being a claim about the future and becomes something people can
+use and react to. A saying at the design firm IDEO, quoted by John Maeda, puts the same point in
+one line: "If a picture is worth 1000 words, a prototype is worth 1000 meetings"
+([Maeda 2014](https://twitter.com/johnmaeda/status/518556402902925313)).
+
+For a product team the logic is the same, with a different audience. The prototype is the
+product's argument for itself, made to the people who would use it.
+
+A prototype changes three things about a recommendation:
+
+1. **It tests the four risks on the real thing.** Chapter 5 sorted everything that has to be true
+   into value (will they want it), usability (can they use it), feasibility (can it be built), and
+   viability (does it work as a business). A deck can only assert these. A prototype in front of
+   users tests usability directly, tests feasibility for the parts you built, and gives you
+   behavior on value instead of opinions.
+2. **It moves the argument from opinions to evidence.** A steering committee that has watched five
+   branch managers use the tool argues about what they saw, which is a better argument than one
+   about what each executive imagines.
+3. **It becomes part of the final story.** The demo in a readout (Chapter 9, Synthesis and answer
+   first) is stronger when it shows a tool that real users have already tried, with what you
+   changed because of them.
+
+Two cautions come with it. First, a working prototype proves that you could build it. It does not
+prove that anyone needs it. An agent can produce a convincing app in an afternoon, and a convincing
+app is easy to mistake for evidence of value. Second, a prototype can look finished when it is
+not. If parts of it are faked (a person doing work behind the screen, sample data in place of the
+client's systems, no sign-in), say so plainly, in writing, before anyone uses it. A client who
+believes the prototype is production-ready will plan around a launch date nobody agreed to.
+Chapter 13, Get it used, covers what it takes to hand a working tool to a client.
+
+## The smallest test
+
+**The model:** before you build the full thing, fake it, do it by hand, or sell it first. Choose by
+learning per hour: the most trustworthy evidence about your riskiest assumption, for the fewest
+hours.
+
+Once you know your riskiest assumption (Chapter 5), you can usually test it faster and cheaper than
+building the product. These are the classic tests, ordered roughly from least to most effort:
+
+| Test | What you do | Risk it tests | Evidence rung |
+|---|---|---|---|
+| **Smoke test** | Offer a product that does not exist yet and measure whether people take a real action toward it | Value | Did (a sign-up), or paid (a pre-order) |
+| **Concierge** | Deliver the outcome yourself, by hand and in the open, to a few customers | Value, and whether they keep coming back | Did; paid if you charge |
+| **Wizard of Oz** | Make the product *look* automated while a person does the work behind the scenes | Value and usability of the real experience | Did |
+| **Presell** | Ask for money or a binding commitment before it exists: a pre-order, a deposit, a signed letter | Value and viability | Paid |
+
+The evidence rungs are the said, did, paid ladder from Chapter 4, Discovery: what people say is
+weak evidence, what they do is stronger, and what they pay is strongest.
+
+**One definition of a smoke test.** A smoke test is any offer of a product that does not exist yet,
+measured by a real action. A landing page with a waitlist and a pre-order page are both smoke
+tests; they differ in the rung of evidence. A sign-up is did; a pre-order is paid. A **fake door**
+is a smoke test inside a product you already have: a button for a feature you have not built, which
+counts the clicks. Be honest with whoever clicks: tell them it is coming, and thank them.
+
+Three classic cases come from Eric Ries's *The Lean Startup* [@ries2011lean]. Dropbox's smoke test
+was a short demo video, posted before the product was public, which Ries reports took the beta
+waiting list from 5,000 to 75,000 people overnight. Food on the Table, a meal-planning service,
+began as a concierge, its founder planning meals by hand for one customer. And Zappos began as a
+Wizard of Oz: its founder photographed shoes in local stores and bought a pair at full price
+whenever someone ordered. The concierge test is Paul Graham's advice to "do things that don't
+scale" applied to discovery [@graham2013]: doing the work by hand teaches you the job in a way a
+survey cannot.
+
+**The same tests in a consulting engagement.** Each one has a consulting form, and some are already
+standard practice under other names:
+
+| Test | Product team | Consulting engagement |
+|---|---|---|
+| Smoke test | A landing page with a waitlist | An announcement to the client's branch managers that a new quoting tool is coming, with a sign-up for early access; count who signs up |
+| Concierge | Do the service by hand for three customers | For two weeks, an analyst on the team prices one branch's quotes in a spreadsheet and sends the flagged quotes each morning; see whether the branch acts on them |
+| Wizard of Oz | A chat screen answered by a person | A simple web form for branch managers that looks automated, while the analyst fills in each answer |
+| Presell | A pre-order or deposit | The client signs the next phase of work, or a business unit commits budget, before the full tool is built |
+
+A **pilot**, in consulting language, is a small trial of the recommendation with one branch, one
+region, or one team before the client rolls it out everywhere. Most pilots are concierge or Wizard
+of Oz tests with a different name. Calling them by the product names helps, because the names make
+you say which risk the pilot tests and which rung of evidence it can reach.
+
+**Learning per hour** is how you choose among them. Ask: which test answers my riskiest assumption,
+on the highest rung, in the fewest hours? For a dues tracker for student club treasurers, a
+concierge test is the best choice: ask three treasurers to send you their payment export each
+Sunday and send back a "who has paid" list you built by hand. In two weeks you learn whether they
+send it (did), whether they read the list, and whether they would pay for it, with no code at all.
+
+![The four smallest tests in rough order of effort, and the highest evidence rung each can reach. A working app shown to friends stays on the said rung for value, however much it cost to build.](../images/ch11/ch04-smallest-test.svg){#fig-smallest-test fig-alt="A chart with three rows for the evidence rungs, Paid at the top, Did in the middle, Said at the bottom, and four columns along an effort axis, in rough order from fewer hours to more hours: smoke test, concierge, Wizard of Oz, presell. The smoke test has a point on Did labeled sign-up joined to a point on Paid labeled pre-order. The concierge has a solid point on Did labeled done by hand and an open point on Paid labeled if you charge, joined by a dashed line. Wizard of Oz has one point on Did labeled looks automated. Presell has one point on Paid labeled deposit. Across the Said row is a red-outlined box with a laptop icon: a working app shown to friends, said-rung evidence for value, however long it took to build." width="100%"}
+
+Building is cheap now, so sometimes the build *is* the cheapest test, especially for usability and
+feasibility. But a working app tested on friends, or on a client sponsor who already likes the
+idea, sits on the said rung for value. Whatever you build, attach a real action to it: a sign-up, a
+return visit, a payment, a branch manager who uses it on Tuesday without being reminded.
+
+*Smoke test and Wizard of Oz framing from Nile Hatch, [Expeditionary Innovation](https://ei.nilehatch.com/); both are established lean-startup techniques he assembles into the method [@hatch_expeditionary].*
+
+::: {.callout-tip title="Try it"}
+For your riskiest assumption, design two of the four tests. For each, write what you will do, what
+action you will count, which rung that action sits on, and how many hours it will take. Predict
+the result before you run it, and write down what result would make you change your plan.
 :::
+
+## The commitment decision
+
+At some point you stop exploring and start building the real thing. This is the **commitment
+decision**: choosing one problem and one solution to put your time behind. In a consulting
+engagement it is often the steering committee's go or no-go on implementation; on a product team
+it is the decision to build past the prototype.
+
+**Signs you are ready to commit:**
+
+- You have talked to five or more people who have the problem.
+- Several of them show strong signals on frequency, intensity, and willingness to pay, with
+  evidence above the said rung.
+- You can name the current habit you have to beat.
+- You have named your riskiest assumption, and a small test has not disproved it.
+- You (or the client) are willing to work on this for months.
+
+**Signs you are not ready:**
+
+- You are still finding contradictory information.
+- Nobody seems to care that much.
+- You cannot say who this is for.
+- You are excited only because you like the solution.
+
+For the dues tracker, ready looks like this: you have talked to five treasurers; three showed you
+the sign-up sheet they reconcile by hand every Sunday (did); you can name the habit (a payment feed
+and a spreadsheet); and the concierge test ran for two Sundays with treasurers sending their
+exports each week. Not ready looks like this: two treasurers said it sounded useful, and neither
+has sent you anything.
+
+For the pricing tool, ready looks like this: in the concierge pilot, the branch acted on most of
+the flagged quotes, its margin on those quotes rose over the two weeks, and the branch manager
+asked when the other branches would get it. Not ready looks like this: the sponsor loves the demo,
+and nobody at the branch opened the morning email.
+
+**Committing too early is the more common mistake.** Four patterns show up again and again:
+
+- **Solution love.** You are attached to a specific solution before you have confirmed the
+  problem. "We should build an AI tool for this" is a solution looking for a problem.
+- **Confirmation bias.** You hear only what supports your hypothesis. Look for evidence that would
+  prove you wrong.
+- **Sunk cost.** You have put in time, so you do not want to change direction. Changing early is
+  cheaper than building the wrong thing.
+- **Founder fantasy.** You picture the success and skip over the work. In a consulting team the
+  same thing shows up as a team that has fallen for its own recommendation.
+
+## What is an MVP?
+
+Once you have committed, the next decision is what to build first.
+
+A **minimum viable product** (MVP) is the smallest thing you can put in front of real users that
+tests your riskiest assumption and gives you learning you can act on. Eric Ries, who gave the term
+its modern use, defines it by how much it teaches you for the least effort [@ries2011lean]. By that
+definition the smoke tests and concierge services above are MVPs: the Dropbox video was one. So
+MVPs range from no code at all to a working product with one core feature.
+
+The word *viable* is about honest signal. Whatever you put in front of people has to deliver the
+experience well enough that their response tells you something. A broken prototype gets polite
+reactions that tell you nothing.
+
+The consulting equivalent is a **pilot scope**: the smallest version of the recommendation that one
+branch or one team can actually use, defined well enough that the result tells the client whether
+to roll it out.
+
+![An MVP is a thin slice through every level of the product: functional, reliable, usable, and delightful. A first version that is only functional fails the test the minimum awesome product (next section) sets. Image source: *The Lean Product Playbook* by Dan Olsen [@olsen2015lean].](../images/ch11/mvp.png){fig-alt="Two pyramids, each with four levels from bottom to top: Functional, Reliable, Usable, Delightful. The left pyramid, labeled Not this, has only a horizontal strip along the bottom of the Functional level shaded. The right pyramid, labeled This, has a narrow vertical slice shaded along its left edge, running through all four levels. Copyright Dan Olsen."}
+
+The build-measure-learn loop behind the MVP comes from the same book [@ries2011lean]. AI has changed
+its balance. Building is cheap now, so measuring and learning (deciding what to build and checking
+that it worked) take most of the effort.
+
+## Minimum viable, or minimum awesome?
+
+Jeff Dyer and Nathan Furr add one requirement to the MVP. A merely viable product often tests
+badly: people are polite about something that barely works, so you cannot tell real demand from
+good manners. They argue instead for a **minimum awesome product**: still minimal, still one core
+action, but good enough at that one thing that people are delighted by it [@furr2014method]. An
+awesome-at-one-thing product gives you honest signal. People either want it or they do not, which
+is what you are trying to learn.
+
+So cut the scope to the minimum, then make what remains excellent. For the pricing tool, that means
+one screen that shows a quote, its margin against target, and a suggested price, loaded with the
+branch's real quotes and fast enough to use while a customer is on the phone. It does not mean a
+dashboard with twelve charts, half of them empty.
+
+## Scoping: deciding what to cut {#scoping-what-to-cut}
+
+Most first versions include too much. Each added feature seems to make the product more viable, and
+each one also adds:
+
+- build time,
+- testing,
+- things for the user to learn,
+- things that can break.
+
+**The scoping question:** what is the one thing users must be able to do? Everything else is
+optional for the first version.
+
+| Product | First version | Left out of the first version |
+|---|---|---|
+| Dropbox (from Ries) | A demo video of file sync, before the product was public | The public product itself |
+| Dues tracker (illustrative) | Upload a payment export and see who has paid | Reminders, multiple clubs, payment collection |
+| Pricing tool (illustrative) | One quote at a time: margin against target and a suggested price | Approval workflows, reporting, links to the order system |
+| Shift-swap app (illustrative) | Post a shift and have a qualified coworker claim it | Chat, manager analytics, calendar sync |
+
+**Feature thinking versus product thinking.** Feature thinking starts from a list: "We need user
+profiles, notifications, settings, an admin panel, analytics." Product thinking starts from the
+outcome: "Branch managers need to know, before they send a quote, whether it is below target
+margin. What is the least we can build that lets them?" Start from the outcome, and add a feature
+only when the outcome needs it.
+
+**Write down what is out.** A consulting statement of work has a section for what the engagement
+will not do, for a reason: it is the defense against scope creep, the slow growth of the work past
+what was agreed. A product brief needs the same list, and so does the brief you give a coding
+agent. An agent asked for "a pricing tool" fills every blank with a guess drawn from the average
+pricing tool it has seen, which usually means a login page, a settings screen, and a dashboard
+nobody asked for. An explicit "out" list stops it.
+
+```text
+Build the first version of the quote-check screen described in docs/brief.md.
+In scope: one page that takes a quote (part number, quantity, price), looks up
+the target margin from data/targets.csv, and shows the margin and a suggested price.
+Out of scope for this version: sign-in, saving quotes, approvals, charts, and any
+connection to the order system. Use the sample quotes in data/sample-quotes.csv.
+When you finish, list anything you were tempted to add and did not.
+```
+
+The last line is useful. It makes the agent's urge to add features visible, so you can decide about
+each one instead of discovering it in the code.
+
+## Feature prioritization
+
+You will usually have more ideas than time. After the one core action, these three methods help you
+rank the rest. In consulting the same job is prioritizing the issues or the workstreams by impact
+and feasibility; on a product team it is prioritizing the backlog.
+
+### ICE
+
+Score each candidate feature from 1 to 10 on three factors:
+
+| Factor | Question |
+|---|---|
+| **Impact** | How much will this improve the outcome for the user? |
+| **Confidence** | How sure are we that it will work, and on what evidence? |
+| **Effort** | How much time will it take? |
+
+**ICE score = Impact × Confidence ÷ Effort.** Higher scores go first.
+
+A worked example for the pricing tool, with illustrative scores:
+
+| Candidate | Impact | Confidence | Effort | ICE |
+|---|---|---|---|---|
+| Show the customer's last three prices | 7 | 8 | 2 | 28 |
+| Approval step for quotes below a floor | 8 | 5 | 5 | 8 |
+| Margin trend chart by branch | 4 | 6 | 4 | 6 |
+
+The scores are judgments, so the ranking is only as good as the reasons behind them. Write one
+sentence of evidence for each confidence score. "Three of five branch managers asked for the last
+price in the pilot" supports an 8; "seems useful" supports a 3.
+
+### MoSCoW
+
+Sort features into four groups [@clegg1994]:
+
+| Group | Meaning |
+|---|---|
+| **Must have** | The first version fails without this |
+| **Should have** | Important, but the first version works without it |
+| **Could have** | Nice to have if time permits |
+| **Won't have (this time)** | Out of scope, written down so everyone knows |
+
+Be strict about "must have." Most features are "should have" at best. The "won't have" group does
+the same job as the "out of scope" section of a statement of work, and it is the one teams most
+often skip.
+
+### The $100 test
+
+Give yourself, or better, a few target users, $100 to spend across the candidate features. All of
+it must be spent, and it cannot be spread evenly. The features that attract real money are the
+first version; the ones that get a few dollars are not. It works because it forces trade-offs that
+a flat list lets you avoid: you feel the cost of each feature you fund. Run it with users and watch
+where they put the money. In an engagement, run it with the people who will use the tool, not only
+with the sponsor.
+
+*The $100 test is from Nile Hatch, [Expeditionary Innovation](https://ei.nilehatch.com/) [@hatch_expeditionary].*
+
+## Building the prototype
+
+With the scope set, the agent builds. Chapter 2, Working with a coding agent, covers how to direct
+the build and deploy it; Chapter 10, Design, covers what the screens should do and how polished
+they need to be. Four choices matter most for a prototype you plan to test:
+
+1. **Build the one core action end to end.** A user should be able to start, do the thing, and see
+   the result, with no dead ends on the path the test tasks use.
+2. **Use realistic data.** A pricing tool with "Part A, $10" teaches nobody anything. Load a sample
+   that looks like the real data, and, for client data, check what the engagement letter and the
+   client's rules allow before any of it touches an AI tool (Chapter 12, How software works,
+   covers why).
+3. **Fake the rest honestly.** Anything outside the core action can be a placeholder, a Wizard of Oz
+   step, or missing. Say which parts are which.
+4. **Make it reachable.** A deployed link the tester can open on their own device beats a laptop
+   you hand across the table, because it is closer to how they would use it.
+
+Then check it yourself before anyone else sees it: open the link, run each test task, and look at
+the empty, loading, and error states. A prototype that breaks in the first minute of a test wastes
+the session.
+
+## Usability testing
+
+You built the prototype. It works, at least on your machine. You still do not know whether it
+makes the problem go away until you watch real people try to use it.
+
+**The model:** give about five real users a real task and watch what they do. Behavior shows the
+problem; opinions hide it. Fix the worst problem, then test again.
+
+### The curse of knowledge
+
+You built this thing. You know where every button is, what every label means, and why the workflow
+goes left to right. Your users do not. They are seeing it for the first time, bringing their own
+expectations, and expecting it to work like other software they use.
+
+This is the **curse of knowledge**: once you know something, it is very hard to imagine not knowing
+it [@heath2007stick]. The only way around it is to watch people who do not know.
+
+Consultants have the same problem with their analysis. After six weeks in the client's data, the
+team knows what "contribution margin by SKU family" means and why the chart is sorted that way. The
+branch manager does not, and a tool built around the team's vocabulary will confuse the people it
+was built for.
+
+The curse also applies to the agent that built your app. It knows what each element was meant to
+do, so asking it "is this usable?" gets you the builder's view. It can review your screens against
+principles (Chapter 10 covers Norman's and Nielsen's); it cannot be a first-time user.
+
+### What testing shows and what it does not
+
+Usability testing is watching real users attempt real tasks with your product while you stay quiet
+and take notes. Don Norman's idea of a **signifier**, the visible cue that tells a person what
+action is possible [@norman2013design], explains much of what you will see: when users hesitate, a
+signifier is usually missing. Steve Krug gives the standard to test against: each moment a user has
+to stop and figure out the interface is friction you can remove [@krug2014think]. AI makes this
+check more important. An agent will generate a screen that looks polished in seconds, and a
+polished screen can still make people stop and think.
+
+Garry Tan, president and CEO of Y Combinator, tells founders to watch at least ten people use their
+software, sitting next to them and saying nothing
+([Tan 2024](https://twitter.com/garrytan/status/1849137742200135761)). His ten fit the five-user
+rule below: ten sessions run best as two rounds of five, with a fix between them.
+
+**What usability testing reveals:**
+
+- where users get stuck or confused,
+- what they expect and what they get instead,
+- whether they understand what the product is for,
+- which words confuse them,
+- which features they ignore.
+
+**What it does not reveal:**
+
+- whether they will pay for it or adopt it (that is the value risk, tested with the smallest tests
+  above and with measurement after launch in Chapter 13),
+- whether the market is big enough (Chapter 7, Estimation and business math),
+- what to build next (prioritization, above).
+
+### Why five users
+
+Jakob Nielsen's rule of thumb, from a model he built with Thomas Landauer
+[@nielsen1993mathematical], is that a test with about five users finds most of the usability
+problems in a design, around 85 percent in his
+[2000 summary](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/). The
+argument:
+
+- Each user runs into some share of the problems. The first user shows you a lot you did not know.
+- Each additional user mostly repeats problems you have already seen, so new findings fall off
+  fast.
+- So fifteen sessions are better spent as three rounds of five, with a fix between rounds. Fixes can
+  fail or create new problems, and only a retest shows that.
+
+![New findings fall off fast: five users find about 85 percent of the problems, and the next ten mostly repeat them. Fifteen sessions find more as three rounds of five with a fix between. Curve after Nielsen and Landauer's model [@nielsen1993mathematical].](../images/ch11/ch06-five-users.svg){#fig-five-users fig-alt="A line chart of the share of usability problems found against users tested, from 0 to 15. The curve rises steeply, reaches about 85 percent at five users, which is highlighted, and flattens toward 100 percent; the region from 6 to 15 users is shaded and labeled Users 6 to 15 mostly repeat what you have seen. Below, three boxes of five user icons labeled Round 1, Round 2, and Round 3 are joined by arrows labeled Fix." width="100%"}
+
+The rule assumes your testers are the same kind of user. If you have two very different groups,
+test three or four from each. In a consulting engagement this matters often: the people who will
+use a pricing tool (branch managers, inside sales staff) and the people who will review its output
+(regional directors, finance) are different groups with different tasks.
+
+**Test with users, not only with the sponsor.** The client executive who hired you is rarely the
+person who will use the tool each day. The sponsor's reaction tells you whether the recommendation
+will be approved. The users' behavior tells you whether it will work. You need both, and only the
+second is a usability test.
+
+### Running a test
+
+**Before the session:**
+
+1. **Define your goals.** What questions are you trying to answer?
+2. **Prepare three to five tasks**, written as goals ("Get your Thursday shift covered," "Check
+   whether this quote is safe to send"), never as instructions ("Click Give away," "Open the
+   margin tab").
+3. **Recruit the right people.** They should match your target user.
+4. **Set up recording**, screen and audio, with permission.
+5. **Prepare your script**, so every tester hears the same introduction and tasks.
+
+The script asks the tester to **think aloud**: to say what they are looking at, looking for, and
+expecting as they work. Their words tell you why they did what you saw them do.
+
+```text
+INTRO (2 minutes)
+"Thanks for helping me test this. I'm trying to improve [product],
+and watching you use it helps me find problems. I'm testing the
+product, not you. There are no wrong answers. Please think out loud
+as you go. I'll mostly stay quiet and take notes."
+
+WARM-UP (2 minutes)
+"Tell me a little about your work. When did you last [relevant task]?"
+
+TASKS (15-20 minutes)
+"Imagine you want to [scenario]. Go ahead and try to do that."
+[Stay quiet. Observe. Take notes.]
+
+FOLLOW-UP (5 minutes)
+"What was that like for you?"
+"What was most confusing?"
+"When you paused on [screen], what were you looking for?"
+
+WRAP-UP (1 minute)
+"Thank you. This was really helpful."
+```
+
+The follow-up questions ask about what just happened. Avoid "What would you change?": it invites a
+design opinion, and this method relies on observed behavior.
+
+**During the session, do:**
+
+- stay silent while they work,
+- let them struggle (it is uncomfortable to watch, and it is the data),
+- take notes on behavior as well as outcomes,
+- note where they pause, click the wrong thing, or seem unsure,
+- ask "What are you thinking?" if they go quiet.
+
+**During the session, do not:**
+
+- help them unless they are completely stuck,
+- explain why something works the way it does,
+- defend your design,
+- lead them ("Did you see the button in the corner?"),
+- ask "Do you like it?" (opinions are weak evidence).
+
+A consulting team has an extra temptation here: the client's staff are senior, and silence feels
+rude. Explain at the start that staying quiet is the method, then stay quiet.
+
+::: {.callout-tip title="Try it"}
+**Find the mistakes** in this session transcript. The tester is trying to post a shift in a
+shift-swap app.
+
+> Builder: "Okay, so to post a shift you'd tap Give Away, the green button at the bottom."
+>
+> Tester: "Oh, okay." *(taps it)* "Hm, what's 'eligible coworkers'?"
+>
+> Builder: "That's everyone trained on the same station. It's filtered by the database."
+>
+> Tester: "Got it. Yeah, this is nice."
+>
+> Builder: "Great, so you'd use it?"
+
+Name at least three things the builder did that cost real information, and rewrite the task
+prompt so it gives a goal instead of the answer.
+:::
+
+### What to observe
+
+| Observe | What it tells you |
+|---|---|
+| **Task completion** | Can they do the core thing? |
+| **Time on task** | Is it faster or slower than you expected? |
+| **Errors** | Where do mistakes happen? |
+| **Recovery** | Can they fix their own mistakes? |
+| **What they say** | What frustrates or pleases them |
+| **Where they pause** | Where they are unsure what to do next |
+| **What they try first** | What they expected the interface to offer |
+
+Record what people **did** before what they **said**. A tester who says "this is easy" after three
+wrong taps has told you two things, and the taps are the reliable one. Watch closely at the states
+Chapter 10 calls off the happy path: the first empty screen, the wait while something loads, and
+any error.
+
+## Synthesizing feedback
+
+After a round of about five tests you will have pages of notes. The job now is to find the
+patterns without overreacting to any one session. This is synthesis (Chapter 9) on a small scale:
+from observations, to themes, to the one or two changes that matter.
+
+### Affinity mapping
+
+1. **Write each observation on its own note**, physical or digital: one behavior, one quote, or one
+   error per note.
+2. **Group similar observations together.**
+3. **Name each group.** The names are your themes ("Testers did not know which price was the
+   suggestion").
+4. **Rank the groups** by how many testers hit each one and how severe it was.
+
+A coding agent is useful here once the observing is done. Paste in your notes and ask it to group
+them and count how many testers hit each problem:
+
+```text
+Here are my notes from five usability sessions, one section per tester.
+Group the observations into themes. For each theme, give a short name, the
+number of testers who showed it (by tester number), and the two most telling
+observations, quoted from my notes. Do not add any observation that is not
+in the notes. Then list any observation that fits no theme.
+```
+
+Check its grouping against your notes. It was not in the room, and it cannot tell a hesitation
+that lasted two seconds from one that ended the task.
+
+### Severity
+
+| Severity | Description | Example |
+|---|---|---|
+| **Critical** | Users cannot complete the core task | Cannot sign up; cannot find where to enter the quote |
+| **Major** | The task is hard but possible | Takes five minutes to find the main feature |
+| **Minor** | Annoying but does not block | The date field rejects "10/14" the first time; the user retypes it and continues |
+| **Cosmetic** | Polish | An icon looks dated |
+
+Severity depends on what a problem does to the task, not on what kind of problem it is. A
+confusing label on the core action ("Submit" where the user expected "Post shift") can be critical
+if testers stop there. Words are part of the interface (Chapter 10).
+
+**Fix critical and major problems first.** Minor problems can wait for a later round.
+
+### Responding to feedback without overreacting
+
+One tester's opinion is not a mandate. Filter each piece of feedback four ways:
+
+1. **Frequency.** Did several testers show it?
+2. **Severity.** Does it block the core task?
+3. **Source.** Is it from your target user?
+4. **Fit.** Does it fit what the product, or the recommendation, is for?
+
+Some feedback sounds strong and is weak:
+
+- "I would want..." (hypothetical),
+- "My friend would love..." (secondhand),
+- feature requests with no problem behind them,
+- requests that conflict with the core purpose.
+
+When someone asks for a feature, ask about the problem behind it: "Tell me about the last time that
+came up." "What were you trying to get done when you needed that?" "How do you handle that today?"
+These are the Mom Test questions from Chapter 4, used after the build instead of before it.
+
+In an engagement, the same filters apply to the steering committee. A senior executive's request
+in a review is high on authority and may be low on frequency and source. Record it, ask about the
+problem behind it, and weigh it against what the users did.
+
+## Iteration
+
+### Fix the top problem and retest
+
+The method depends on repeating this loop:
+
+1. Pick the one or two highest-severity problems.
+2. Fix them, with a precise prompt to the agent that names the problem, what testers did, and the
+   change you want.
+3. Run the same tasks with a new round of users.
+4. Check that the problem is gone and that the fix did not create a new one.
+
+```text
+In round 1, 4 of 5 testers did not notice the suggested price. They read the
+"Target margin" number and stopped. On the quote-check screen, make the suggested
+price the largest number on the page and put it first, labeled "Suggested price".
+Keep the margin below it. Change nothing else. Then show me the screen at
+phone width and desktop width.
+```
+
+### Build, measure, learn
+
+![One round of usability testing is one turn of the Build-Measure-Learn loop. What passes between the steps is the changed screen, the notes from five sessions, and the one or two problems the notes say to fix next. Loop after Eric Ries [@ries2011lean].](../images/ch11/ch06-build-measure-learn.svg){#fig-build-measure-learn fig-alt="Three boxes from left to right. Build, with a hammer icon: you and your agent make a small fix. An arrow labeled changed screen leads to Measure, highlighted, with an eye icon: five new users try the same tasks. An arrow labeled notes from 5 sessions leads to Learn, with a numbered-list icon: you group the notes and rank problems by frequency and severity. A return arrow from Learn back to Build is labeled top 1 or 2 problems to fix." width="100%"}
+
+Eric Ries's **build-measure-learn** loop [@ries2011lean] describes each turn: build a small, testable
+change; measure by watching users with it; learn by deciding what to do next. The common mistake is
+building too much before measuring. Smaller changes let you learn sooner, and with a coding agent
+a small change can go from note to deployed link in under an hour, so the limit on how fast you
+learn is usually how quickly you can find the next five testers.
+
+### Pivot or persevere
+
+To **pivot** is to change a basic part of the product or recommendation (the problem, the user, or
+the core solution) while keeping what you learned. To **persevere** is to keep the direction and
+improve how well it works.
+
+**Consider pivoting when:**
+
+- users repeatedly do not understand what it is for,
+- the problem turns out to be less painful than you thought,
+- several users point to a different core use,
+- you have iterated three or more times with no improvement.
+
+**Consider persevering when:**
+
+- users struggle but eventually succeed,
+- the problems are about the interface, not the core value,
+- the fixes are straightforward (labels, placement, order),
+- users ask when they can have it.
+
+For a consulting team, a pivot means going back to the steering committee with a changed
+recommendation. That conversation is easier when the committee has seen the testing all along, and
+Chapter 13 covers how to prepare it.
+
+### Testing at larger scale
+
+Once a product has many users, other methods join usability testing. Each answers a different
+question:
+
+| Method | Best for |
+|---|---|
+| **Usability testing** | Why people struggle; about five per round, repeated |
+| **A/B testing** (half the users see version A, half see version B, and you compare a number such as sign-ups) | Which of two versions moves a metric |
+| **Surveys** | Broad sentiment across many users |
+| **Analytics** (counts of what users do, recorded automatically) | Patterns of behavior across all users |
+| **Session replay** (a recording of one user's clicks and scrolling) | One specific problem, seen in detail |
+| **In-app feedback button** | Bugs and confusion, reported when they happen |
+| **Agent walk-through** | Steps where the app does something a user would not expect, checked before each round with people |
+
+**Start with usability testing.** First learn why people struggle by watching a few of them; then
+it is worth measuring how many struggle across many users. Chapter 13, Get it used, covers
+measurement after launch.
+
+The last two rows suit a product built with agents. A feedback button that sends the page the user
+was on, a screenshot, and recent errors along with their sentence gives an agent enough to
+reproduce the problem without going back to the user. An agent walk-through has an agent use the
+app in a browser, predict at each step what should happen, and record where the app does something
+else. It is cheap enough to run before each round of testing. It does not replace the five users:
+the agent already knows what the app is for, which is the curse of knowledge from the start of this
+section.
+
+::: {.content-visible when-profile="product"}
+A note on testing with classmates: classmates are useful testers for finding where an interface
+confuses a first-time user, but most are not your target user. Treat a peer test as practice and a
+first pass, and still test with real users before you trust a result about your market.
+:::
+
+::: {.content-visible when-profile="consulting"}
+A note on testing in a case: when a case gives you a client and a prototype, your classmates can
+play the client's users for a first round. Say plainly in your readout that it was a simulated test
+and what a real pilot would need to confirm.
+:::
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| **Prototype** | A working or partly working version of the solution, built so people can use it and react |
+| **Pilot** (consulting); **beta** (product) | A small trial of a recommendation or product with a limited group before rolling it out to everyone |
+| **Smoke test** | An offer of a product that does not exist yet, measured by a real action such as a sign-up or pre-order |
+| **Fake door** | A smoke test inside an existing product: a button for an unbuilt feature that counts clicks |
+| **Concierge test** | Delivering the outcome by hand, in the open, to a few customers |
+| **Wizard of Oz test** | A product that looks automated while a person does the work behind it |
+| **Presell** | Asking for money or a binding commitment before the product exists |
+| **Learning per hour** | How much trustworthy evidence a test gives about the riskiest assumption, for the hours it takes |
+| **Commitment decision**; **go or no-go** | The choice to stop exploring and put real time behind one problem and solution |
+| **MVP** (minimum viable product) | The smallest thing you can put in front of real users that tests your riskiest assumption |
+| **Minimum awesome product** | An MVP that does its one core action well enough to delight, so reactions are honest |
+| **Scope creep** (consulting); **feature creep** (product) | The work growing past what was agreed |
+| **Out of scope**; **won't have** | The written list of what this version will not do |
+| **ICE** | Impact × confidence ÷ effort, a score for ranking features |
+| **MoSCoW** | Must, should, could, won't: four groups for sorting features |
+| **$100 test** | Spreading a fixed $100 across features to force trade-offs |
+| **Usability test** | Watching real users attempt real tasks while you stay quiet |
+| **Curse of knowledge** | Once you know something, it is hard to imagine not knowing it |
+| **Think aloud** | Testers say what they are looking at, looking for, and expecting as they work |
+| **Signifier** | A visible cue that tells a person what action is possible |
+| **Affinity mapping** | Grouping individual observations into named themes |
+| **Severity** | How much a problem blocks the task: critical, major, minor, cosmetic |
+| **Build-measure-learn** | Make a small change, watch users with it, decide what to do next |
+| **Pivot**; **persevere** | Change a basic part of the product or recommendation; keep the direction and improve it |
+| **A/B test** | Showing two versions to two groups of users and comparing a number |
+
+## Practice
+
+1. **Consulting: design the pilot.** A regional chain of bakeries has hired your team because
+   too much bread is thrown out at closing. Your recommendation is a daily ordering tool that
+   suggests how much of each item each store should bake, based on past sales. Name the riskiest
+   assumption. Design a concierge version and a Wizard of Oz version of the tool, and for each say
+   what you would count, which rung of evidence it reaches, and how many hours it would take. Pick
+   one and write the two sentences you would say to the steering committee to propose it as a
+   pilot.
+
+2. **Product: scope and rank.** A student team is building an app that helps intramural captains
+   find substitute players. Their feature list: player profiles, a sub request with a time and a
+   sport, push notifications, ratings for subs, chat, a league standings page, and payment for
+   referees. Write the one core action, sort the list with MoSCoW, and score the "should have"
+   items with ICE, writing one sentence of evidence for each confidence score.
+
+3. **Run a round of five.** For your current product or case prototype, write three tasks as goals,
+   name five testers who match your target user and say why each one does, and run the sessions
+   with the script above. Affinity-map the notes, assign severity to each theme, and write the one
+   problem you will fix first.
+
+4. **Use a coding agent for the fix and the retest.** Give your agent the top problem from exercise
+   3 with a prompt like this one, then retest with a new group:
+
+   ```text
+   In round 1, 3 of 5 testers could not find where to start a new request.
+   They scrolled the list looking for a button and two gave up. On the home
+   screen, add a single primary button labeled "Request a sub" above the
+   list. Change nothing else. Then run the app, take screenshots at phone and
+   desktop width, and tell me what you checked.
+   ```
+
+   Before the retest, write down what you predict will happen. After it, compare the prediction
+   with what testers did, and say whether the fix created any new problem.
+
+5. **Spot the false signal.** For each, say what it tells you and what it does not: (a) the client
+   sponsor says the prototype "looks exactly like what we need"; (b) 40 people join a waitlist from
+   a landing page; (c) a tester completes every task but says "I'd never use this"; (d) one branch
+   manager in a pilot asks for a chart that none of the others mentioned.
+
+## Key ideas
+
+- For a builder consultant, the prototype is the recommendation made testable: users can try it,
+  the steering committee can see it, and the four risks get tested on the real thing.
+- A working prototype proves you could build it. Value still needs evidence above the said rung,
+  so attach a real action to whatever you build.
+- Choose the smallest test (smoke test, concierge, Wizard of Oz, presell) by learning per hour. A
+  consulting pilot is usually a concierge or Wizard of Oz test under another name.
+- An MVP is the smallest thing that tests your riskiest assumption; make the one thing it does good
+  enough that people's reactions are honest.
+- Scope by asking what one thing users must be able to do, and write down what is out, for the
+  client, the team, and the agent.
+- Rank the rest with ICE, MoSCoW, or the $100 test, and write the evidence behind each score.
+- Test with about five real users per round, with tasks written as goals, and watch what they do.
+  Test with the people who will use the tool, not only the sponsor.
+- Synthesize by grouping observations, ranking them by frequency and severity, fixing the top one
+  or two, and retesting to confirm the fix worked and broke nothing else.

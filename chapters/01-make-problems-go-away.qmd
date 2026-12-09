@@ -1,5 +1,611 @@
 # Make problems go away
 
+A restaurant owner loses money on food she throws away every night. A sales team spends Friday
+afternoons copying numbers from one spreadsheet into another. A student cannot find a time when all
+four teammates are free. Each of them has a problem, and each would pay something (money, time,
+attention) to have it gone.
+
+This book is about one job: **make problems go away.** A management consultant is hired by a client to
+make a problem go away. A product manager is hired to make a user's problem go away, and the product
+they build is itself "hired" by the user for the same reason. The two jobs use different words and
+produce different things, but the test of the work is the same: after you are done, is the problem
+smaller, or gone? Advice that leaves the problem in place has not done the job, however good the
+slides were. A feature that ships and changes nothing for the user has not done it either.
+
+This chapter sets up the rest of the book. It explains why consulting and product management are
+taught here as one job; what a **builder consultant** is; the two profiles you will use to measure
+yourself, the hex and the diamond; the seven-step loop you will run with a coding agent on almost
+every deliverable; where the hours it saves tend to go; and how to use all of this to learn the thing
+the course is really after, which is good judgment.
+
+## One job, two vocabularies
+
+### Who has the problem
+
+Start with who has the problem, because the two fields name that person differently.
+
+In consulting, the **client** is the organization that hires the firm, and usually a specific executive
+inside it who signed the engagement letter. The client pays, and the client usually owns the problem:
+costs are too high, a product line is shrinking, a merger needs a plan. The people who live with the
+problem day to day are often someone else, such as the client's store managers, call center reps, or
+customers.
+
+In product management, the field splits the client into two roles. The **customer** pays for the
+product. The **user** uses it. Sometimes they are the same person (you buy a budgeting app and use it).
+Often they are not: a school district buys learning software that students use; a company pays for
+expense software that employees use. The product team's job is to make the user's problem go away in
+a way the customer will pay for.
+
+Put side by side, the two fields describe the same structure:
+
+| Question | Consulting | Product management |
+|---|---|---|
+| Who pays? | The client | The customer |
+| Who lives with the problem? | Often the client's employees or customers | The user |
+| What is hired? | The firm, for an engagement | The product, for a job to be done |
+| How is the work bounded? | An engagement, with a scope and an end date | A product cycle or sprint, with no fixed end |
+| How do you know it worked? | The client's problem is smaller, and the client says so | Users keep using the product, and their problem is smaller |
+
+The phrase "hired for a job" comes from Clayton Christensen's Jobs to Be Done theory: people "hire" a
+product to make progress in a particular situation, and "fire" it when something does the job better [@christensen2016luck]. The theory was written about
+products, but it fits consulting without changes. A client hires a firm to make progress on a problem
+it cannot solve alone. If the progress does not come, the client does not hire the firm again.
+
+### The same job, different products
+
+A consultant and a product manager both do four things: find out what the problem really is, decide
+what to do about it, get it done, and get people to use what was done. The difference is mainly what
+the work produces:
+
+- A consultant has traditionally produced a **recommendation**: a deck, a model, a plan, a
+  workshop. The client's own people carry it out.
+- A product manager produces a **product**: software that users touch directly, improved release
+  after release.
+
+That difference is shrinking (next section), and the method underneath has always been close. The
+consulting problem-solving process (define the problem, break it into parts, prioritize, plan,
+analyze, synthesize, communicate) and the product discovery process (find the user's problem, size
+it, test the riskiest assumption, build the smallest test, learn) are one method described in two
+vocabularies. This book uses both. When a concept first appears, you will see both names: a
+**ghost deck** (consulting) and a **PRD draft** (product) are both a draft of the final answer written
+before the evidence is in; a **workplan** and a **roadmap** both say who does what by when; a
+**steering committee** and a **stakeholder review** are both the meeting where decision makers see the
+work. [Appendix E, Consulting and product terms](../appendix/e-consulting-and-product-terms.qmd) lists
+the pairs in one table.
+
+### Advice that leaves the problem in place
+
+Consider two short cases, one from each world.
+
+*A consulting engagement.* A regional smoothie chain with 40 stores asks a team to reduce fruit waste
+(this case and its details are illustrative). The team interviews store managers, analyzes a year of
+sales and waste logs, and finds that stores prep the same amount of fruit every morning regardless of
+the day's expected sales. The final deck recommends prepping to a forecast. It is a correct answer.
+Six months later, nothing has changed: no store has a forecast, and no manager has time to build one
+at 6 a.m.
+
+*A product team.* A team at a scheduling app hears that small business owners hate juggling shift
+swaps by text message. They build a shift-swap feature, ship it on time, and celebrate. Three months
+later, 4 percent of businesses have tried it once (an illustrative number), and owners still swap
+shifts by text, because the feature requires every employee to install the app and most never did.
+
+Both teams did good analysis and delivered what they said they would. In both, the problem is still
+there. The consulting team stopped at advice; the product team stopped at a release. Neither checked
+whether the problem went away, which is the only test the client or user cares about. This book ends
+with that question ([Chapter 13, Get it used](13-get-it-used.qmd)), and it comes up in every chapter
+in between.
+
+## The builder consultant
+
+A **builder consultant** gives the recommendation and builds the software it recommends. In the
+smoothie case, that means the deck that says "prep to a forecast," and also a small web app each store
+manager opens at 6 a.m. that shows how much of each fruit to prep today, records what they actually
+prepped, and learns from what they sold. The recommendation and the tool arrive together, so the
+problem can actually go away.
+
+Three changes make this role possible, and increasingly expected.
+
+**More consulting deliverables are working technology.** Pricing tools, dashboards, customer-facing
+websites, internal apps, and automations are now common things a client receives at the end of an
+engagement. Much of what a consultant used to build in Excel can now be a website. A spreadsheet that
+fifty people open and edit on a shared drive breaks in familiar ways: versions multiply, formulas get
+overwritten, and nobody can see who changed what. A web app keeps one current version, many people can
+use it at once, and it stores what they enter in a database. Not every deliverable should be software;
+[Chapter 10, Design](10-design.qmd) gives a test for deciding.
+
+**Firms are moving from advisor toward impact partner.** When part of the fee depends on results, the
+firm is paid in full only if the problem goes away. A McKinsey
+executive told Business Insider in November 2025 that about a quarter of the firm's global fees now
+come from outcome-based arrangements, and the same reporting said strategy advice is now less than 20
+percent of the firm's work [@thompson2025mckinsey]. A firm paid on outcomes has a direct reason to care
+whether its recommendation gets built and used.
+
+**Coding agents made building cheap enough for one person.** A **coding agent** is a program that uses
+a language model to read files, write code, run it, see what happened, and fix it, while you direct it
+in plain language. Claude Code and Codex are two examples. With one, a consultant or product manager can
+build a working first version of a tool in hours, which used to take a team of engineers weeks. In August 2025, Shopify announced it was adding a coding section to its
+product manager interviews, starting with associate product managers, and expected candidates to build
+a prototype of the product they proposed in the case interview ([Kaz Nejatian on X, August 13,
+2025](https://twitter.com/CanadaKaz/status/1955629733460562404)). LinkedIn's Tomer Cohen has
+described the goal as a "[full-stack builder](https://www.linkedin.com/pulse/bringing-full-stack-builder-life-tomer-cohen-gy5nf/)":
+one person who can take a product from idea to live software. [Chapter 2, Working with a coding
+agent](02-working-with-a-coding-agent.qmd) gets you started with one.
+
+The builder consultant is the consultant who can build and the product manager who can advise. You
+will still write recommendations, decks, and models; you will also learn to recognize which
+deliverables should be software and to build those.
+
+## Two careers in the same corner
+
+Why teach consulting and product management from one book? One reason is that the two jobs ask for
+nearly the same mix of skills, and data on U.S. occupations shows it.
+
+**O\*NET** is the U.S. Department of Labor's database of occupations. For each occupation it rates how
+important dozens of skills, abilities, and work activities are, based on surveys of people who do the
+job. @fig-ch01-onet uses version 30.2 [@onet302] to place 894 occupations on two axes:
+
+- **Problem-solving rigor** (horizontal): an equal-weight average of two groups of O\*NET elements,
+  10 about structured reasoning and judgment, and 9 about quantitative and technical work.
+- **Influence and collaboration** (vertical): the average of 17 elements about communication,
+  persuasion, leadership, and coordination.
+
+Both scores are normalized from 0 to 100 across all 894 occupations, so a score compares an occupation
+with the rest of the U.S. workforce.
+
+![Strategy roles combine problem-solving rigor with influence. Each gray dot is one of 894 occupations in O\*NET 30.2. Management consultants and product managers sit close together in the upper-right corner, high on both axes. The product manager point is the mean of four occupations, one of which (Management Analysts) is also the consultant's occupation.](../images/career-rigor-map-onet.png){#fig-ch01-onet fig-alt="A scatter plot of 894 occupations. The horizontal axis is problem-solving rigor from 0 to 100; the vertical axis is influence and collaboration from 0 to 100. Dashed lines at 50 divide it into four quadrants: routine at the lower left, influence-led at the upper left, rigor-led at the lower right, and both-and at the upper right. Most occupations form a cloud rising from lower left toward the middle. A shaded oval in the upper right is labeled strategy career zone. Inside it, a circle marks Management Consultant and Corporate Strategy Analyst at about 71 on rigor and 75 on influence, and a diamond marks Product Manager at about 74 on rigor and 64 on influence." width="100%"}
+
+The two roles in this book land close together:
+
+| Role | Problem-solving rigor | Influence and collaboration | Reasoning | Technical |
+|---|---:|---:|---:|---:|
+| Management consultant | 71.2 | 74.5 | 80.3 | 55.1 |
+| Product manager | 73.7 | 63.7 | 74.9 | 65.5 |
+
+Reasoning and Technical are the two groups of elements that make up the rigor score, each normalized
+on its own. Because each column is normalized separately across all 894 occupations, the rigor score is
+not the simple average of the two columns beside it.
+
+**One construction choice to know about.** O\*NET has no product manager occupation. The chart maps
+"management consultant" (and "corporate strategy analyst") to occupation 13-1111, Management Analysts.
+The product manager point is the mean of four occupations: 13-1111 Management Analysts, 11-3021
+Computer and Information Systems Managers, 11-2021 Marketing Managers, and 15-2031 Operations Research
+Analysts. One of the four is the consultant's own code, so part of the closeness comes from how the
+point was built. The other three are what move the product manager toward technical depth and away
+from influence.
+
+Read with that caveat, the chart makes two points.
+
+1. **Both jobs sit in the same corner.** Both score above 60 on rigor and on influence. Most of the
+   894 occupations sit lower and to the left. The strengths that serve one job serve the other.
+2. **The difference is useful.** Consultants score higher on influence (74.5 against 63.7) and on
+   reasoning (80.3 against 74.9). Product managers score higher on technical depth (65.5 against
+   55.1). A consultant who learns to build, and a product manager who learns to advise, each picks up
+   the side the other job is known for.
+
+The builder consultant needs both sides. This book measures them with two profiles.
+
+## Two profiles: the hex and the diamond
+
+You will track your progress on two charts. The **hex**, or Builder Profile, asks: *can you build it?*
+The **diamond**, or Consultant Profile, asks: *can a client rely on you while you build it?* Each axis
+is a skill someone could watch you use. Together they describe the person a client would want on a
+team that both advises and builds.
+
+### The hex: can you build it?
+
+![The Builder Profile, or hex. Six axes, clockwise from the upper left: Agentic Workflow, Discovery, Design, Launch and Learn, AI Systems, and Application Architecture. Rings mark levels from the center (beginner) to the edge (expert).](../images/ch01/builder-axes.svg){#fig-ch01-hex fig-alt="A hexagon with one builder axis at each corner, clockwise from the upper left: Agentic Workflow, Discovery, Design, Launch and Learn, AI Systems, and Application Architecture, each with an icon. Faint rings inside mark levels from the center to the edge." fig-align="center" width="65%"}
+
+| Axis | The question it answers | Where this book teaches it |
+|---|---|---|
+| **Agentic Workflow** | How do I put AI to work, both as the way I build and inside what I build? | Chapters 1, 2, 8 |
+| **Discovery** | What should I build, for whom, and should I build it at all? | Chapters 3, 4, 5 |
+| **Design** | What does it look like, how does it flow, and how do I write it down so an agent can build it? | Chapters 10, 11 |
+| **Application Architecture** | How is it structured, shipped, and kept safe? | Chapter 12, Appendix B |
+| **AI Systems** | How do models work, and why do they behave the way they do? | Chapter 12 |
+| **Launch and Learn** | How do people find it, and did it work? | Chapter 13 |
+
+There is no Build axis, on purpose. A coding agent can now write a working first version of a feature
+in minutes, so most of the cost has moved to deciding what to build and describing it precisely. That
+work happens before the build, in Discovery and Design, and after it, in checking that the build does
+what you meant. The hex measures the judgment around the build, because the build itself is the part
+the agent does.
+
+### The diamond: can a client rely on you?
+
+![The Consultant Profile, or diamond. Four axes, clockwise from the top: Judgment, Communication, Ownership, Collaboration, each rated 1 to 5. The shape shown is an example.](../images/ch01/consultant-diamond.png){#fig-ch01-diamond fig-alt="A diamond-shaped radar chart with four axes rated 1 to 5: Judgment at the top, with structured problem-solving and analytics and modeling; Communication on the right, with clear communication; Ownership at the bottom, with workstream ownership and tolerance for ambiguity; Collaboration on the left, with client hands, teamwork and collaboration, and coachability. An example profile is drawn at about 4 on Judgment and Communication and 3 on the other two." fig-align="center" width="65%"}
+
+| Axis | The question | Judged on | Skills under it |
+|---|---|---|---|
+| **Judgment** | Is this the right work, and is the answer right? | Whether you solve the right problem and say what the facts support | Structured problem-solving; analytics and modeling |
+| **Ownership** | Does the work move? | Whether you drive the work | Workstream ownership; tolerance for ambiguity |
+| **Communication** | Do people understand it? | What you produce for a reader: updates, decks, memos, demos | Clear communication |
+| **Collaboration** | Do people trust you, and do they want you on the next one? | How your team and your client or users experience working with you | Client hands; teamwork; coachability |
+
+The work sits on the vertical axis: Judgment asks whether it is the right work, and Ownership asks
+whether it moves. The people sit on the horizontal axis: Communication is judged on the artifact, and
+Collaboration on the relationship. Four axes is a deliberate limit. A reviewer can hold four
+judgments about a person and mean each one; asked to rate twelve, most reviewers give every item about
+the same score.
+
+Each axis is rated from 1 to 5 by someone who watched you work (a teammate, a manager, a client, an
+interviewer) against written descriptions of behavior. The descriptions avoid adjectives like "strong"
+so that two reviewers watching the same week of work land in the same place:
+
+| Level | Judgment | Ownership | Communication | Collaboration |
+|:-:|---|---|---|---|
+| 1 | Solves the problem as handed over, even when it is the wrong one. Conclusions run ahead of the evidence | Waits to be told. Work stops when the next step is unclear. Blockers surface at the deadline | Updates are late or absent. The reader has to ask what happened | Works alone; the team finds out late. Takes feedback as criticism, or agrees and changes nothing |
+| 2 | Sound on the task in front of them, but does not ask whether it is the right task. Reports what the data says, not what it means | Does assigned tasks well but does not extend past them. Asks what to do next rather than proposing it | Reports activity in the order it happened. The reader has to extract the point | Does their own part and reacts when asked. Applies feedback only where told |
+| 3 | Checks that the question is the right one before starting. Conclusions follow from the evidence, and they say where it is thin | Owns a defined piece and finishes it. Raises blockers early. Still needs the plan handed to them | Answer first, support underneath. Someone who reads only the first line knows the state of the work | Reliable. Keeps commitments, shares context without being chased, and acts on feedback the next time |
+| 4 | Reframes the problem when the facts call for it. Separates what is known from what is assumed | Owns a workstream end to end. Makes the plan, unblocks themselves, and reports what they decided | Writes for the specific reader. Names the decision being asked for; the work holds up without anyone narrating it | Makes the people around them better. Asks for feedback before it is offered; says early what will not fit |
+| 5 | The team or client changes direction because of how they framed it. Says what the facts support when it is not what anyone hoped | Pulls others along. Reprioritizes when the client changes direction, and what comes back is better than what was asked for | Produces the artifact the team reuses. A senior stakeholder can act on it without a meeting | People ask to work with them again, by name. Changes position when someone else is right; surfaces a risk before anyone else finds it |
+
+A 3 on every axis describes a reliable teammate who does what is asked. A 4 describes someone who
+reframes the problem when the facts call for it, owns a workstream, writes something a stakeholder can
+act on, and makes the team around them better.
+
+### How the two fit together
+
+The hex and the diamond describe one person on one project. In the smoothie case, Discovery is
+interviewing store managers about what happens at 6 a.m.; Judgment is noticing that "reduce waste" is
+really "prep to a forecast nobody has." Design is deciding that the forecast belongs in a phone screen
+a manager reads in ten seconds; Communication is the readout that makes the operations VP want it.
+Application Architecture is storing each store's prep and sales so the forecast improves; Ownership is
+getting it running in three pilot stores by the date you promised. Launch and Learn is checking, a
+month later, whether waste fell; Collaboration is the reason the store managers tell you the truth
+when it did not.
+
+Judgment sits at the top of the diamond, and it runs through every axis of the hex: deciding what to
+build, what to cut, which output from the agent to trust. **The goal of this course is good
+judgment.** The rest of this chapter is about how you build it while working with a coding agent.
+
+### Using the profiles
+
+- **Rate yourself** against the descriptions, then point to a specific instance for each rating. If
+  you cannot name the instance, the rating is a guess.
+- **Look for the weakest axis.** Your profile matters most as a guide to where your next hour of
+  effort does the most good.
+- **Give feedback on the axis where you saw something specific.** "Your update named the decision
+  you needed from me" is Communication feedback someone can use; "good job" is not.
+- **Prepare interview stories with the profiles in mind.** A story about owning a workstream end to
+  end is an Ownership story. A story about building something people actually used is a Launch and
+  Learn story.
+
+## The map of the book
+
+The chapters follow one process. Consulting calls it the **seven-step problem-solving process**,
+popularized at McKinsey and used, with variations, across firms and business schools. Product teams
+call the first half **discovery** and the second half **delivery**. This book adds a design-and-build
+step, because a builder consultant's answer is often something you build.
+
+| Step | Consulting term | Product term | Chapter |
+|:-:|---|---|---|
+| 0 | Diagnose the current state | Discovery: understand the current habit | 4 |
+| 1 | Define the problem | Problem statement; job to be done | 4 |
+| 2 | Structure the problem (issue tree) | Opportunity solution tree | 5 |
+| 3 | Prioritize the issues; state a hypothesis | Find the riskiest assumption | 5 |
+| 4 | Plan the work | Roadmap; sprint plan | 6 |
+| 5 | Analyze | Size the opportunity; analyze the data | 7, 8 |
+| 6 | Synthesize | Synthesize the evidence; write the narrative | 9 |
+| + | Design and build the solution | Design, prototype, test, build | 10, 11, 12 |
+| 7 | Communicate and drive action | Launch, adoption, measurement | 9, 13 |
+
+[Chapter 3, What is worth building](03-what-is-worth-building.qmd) comes before the steps because it
+asks the question that decides whether to start at all.
+
+Do not confuse this process with the loop in the next section, even though both have seven steps.
+The problem-solving process runs across a whole engagement or product cycle, over weeks. The loop
+with a coding agent runs inside one deliverable, over hours or days, and you run it many times within
+each step of the process.
+
+## The loop with a coding agent
+
+The usual advice to new consultants and new product managers about AI is: learn the job without it
+first, then use it. The reasoning is sound. If the agent builds the model, you never learn to build
+models, and you cannot tell a good one from a bad one.
+
+This book takes a different position. You still do the thinking, every time; the agent shortens the
+loops around the thinking. When you build a deck or an analysis by hand, you make a judgment call
+(this is the storyline; this is the right way to segment the customers) and learn whether it was right
+when your manager reviews it a day or two later. With an agent, you make the same call, the agent
+builds on it in minutes, and you see the consequence right away. Each deliverable now gives you several
+rounds of feedback instead of one or two.
+
+Three claims summarize the model:
+
+- **You still do the thinking.** You frame the problem and draft first. You review the agent's work,
+  tie out the numbers, and test the logic yourself.
+- **The loop gets tighter.** Feedback comes in minutes instead of a day later. More loops per project
+  means more chances to learn.
+- **Some hours are freed.** In the illustrative examples below, about a third of your hours on a
+  deliverable. Teams often fill them with more work.
+
+### The seven steps
+
+The loop has seven steps, and six of them are yours. The agent does one: the build.
+
+| # | Step | Who | What you do | Slide deck example |
+|:-:|---|:-:|---|---|
+| 1 | **Frame** | You | Set the question, the audience, the answer you expect, and what done looks like | "The COO needs to decide whether to close the Ogden plant. I expect the answer is no. Done is ten slides she can read in five minutes." |
+| 2 | **Draft** | You | Write the core of the deliverable yourself (the action titles, the analysis steps, the user flow), then ask for a critique | "Read only my titles. Which one doesn't follow?" |
+| 3 | **Brief** | You | Hand the agent your draft, the source material, and the format | "Build the deck from my titles and these notes, in our template. Render every slide." |
+| 4 | **Build** | Agent | The agent builds it and shows you the result | Builds the slides and renders each one as an image |
+| 5 | **Review and redirect** | You | Read every part and send specific fixes. Steps 3 to 5 repeat | "Slide 4's chart shows revenue; the title is about margin. Chart margin by plant." |
+| 6 | **Check** | You | Recalculate key numbers by hand from the source. Does each conclusion follow? Would a skeptic agree? | Recompute one number on each chart from the data. Does each title follow from its chart? |
+| 7 | **Own it** | You | Make the final edits yourself and put your name on it | Take it to your manager |
+
+The same loop applies to a data analysis. Suppose the question is *which customers are most
+profitable, from two years of sales?*
+
+1. **Frame.** Set the question and write down the answer you expect: "I think the big accounts are
+   the least profitable once discounts are counted."
+2. **Draft.** Write the analysis steps yourself, then ask for a critique: "Don't fix my plan. Point to
+   its weakest step."
+3. **Brief.** Hand the agent the sales files and your steps: "Write Python for margin by segment from
+   these files. Print row counts."
+4. **Build.** The agent runs the code and prints row counts and results.
+5. **Review and redirect.** Read the output and ask why each number is what it is. Steps 3 to 5
+   repeat.
+6. **Check.** Recalculate one segment's margin by hand in a spreadsheet. If a segment looks too good,
+   find out why.
+7. **Own it.** Write the answer in your own words and take it to your manager.
+
+And to a product prototype. Suppose a product manager wants to test whether owners of small
+landscaping businesses will use a tool to send customers a reminder the day before a visit:
+
+1. **Frame.** Who is the user (the owner, on a phone, between jobs), what job they hire the tool for,
+   and what you expect: "They will set it up once if it takes under two minutes."
+2. **Draft.** Sketch the flow yourself on paper: the three screens and what the owner taps on each.
+   Write the acceptance criteria: "A reminder goes out at 5 p.m. the day before; a canceled visit
+   sends none." Ask the agent which step a busy owner would abandon.
+3. **Brief.** "Build this flow as a web app from my sketch and criteria. Use fake customer data. Run
+   it and show me each screen."
+4. **Build.** The agent builds the app and screenshots each screen.
+5. **Review and redirect.** "The setup takes five screens; my sketch had three. Merge the schedule and
+   message screens."
+6. **Check.** Use the prototype as the owner would, on your phone. Cancel a visit and confirm no
+   reminder is queued, which is the case the agent's own test is most likely to miss.
+7. **Own it.** Put it in front of three landscapers and watch them use it ([Chapter 11, Prototype and
+   test](11-prototype-and-test.qmd)).
+
+### Why each human step is there
+
+**Frame and Draft come before any prompt.** If the agent writes the storyline, you have nothing to
+compare it against, and you learn nothing about whether your own storyline would have worked. Writing
+first gives you a prediction. The agent's output, the data, or your manager then tells you whether the
+prediction was right. That comparison is where learning happens (see [How to learn
+judgment](#how-to-learn-judgment), below).
+
+**Brief is a skill.** The agent knows only what you give it. A brief with the audience, the draft, the
+source files, and the definition of done gets a usable first version; "make me a deck about the Ogden
+plant" gets a generic one. [Chapter 2](02-working-with-a-coding-agent.qmd) covers how to give an agent
+context.
+
+**Review and redirect is where most of your hours go.** Steps 3 to 5 repeat until the deliverable is
+right. Specific redirection ("chart margin by plant") works; general redirection ("make it better")
+produces a different deliverable that is often no better.
+
+**Check is not optional.** Language models are very good at some tasks and fail at nearby tasks that
+look no harder. In a field experiment with 758 Boston Consulting Group consultants, those using GPT-4
+finished more tasks, faster, and at higher quality on tasks the model handled well. On one task
+designed to sit just outside what the model could do, consultants working without AI got the right
+answer about 84 percent of the time, and those using AI about 60 to 70 percent of the time; many
+accepted the model's plausible, wrong analysis [@dellacqua2023jagged]. The researchers called this the
+**jagged frontier**. You cannot tell from the look of a task which side of the frontier it is on, so
+you check: recompute a number from the source, trace a conclusion to its evidence, use the app the way
+the user will.
+
+**Own it means you can defend every line.** When your manager, the client, or a user asks why a number
+is what it is, "the agent did it" is not an answer. If you cannot explain a part, you are not done.
+
+### Two loops
+
+The seven-step loop is the loop *you* run. Inside step 4, the agent runs its own, much faster loop on
+every turn: gather context, act, check the result, repeat. [Chapter 2](02-working-with-a-coding-agent.qmd)
+explains that inner loop. Keep the two apart: your loop decides what is worth building and whether it
+is right; the agent's loop is how a piece of it gets built.
+
+## One project, before and after
+
+What does the loop change about how a deliverable gets made? @fig-ch01-timeline-deck and
+@fig-ch01-timeline-analysis show three timelines for one deliverable each. The hours are illustrative
+estimates for a typical deliverable, not measured data, and they count only your own hours, not time
+spent waiting.
+
+![One slide deck: a 10-slide recommendation from interviews and analysis. Top: before coding agents, about 30 of your hours over about 48 hours start to finish, nearly all of it building by hand, with feedback from your manager a day later. Middle: with a coding agent, about 19 of your hours over about 24 hours, you and the agent alternating in short turns; about 11 hours are freed. Bottom: what often happens instead, when the freed hours fill with net new analyses and new projects. Illustrative.](../images/one-project-timeline-slide-deck.svg){#fig-ch01-timeline-deck fig-alt="Three horizontal timelines of your own hours on one slide deck, with the seven steps of the loop listed below. Before coding agents: about 48 hours start to finish and 30 of your hours, mostly writing the storyline and building slides by hand, then tying out numbers, with two manager reviews and feedback a day later. With a coding agent: about 24 hours start to finish and about 19 of your hours, with you and the AI alternating in short turns, steps 3 to 5 repeating, then the same manager review; 11 hours freed, which can go to net new analyses, new and more projects, or sleep and leisure. Third timeline: with a coding agent, often more hours than before, as the freed hours fill with net new analyses and new and more projects. Illustrative." width="100%"}
+
+![One data analysis: which customers are most profitable, from two years of sales? Before coding agents, about 30 of your hours, cleaning the data and building the analysis in Excel by hand. With a coding agent, about 18 of your hours; about 12 are freed. Often the freed hours fill with more analyses and more projects. Illustrative.](../images/one-project-timeline-data-analysis.svg){#fig-ch01-timeline-analysis fig-alt="Three horizontal timelines of your own hours on one data analysis, with the seven steps of the loop listed below. Before coding agents: about 48 hours start to finish and 30 of your hours, planning, cleaning the data and building it in Excel, tying out numbers, with two manager reviews. With a coding agent: about 22 hours start to finish and about 18 of your hours, alternating with the AI in short turns, then the same manager review; 12 hours freed. Third timeline: often more hours than before, as the freed hours fill with net new analyses and new and more projects. Illustrative." width="100%"}
+
+Three things stand out.
+
+1. **The saving is about a third of your hours, well short of most of the work.** You still frame,
+   draft, review, check, and revise, often over more rounds than when you built it by hand. In the
+   examples, 30 hours becomes about 19 for the deck and about 18 for the analysis.
+2. **The calendar time shrinks more than your hours do.** The biggest change is the wait: with the
+   agent, you see the consequence of a decision in minutes instead of waiting a day for a review.
+3. **The freed hours rarely sit idle.** The third timeline in each figure is what often happens: the
+   team takes on more analyses and more projects, and people end up working more hours than before.
+
+## Where the freed hours go
+
+Freed hours can go three places: **net new analyses** on the same project, **new and more projects**,
+or **sleep and leisure**. The first two are where they usually go. That can be good: it is how a team
+delivers more to the client or user. It can also mean nobody ever gets the hours back. Decide where
+they go on purpose.
+
+When the freed hours go to analysis, @fig-ch01-taw shows what they buy.
+
+![Total addressable work. Four nested regions. Baseline work, at the core: analyses a team could deliver before coding agents. Net new work: analyses a team can now deliver with coding agents, deeper and wider. Total addressable work: every analysis that could change the answer that today's data and tools can do, at any cost. Imaginable work, outermost: analyses whose data or tools do not exist yet. Illustrative.](../images/total-addressable-work.svg){#fig-ch01-taw fig-alt="Four nested circles, bottom-aligned. The outermost, dashed, is imaginable work: every analysis that could change the answer, including ones where the needed data or tools do not exist yet. Inside it, total addressable work: every analysis that could change the answer that today's data and tools can do, at any cost. Inside that, a ring of net new work: analyses a team can now deliver with coding agents, deeper, with more segments and more assumptions tested, and wider, with more options and working software. The dark core is baseline work: analyses a team could deliver before coding agents." fig-align="center" width="80%"}
+
+**Total addressable work** borrows its logic from total addressable market. It is every analysis that
+could change the answer and that today's data and tools can do, whether or not a team gets to it.
+Beyond it is **imaginable work**, where the data or the tools do not exist yet. Coding agents push that
+edge out too: reading thousands of customer reviews, or every earnings call in an industry, used to be
+imaginable only.
+
+Before coding agents, teams did the highest-priority analyses first and stopped when the hours ran
+out. Everything below the cutoff stayed undone. A coding agent cuts the hours each analysis takes, so
+the team gets further down the list:
+
+- **Deeper.** More customer segments analyzed; more assumptions tested for sensitivity. In the
+  smoothie case: waste by store, by fruit, by day of week, instead of one chain-wide number.
+- **Wider.** More questions answered, more options tested, and working software as a deliverable. A
+  product team can test three versions of an onboarding flow with users in the week it used to take to
+  build one.
+- **A person still checks it.** The agent builds in minutes; you still tie out key numbers and test the
+  logic, as in step 6 of the loop. Net new work that nobody checked is not an addition to the answer.
+
+The ordering still matters. More hours do not make the low-priority analyses more important; they let
+you reach them after the important ones are done. Deciding which analyses could change the answer is
+the subject of [Chapter 5, Structure the problem](05-structure-the-problem.qmd).
+
+## How to learn judgment
+
+Judgment is the ability to make a call (which problem to solve, which number to trust, which feature
+to cut) and be right more often than not, in situations where no rule settles it. You cannot learn it
+from a list. You learn it by making calls and finding out how they turned out, many times.
+
+Two things limit how fast that happens: **how many calls you make** where you later learn the result,
+and **how long the feedback takes**. A call whose result you never learn teaches nothing. A call whose
+result comes back a week later, after you have forgotten why you made it, teaches little.
+
+@fig-ch01-judgment compares three ways of learning over a 14-week semester.
+
+![Three ways to learn judgment over a 14-week semester. Each line is one judgment call you made and then got feedback on; its height shows how long the feedback took, and its color shows the source: an expert such as a professor, manager or coach (days), a peer or colleague (hours), your own prediction or the data in a tie-out (minutes), or an AI critic working from an expert's answer key (seconds). Learning by hand gives about 28 calls with feedback in a semester; by hand first and the agent loop later, 51; working AI-native from the start, 70. A call counts only when you made it before seeing the feedback and wrote down why your call differed. Counts are illustrative.](../images/three-ways-to-learn-judgment.svg){#fig-ch01-judgment fig-alt="Three rows of vertical lines across 14 weeks of a semester. Each line is one judgment call with feedback; taller lines mean slower feedback, and color shows the source: expert, days, tallest; peer, hours; your prediction or the data in a tie-out, minutes; AI critic with an expert's answer key, seconds, shortest. Legacy, learn it by hand: about two calls a week, mostly from an expert and peers, 28 calls. Legacy then AI: by hand for the first half of the semester, then the agent loop, 51 calls. AI-native, you judge, the agent builds, you check: about five a week, with fast feedback from your prediction, the data and an AI critic, plus regular expert and peer review, 70 calls. A note says a line counts only when you made the call before seeing the feedback and wrote down why your call differed from it." width="100%"}
+
+- **Learning by hand.** You build every deliverable yourself. Feedback comes mostly from a professor or
+  manager, days later, plus some from peers. You get about two calls with feedback a week.
+- **By hand first, the agent later.** The usual advice. The first half of the semester looks like the
+  first row; the second half looks like the third.
+- **AI-native, the right way.** You frame and draft before every prompt, so each build tests a call you
+  already made. Feedback comes from four sources: your own prediction, checked against the result; the
+  data, in a tie-out; an AI critic reviewing your draft against an expert's answer key; and, as before,
+  experts and peers. Expert and peer review do not go away; fast feedback is added to them.
+
+The third row has more calls because the fast sources are added to the slow ones. The counts are
+illustrative.
+
+**The rule that makes it work: a call counts only if you made it before you saw the feedback, and you
+wrote down why your call differed from it.** If you ask the agent for the storyline and then read it,
+you made no call, and the agent's storyline teaches you nothing about your own. If you write your
+storyline, ask the agent to critique it, and note "I buried the recommendation on slide 6 because I was
+building up to it; the critique says lead with it," you made a call, got feedback in seconds, and
+recorded the lesson.
+
+Habits that put this into practice:
+
+- **Predict before you run.** Before the agent runs an analysis, write down the number you expect.
+  When the result differs, find out whether your intuition or the analysis is wrong. Either answer
+  teaches you something.
+- **Ask for a critique, and make the fix yourself.** "Don't fix my plan. Point to its weakest step" keeps the call
+  yours. "Rewrite my plan" hands it to the agent.
+- **Tie out a number by hand on every deliverable.** It is feedback from the data, and it is the habit
+  that catches the agent's confident mistakes.
+- **Keep a work log.** Record who did what on each deliverable, you or the agent, and where your call
+  and the feedback differed. The log makes the seven steps visible to you and to anyone reviewing your
+  work.
+- **Keep the slow feedback.** Show your work to managers, professors, clients, and users. They see
+  things no answer key contains, such as what the client will object to and what the user will
+  ignore.
+
+The danger runs the other way too. An agent can make you faster at producing deliverables while you
+make fewer calls than before, because it made them for you. Speed without calls is how you end up
+with a polished deck you cannot defend. The seven-step loop is designed to keep the calls with you.
+
+::: {.content-visible when-profile="consulting"}
 ::: {.callout-note}
-Draft in progress.
+## In this course
+
+The Thursday case interviews are calls with feedback from a peer or a TA in the same hour. Treat
+each one the same way: commit to a structure and an answer before the interviewer reveals the data,
+then note where your call differed from what the case showed.
 :::
+:::
+
+## Words used in this chapter
+
+| Term | Meaning |
+|---|---|
+| **Make problems go away** | The test of the work in both fields: after you are done, the client's or user's problem is smaller or gone |
+| **Client** | In consulting, the organization (and executive) that hires the firm and usually owns the problem |
+| **Customer** and **user** | In product management, the customer pays for the product and the user uses it; they may be the same person or different people |
+| **Engagement** / **product cycle** | The unit of work: a consulting project with a scope and end date, or a product team's repeating cycle of building and releasing |
+| **Job to be done** | The progress a person is trying to make in a situation, for which they "hire" a product or a firm |
+| **Builder consultant** | Someone who gives the recommendation and builds the software it recommends |
+| **Coding agent** | A program that uses a language model to read files, write and run code, see the result, and fix it, directed in plain language. Claude Code and Codex are examples |
+| **Impact partner** | A firm paid in part for results (outcome-based or at-risk fees), not only for time and advice |
+| **O\*NET** | The U.S. Department of Labor's database of occupations and the skills each requires |
+| **Hex (Builder Profile)** | Six axes that answer "can you build it?": Agentic Workflow, Discovery, Design, Application Architecture, AI Systems, Launch and Learn |
+| **Diamond (Consultant Profile)** | Four axes that answer "can a client rely on you while you build it?": Judgment, Ownership, Communication, Collaboration |
+| **Seven-step problem-solving process** | Diagnose and define, structure, prioritize, plan, analyze, synthesize, communicate; the consulting name for the method product teams call discovery and delivery |
+| **Ghost deck** / **PRD draft** | A draft of the final deliverable written before the evidence is in, so you can see what is missing |
+| **The loop with a coding agent** | Frame, Draft, Brief, Build, Review and redirect, Check, Own it. The agent builds; the other six steps are yours. Steps 3 to 5 repeat |
+| **Tie-out** | Recalculating a number in a deliverable by hand from its source to confirm it is right |
+| **Jagged frontier** | The finding that a model succeeds at some tasks and fails at nearby tasks that look no harder, so you cannot judge its output by how hard the task looks |
+| **Total addressable work** | Every analysis that could change the answer that today's data and tools can do, at any cost |
+| **Net new work** | Analyses a team can now deliver with coding agents that it could not before: deeper and wider |
+| **Judgment call with feedback** | A decision you commit to before seeing the result, then compare with the result, writing down why they differed |
+
+## Practice
+
+1. **Who has the problem? (consulting).** A hospital system hires a firm because nurses are quitting.
+   The engagement letter is signed by the chief financial officer, who wants to cut overtime costs.
+   Name the client, the people who live with the problem, and one way the firm could deliver a
+   correct recommendation that leaves the problem in place. What would you check, six months later,
+   to know the problem went away?
+
+2. **Same corner, different sides.** Using the O\*NET table, write three sentences: one on what
+   consultants and product managers share, one on how they differ, and one on what the product
+   manager point's construction does to the comparison. Then name the hex or diamond axis you would
+   develop first if you were coming from the other job, and why.
+
+3. **Rate yourself.** Rate yourself 1 to 5 on each diamond axis, using the descriptions in the table.
+   For each rating, name one specific instance from the past year (a job, a team project, a mission,
+   a club) that justifies it. Where you cannot name one, lower the rating by one. Then rate your
+   confidence (low, medium, high) on each hex axis and circle the weakest.
+
+4. **Run the loop with a coding agent (product).** Pick a small problem you or a roommate actually
+   have (splitting groceries, tracking who cleaned the kitchen). Run the seven steps with a coding
+   agent, keeping a work log. Before step 3, write your sketch of the screens and two acceptance
+   criteria by hand. Then brief the agent:
+
+    ```text
+    I want a simple web app for four roommates to split grocery costs.
+    Here is my sketch of the three screens: [paste or describe].
+    Acceptance criteria:
+    - Adding a $40 receipt paid by one roommate shows each other roommate owing $10.
+    - Deleting a receipt removes its amounts from the totals.
+    Build it, run it, and show me each screen. Tell me which criterion you checked and how.
+    ```
+
+    In step 6, check both criteria yourself. In the log, record each place where the agent's work
+    differed from your sketch, and whether the agent's version or yours was better.
+
+5. **Predict, then check (consulting).** You have a year of sales for a 40-store smoothie chain
+   (use any small public or made-up dataset, and label made-up numbers as illustrative). Before asking
+   an agent to analyze it, write down which three stores you expect to have the highest waste as a
+   share of sales, and why. Ask the agent to compute it and print row counts. Tie out one store's
+   number by hand in a spreadsheet. Write two sentences: where your call differed from the result, and
+   what you learned about your intuition.
+
+## Key ideas
+
+- The job in consulting and in product management is the same: make the client's or user's problem
+  go away. Advice or a release that leaves the problem in place has not done the job.
+- Consulting says client; product says customer (who pays) and user (who uses). Start every project by
+  naming who has the problem.
+- A builder consultant gives the recommendation and builds the software it recommends. More
+  deliverables are working technology, more fees are tied to outcomes, and coding agents make building
+  cheap enough for one person.
+- On O\*NET 30.2 data, consultants and product managers sit in the same high-rigor, high-influence
+  corner. Consultants rank higher on influence, product managers on technical depth; the product
+  manager point is built partly from the consultant's own occupation code.
+- The hex asks "can you build it?" and the diamond asks "can a client rely on you while you build
+  it?" Judgment runs through both, and good judgment is the goal of the course.
+- The loop with a coding agent has seven steps: Frame, Draft, Brief, Build, Review and redirect,
+  Check, Own it. The agent builds; you do the other six. Steps 3 to 5 repeat.
+- The agent saves about a third of your hours on a deliverable in the illustrative examples, and
+  shortens feedback from days to minutes. Freed hours often fill with more work, deeper and wider;
+  decide where they go on purpose.
+- You learn judgment by making calls before you see the feedback and recording why they differed.
+  Working with an agent the right way adds fast feedback to slow feedback; letting the agent make the
+  calls removes them.
