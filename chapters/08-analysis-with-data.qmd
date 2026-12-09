@@ -16,7 +16,7 @@ matters most. A coding agent can produce a clean table of results in minutes, an
 wrong in ways that look right. The person who puts their name on the answer has to know whether it
 is right.
 
-The method is the seven-step loop from Chapter 1, Make problems go away, applied to analysis:
+The method is the seven-step loop from Chapter 1, Making problems go away, applied to analysis:
 **Frame, Draft, Brief, Build, Review and redirect, Check, Own it.** The agent does step 4. The
 other six are yours.
 

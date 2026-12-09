@@ -467,7 +467,7 @@ decide who carries the risk that the problem does not go away:
 | Retainer | A recurring fee for ongoing access | Shared: the client pays whether or not it uses the time |
 | Outcome-based or at-risk | Part or all of the fee depends on results | Mostly the firm: it is paid in full only if the problem goes away |
 
-More firms are moving toward the last row (Chapter 1, Make problems go away). Under an
+More firms are moving toward the last row (Chapter 1, Making problems go away). Under an
 outcome-based fee, the firm's share of the value depends directly on how much value the client
 captures. Setting the price itself is covered in Chapter 7, Estimation and business math.
 

@@ -9,7 +9,7 @@ question to answer, how to keep moving when the information is incomplete, how t
 you report to informed, and how to work with a team well enough that the combined work is better
 than the parts.
 
-In the diamond (the Consultant Profile from Chapter 1, Make problems go away), this chapter is
+In the diamond (the Consultant Profile from Chapter 1, Making problems go away), this chapter is
 mostly **Ownership**: does the work move? It also covers the team side of **Collaboration**: do the
 people you work with trust you, and do they want you on the next project? Judgment asks whether you
 are doing the right work. Ownership asks whether the right work gets done, on time and complete,

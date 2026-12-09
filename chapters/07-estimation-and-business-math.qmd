@@ -14,7 +14,7 @@ covers the four kinds of math that come up most: sizing a market, estimating und
 profit and break-even math of a case, and the unit economics and pricing of a product, including
 the per-use cost that AI features add.
 
-In the seven-step loop from Chapter 1, Make problems go away, this math shows up twice. At
+In the seven-step loop from Chapter 1, Making problems go away, this math shows up twice. At
 **Frame**, you write down the answer you expect before anyone builds anything: "I think this
 market is around $100 million a year." At **Check**, you recompute a number by hand to see whether
 what the agent built agrees with you. A coding agent can build a 400-row financial model in a few
@@ -558,7 +558,7 @@ payment is the evidence that the problem is worth solving.
 Consulting has its own pricing math. Firms have traditionally charged **time and materials** (an
 hourly or daily rate for each person, plus expenses) or a **fixed fee** for a defined scope. A
 growing share of work uses **outcome-based** or **at-risk** fees, where part of the fee depends on
-results the client can measure, such as costs saved or revenue gained. Chapter 1, Make problems go away, describes why
+results the client can measure, such as costs saved or revenue gained. Chapter 1, Making problems go away, describes why
 firms are moving in this direction.
 
 An at-risk fee changes the consultant's math. Under time and materials, the firm earns the same

@@ -1,28 +1,75 @@
-# Welcome {.unnumbered}
-
-**Make problems go away.** That is the job this book teaches, whether the person with the problem is a
-client who hired a consulting firm or a user who adopted a product.
-
-A management consultant and a product manager are hired for the same reason: someone has a problem
-and needs it gone. The consultant's product is often a recommendation, an analysis, or, more and more,
-working software. The product manager's product is software that users adopt. The skills underneath
-are the same: find the real problem, structure it, answer it with evidence, build what solves it, and
-get it used. With coding agents, one person can now do more of that work end to end. This book calls
-that person a builder consultant.
-
-STRAT 325 (Management Consulting) and MSB 341 and MBA 693R (Product Management) teach the same 13
-chapters, one per session, and both prepare you for the AI Foundry.
+# Syllabus {.unnumbered}
 
 ::: {.content-visible when-profile="consulting"}
-## How this course uses the book
+::: {.course-numbers-page}
+STRAT 325 · Management Consulting
+:::
 
+*WINTER 2027*
+
+|   |   |
+|---|---|
+| **Instructor** | Scott Murff |
+| **Class** | Tuesdays and Thursdays, 12:30 to 1:45 PM |
+| **Room** | 2401 TNRB |
+| **Tuesdays** | This book, one chapter a week |
+| **Thursdays** | Case interviews |
+| **LMS** | Canvas |
+| **Office hours** | Book a time through the link in Canvas |
+:::
+
+::: {.content-visible when-profile="product"}
+::: {.course-numbers-page}
+MSB 341 · MBA 693R · Product Management
+:::
+
+*WINTER 2027*
+
+|   |   |
+|---|---|
+| **Instructor** | Scott Murff |
+| **Class** | Mondays and Wednesdays, 2:00 to 3:15 PM |
+| **Room** | 2051 TNRB |
+| **Mondays** | Joint session with Professor Scott Sampson's section, using his AI coding readings |
+| **Wednesdays** | This book, one chapter a week |
+| **LMS** | Canvas |
+| **Office hours** | Book a time through the link in Canvas |
+
+MSB 341-001 and MBA 693R-021 are one class under two course numbers. Register under the number that
+fits your program.
+:::
+
+## Make problems go away
+
+That is the job this course teaches. A client hires a consultant to make a problem go away. A user
+hires a product to get a job done, and a company hires a product manager to build that product. In
+each case someone is hired to understand another person's problem and build what solves it. The kind
+of product differs: a recommendation, an analysis, a process, or working software. The work is the
+same: find the real problem, structure it, answer it with evidence, build what solves it, and get it
+used. With coding agents, one person can now do more of that work end to end. This course calls that
+person a builder consultant.
+
+STRAT 325 (Management Consulting) and MSB 341 and MBA 693R (Product Management) teach the same 13
+chapters from this book, and both prepare you for the AI Foundry.
+
+## The hexagon and the diamond
+
+![The two profiles this course builds: the hexagon is the Builder Profile (can you build it?), with six axes, and the diamond is the Consultant Profile (can a client rely on you while you build it?), with four axes.](images/hex-diamond.svg){#fig-hex-diamond fig-alt="A hexagon labeled Builder Profile, with corners Discovery, Design, Application Architecture, AI Systems, Launch and Learn, and Agentic Workflow, plus a diamond labeled Consultant Profile, with corners Judgment, Communication, Collaboration, and Ownership." width="100%"}
+
+You are measured on ten skills: six that show you can build and four that show a client can rely on
+you. Chapter 1, Making problems go away, defines each one and how it is scored. Good judgment is the
+goal underneath all ten.
+
+## Schedule
+
+::: {.content-visible when-profile="consulting"}
 Tuesdays teach one chapter. Thursdays are case interviews, which apply it. Read the chapter before
 Tuesday. Start with **What consulting is**, before the first Thursday (Jan 7).
 
 | Wk | Tuesday: this book | Thursday: case interviews | Build track (on your own) |
 |:-:|---|---|---|
 | 1 | | **Jan 7** What consulting is; Case 1 (ungraded baseline) | |
-| 2 | **Jan 12** Ch 1 Make problems go away; reading: McKinsey Technical Academy | Jan 14 Classic: profitability | 1 Build and publish your app |
+| 2 | **Jan 12** Ch 1 Making problems go away; reading: McKinsey Technical Academy | Jan 14 Classic: profitability | 1 Build and publish your app |
 | 3 | **Jan 19** Ch 2 Working with a coding agent | Jan 21 Classic: growth | |
 | 4 | **Jan 26** Ch 3 What is worth building | Jan 28 AI-or-not | 2 Direct the agent |
 | 5 | **Feb 2** Ch 4 Diagnose before you define | Feb 4 Discovery | 3 Architecture |
@@ -37,24 +84,18 @@ Tuesday. Start with **What consulting is**, before the first Thursday (Jan 7).
 | 14 | **Apr 6** Ch 12 How software works | Apr 8 Full mock interview | |
 | 15 | **Apr 13** Ch 13 Get it used | | |
 
-The build track (Part VI) is the same app-building work MSB 341 students do in Monday sessions. Do one module a week on your own, about one to two hours; Tuesday class opens with a short check-in.
-
-Two chapters are specific to this course: **What consulting is** (read first) and **Getting hired in
-consulting** (read before recruiting season). The appendices hold reference material: coding agent
-setup, shipping software safely, the browser and developer tools, the logic of value, a table of
-consulting and product terms, and a guide to consulting firms.
+The build track (Part VI) is the app-building work MSB 341 students do in Monday sessions. Do one
+module a week on your own, about one to two hours. Tuesday class opens with a short check-in.
 :::
 
 ::: {.content-visible when-profile="product"}
-## How this course uses the book
-
-Wednesdays teach one chapter. Mondays meet jointly with Professor Sampson's section. Read the chapter
-before Wednesday. Start with **What product management is**, before the first class (Wed Jan 6).
+Mondays teach the build. Wednesdays teach one chapter of this book. Read the chapter before
+Wednesday. Start with **What product management is**, before the first class (Wed Jan 6).
 
 | Wk | Monday: joint session (build) | Wednesday: this book |
 |:-:|---|---|
 | 1 | | **Jan 6** What product management is |
-| 2 | Jan 11 Build and publish your app | **Jan 13** Ch 1 Make problems go away |
+| 2 | Jan 11 Build and publish your app | **Jan 13** Ch 1 Making problems go away |
 | 3 | No class (Martin Luther King Jr. Day) | **Jan 20** Build session (Ch 2 is covered on Mondays; read it as reference) |
 | 4 | Jan 25 Directing the agent | **Jan 27** Ch 3 What is worth building |
 | 5 | Feb 1 Architecture | **Feb 3** Ch 4 Diagnose before you define |
@@ -69,18 +110,19 @@ before Wednesday. Start with **What product management is**, before the first cl
 | 14 | Apr 5 Demos or review | **Apr 7** Build session (Ch 12 is covered on Mondays; read it as reference) |
 | 15 | Apr 12 Demos | **Apr 14** Ch 13 Get it used |
 
-Monday sessions meet jointly with Professor Sampson's section and use his readings, which teach the build mechanics. Part VI of this book (the build track) lists the same modules as a checklist for your own app.
+Part VI of this book (the build track) lists the Monday modules as a checklist for your own app.
+:::
 
-Two chapters are specific to this course: **What product management is** (read first) and **Getting
-hired in product management**. The appendices hold reference material: coding agent setup, shipping
-software safely, the browser and developer tools, the logic of value, and a table of consulting and
-product terms.
+## Assessments and grading
+
+::: {.callout-note}
+Assessments and grading weights will be posted here and in Canvas before the first class.
 :::
 
 ## How each chapter is built
 
 Each chapter opens with the problem it helps you make go away. It ends with **Words used in this
-chapter** (both the consulting and the product term for each idea), **Practice** (at least one
-consulting scenario, one product scenario, and one exercise with a coding agent), and **Key ideas**.
+chapter** (the consulting and the product term for each idea), **Practice** (at least one consulting
+scenario, one product scenario, and one exercise with a coding agent), and **Key ideas**.
 
 This is a first draft for Winter 2027. Expect it to change during the semester.

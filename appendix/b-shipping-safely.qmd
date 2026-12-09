@@ -11,7 +11,7 @@ anyway, logs so you can see what users hit, tests that check the code on every c
 decide which messy code to clean up and which to leave alone.
 
 These practices sit in the Check and Own it steps of the loop with a coding agent ([Chapter 1,
-Make problems go away](../chapters/01-make-problems-go-away.qmd)). The agent runs most of the
+Making problems go away](../chapters/01-make-problems-go-away.qmd)). The agent runs most of the
 commands. Your part is to know what each one does, read what it reports, and decide what goes
 live. The examples use a Next.js app on Vercel with a Supabase database, the stack described in
 [Chapter 12, How software works](../chapters/12-how-software-works.qmd); the ideas apply to other
@@ -722,7 +722,7 @@ git ls-files | grep -E '\.(test|spec)\.'
 ```
 
 **Why the agent keeps running them.** Running tests is the Check step of the loop with a coding
-agent ([Chapter 1, Make problems go away](../chapters/01-make-problems-go-away.qmd)). After an edit, the agent runs the **test suite** (all the tests in the project) to find out
+agent ([Chapter 1, Making problems go away](../chapters/01-make-problems-go-away.qmd)). After an edit, the agent runs the **test suite** (all the tests in the project) to find out
 whether the change broke
 something that used to work, reads any failure, fixes the code, and runs it again. Red output
 (failing tests) partway through a session is normal. What matters is the last run before it says

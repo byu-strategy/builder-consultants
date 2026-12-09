@@ -25,10 +25,10 @@ Two things to keep in mind when reading it:
 | Consulting term | Product term | What both mean | Chapter |
 |---|---|---|---|
 | **The job** | | | |
-| Client | Customer (who pays) and user (who uses) | The people the work is for. Product work separates the buyer from the user; consulting often does not, though the people with the problem may be the client's own customers or staff | 1. Make problems go away |
-| Engagement | Product cycle, initiative, project | The unit of work, with a goal and an end or a next phase | 1. Make problems go away |
-| Recommendation | Product, feature | What you deliver to make the problem go away | 1. Make problems go away |
-| Deliverable | Release | A finished piece of work handed over: a deck, a model, a tool, a shipped version | 1. Make problems go away |
+| Client | Customer (who pays) and user (who uses) | The people the work is for. Product work separates the buyer from the user; consulting often does not, though the people with the problem may be the client's own customers or staff | 1. Making problems go away |
+| Engagement | Product cycle, initiative, project | The unit of work, with a goal and an end or a next phase | 1. Making problems go away |
+| Recommendation | Product, feature | What you deliver to make the problem go away | 1. Making problems go away |
+| Deliverable | Release | A finished piece of work handed over: a deck, a model, a tool, a shipped version | 1. Making problems go away |
 | Engagement manager | Product manager | The person who owns the problem being solved, the plan, and the team's day-to-day work | 6. Own the work |
 | Competitive strategy: where to play and how to win | Product vision and strategy | Which customers and problems to serve, and why you will win there | 3. What is worth building |
 | Business case | Business model, revenue model | How the work creates value and how the firm captures part of it | 3. What is worth building; 7. Estimation and business math |

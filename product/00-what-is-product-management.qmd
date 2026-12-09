@@ -106,7 +106,7 @@ The parallel holds closely:
 Product managers also consult inside their own company. They advise executives on which problems to
 take on, they negotiate with other teams whose systems the product depends on, and they explain to
 sales and support teams what the product does and why. Each of these is a consulting conversation with
-an internal client. Chapter 1, Make problems go away, makes the case that consulting and product
+an internal client. Chapter 1, Making problems go away, makes the case that consulting and product
 management are one job with two kinds of product, and this book uses both vocabularies throughout.
 
 ## Kinds of product roles

@@ -13,7 +13,7 @@ reasons, then the evidence. Product teams use the same discipline under other na
 narrative memo, the product brief, and the product demo, but they have no common name for the
 method itself. This chapter uses the consulting name and shows both kinds of work.
 
-In the seven-step loop from Chapter 1, Make problems go away, synthesis is the **Frame** and
+In the seven-step loop from Chapter 1, Making problems go away, synthesis is the **Frame** and
 **Draft** steps for a deliverable. You decide what the answer is and write the titles that state
 it. A coding agent can then build the slides, the memo, or the demo script, and it does that part
 fast. It cannot decide what the evidence means, and when you ask it to, it produces a plausible

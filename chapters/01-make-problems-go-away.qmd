@@ -1,4 +1,4 @@
-# Make problems go away
+# Making problems go away
 
 ::: {.content-visible when-profile="consulting"}
 ::: {.callout-tip title="Reading for this session"}
@@ -295,7 +295,7 @@ design-and-build step, because a builder consultant's answer is often something 
 
 | # | Chapter | Where it sits in the process | What it helps you do |
 |:-:|---|---|---|
-| 1 | Make problems go away | Before the process | Know what the job is and how you will be measured |
+| 1 | Making problems go away | Before the process | Know what the job is and how you will be measured |
 | 2 | Working with a coding agent | Before the process | Direct the agent you will build with, and check its work |
 | 3 | What is worth building | Before the process | Decide whether the problem is worth starting on at all |
 | 4 | Diagnose before you define | Define the problem (product: discovery, the job to be done) | Find the real problem before you name it |

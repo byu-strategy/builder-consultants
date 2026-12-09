@@ -6,6 +6,11 @@ project:
 
 book:
   author: "Scott Murff"
+  navbar:
+    logo: images/lockup-byu-strategy-ai-foundry.svg
+    logo-alt: "BYU Strategy, AI Foundry"
+    title: false
+    background: light
 
 bibliography: references.bib
 csl: chicago-author-date.csl

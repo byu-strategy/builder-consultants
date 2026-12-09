@@ -14,7 +14,7 @@ The build track (Part VI) turns this chapter into weekly practice on your own ap
 
 This chapter makes one problem go away: you have a deliverable to produce and a coding agent that can
 produce it, and you have little control over what the agent does or whether the result is right.
-[Chapter 1, Make problems go away](01-make-problems-go-away.qmd), described a loop with seven steps,
+[Chapter 1, Making problems go away](01-make-problems-go-away.qmd), described a loop with seven steps,
 six of them yours. This chapter is about the step in the middle, Build: getting the agent to build what
 you briefed, safely, and knowing whether it did.
 
@@ -205,7 +205,7 @@ still there, the JSON file is doing its job. If they are not, tell the agent exa
 Agents are as useful for analysis and documents as for apps. Make a second folder and put a data file in
 it: a CSV export of anything with dates and amounts (your bank transactions with personal details
 removed, a public dataset, or a small file you make up and label as illustrative). Then run the
-seven-step loop from Chapter 1, Make problems go away.
+seven-step loop from Chapter 1, Making problems go away.
 
 First, **frame and draft by hand**: write the question ("Which category of spending grew most this
 year?"), the answer you expect, and the one chart that would show it. Then brief the agent:

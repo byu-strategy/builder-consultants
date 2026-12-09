@@ -126,7 +126,7 @@ The parallel holds closely:
 | Present to a steering committee | Present to a stakeholder review |
 | The engagement ends when the problem is gone | The product cycle ends when the measure moves |
 
-Chapter 1, Make problems go away, makes the case that consulting and product management are one job
+Chapter 1, Making problems go away, makes the case that consulting and product management are one job
 with two kinds of product, and this book uses both vocabularies throughout.
 
 ## Kinds of firms
