@@ -4,6 +4,8 @@
 Draft. Outline only.
 :::
 
+## Make the user's problem go away
+
 ## Who a product manager works for: the user, the customer, the company
 
 ## The kinds of product roles: product manager, associate PM, technical PM, founder

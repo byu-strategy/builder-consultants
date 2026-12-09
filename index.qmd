@@ -10,6 +10,9 @@ This is the book for MSB 341 and MBA 693R, Product Management. Wednesdays follow
 meet jointly with Professor Sampson's section.
 :::
 
+**Make problems go away.** That is the job, whether the person with the problem is a client or a
+user.
+
 STRAT 325 and MSB 341 teach the same curriculum from this book, and both prepare students for the
 AI Foundry. The course teaches the work of a builder consultant: a person who gives a client a
 recommendation and builds the software it recommends.

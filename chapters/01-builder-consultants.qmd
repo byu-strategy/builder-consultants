@@ -4,6 +4,11 @@
 Draft. Outline only.
 :::
 
+## Make problems go away
+
+The mantra of this book. A consultant and a product manager are both hired to make someone's
+problem go away. Advice that leaves the problem in place has not done the job.
+
 ## One job: build what the person hiring you needs
 
 A client hires a consultant to solve a problem. A user hires a product to get a job done, and a
