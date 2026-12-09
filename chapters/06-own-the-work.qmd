@@ -26,17 +26,22 @@ A **workplan** (in product work, a **roadmap** and a **sprint plan**) converts s
 into owners, deliverables, and dates. The issue tree says what questions have to be answered. The
 workplan says who answers each one, what they will produce, and by when.
 
+The examples in this chapter follow two projects. **Hearth Bakery** is the regional bakery chain
+with 20 stores whose falling morning sales Chapters 4 and 5 diagnosed. **QuizMe** is a student-built
+app that turns lecture notes into a practice quiz; its team is trying to get more new users to
+finish a first quiz. Both are invented, and their numbers are illustrative.
+
 ### The parts of a workplan
 
 | Element | What it says | Example (consulting) | Example (product) |
 |---|---|---|---|
-| Workstream | A major area of work, one person's or one sub-team's piece | Waste analysis | Onboarding |
-| Key question | The question this workstream must answer | Which stores throw away the most fruit, and why? | Why do 80 percent of signups never finish a first quiz? |
-| Analyses or tasks | The specific work that answers it | Waste by store and hour; interviews with two store managers | Watch five new users sign up; log each step of the flow |
-| Deliverable | What exists when it is done | Two slides with action titles, and the model behind them | A shorter flow, deployed behind a release flag |
+| Workstream | A major area of work, one person's or one sub-team's piece | Morning line diagnosis | Onboarding |
+| Key question | The question this workstream must answer | At which stores and times do morning customers leave the line, and why? | Why do 80 percent of signups never finish a first quiz? |
+| Analyses or tasks | The specific work that answers it | Transactions and order times by store and 15-minute interval; interviews with two store managers | Watch five new users sign up; log each step of the flow |
+| Deliverable | What exists when it is done | Two slides with action titles, and the analysis behind them | A shorter flow, deployed behind a release flag |
 | Owner | One named person | One consultant | One builder |
 | Due date | When it is needed | End of week 2 | End of sprint 3 |
-| Dependencies | What has to happen first | The client sends a year of waste logs | The events table exists |
+| Dependencies | What has to happen first | The client sends two years of register data | The events table exists |
 
 Two rules make a workplan useful. First, each row has **one owner**. "The team" is not an owner;
 when everyone owns something, nobody is accountable when it slips. Other people can help, but one
@@ -45,25 +50,26 @@ open and check, rather than an activity. "Research competitors" is an activity a
 forever. "A table comparing three competitors on price, hours, and menu size, with sources" is a
 deliverable, and you know when it is done.
 
-### Worked example: a smoothie chain engagement
+### Worked example: the Hearth Bakery engagement
 
-A regional smoothie chain with 40 stores throws away too much fruit and is short-staffed at the
-lunch rush. The operations vice president has hired a team of three for six weeks. The team's Day-1
-hypothesis (Chapter 5) is that stores prepare fruit to a fixed schedule instead of to expected
-sales, so they over-prepare on slow days and run short on busy ones. The recommendation they expect
-to make includes a web app store managers open each morning to plan prep and staffing.
+Hearth Bakery's morning (7 to 9 a.m.) sales have fallen for two years. The operations vice
+president has hired a team of three for six weeks. The team's Day-1 hypothesis (Chapter 5) is that
+customers are leaving a slow morning line, and that cutting the morning menu to the twelve items
+that make up most morning sales, with a prep station staffed at peak, would speed each order. The
+recommendation they expect to make includes a small web app store managers open each morning to
+plan the prep station: how much of each item to prepare and who staffs it.
 
 The workplan, built from the issue tree (dates illustrative):
 
 | Workstream | Key question | Deliverable | Owner | Due | Depends on |
 |---|---|---|---|---|---|
-| Diagnose waste | Where and when is fruit thrown away? | Waste by store, day, and hour, with the three largest patterns named | Consultant A | Week 2 | Waste logs from the client |
-| Demand | Can tomorrow's sales by hour be predicted well enough to plan from? | A simple forecast, tested against the last eight weeks of actual sales | Consultant B | Week 3 | Sales data |
-| Staffing | How does the schedule compare with the lunch rush? | Staff on shift versus orders per hour, for the ten busiest stores | Consultant C | Week 3 | Schedules |
-| The planning app | Will managers use a morning plan? | A deployed app, tested with three people in the store manager role | Consultant B, with A | Week 5 | Forecast; interviews |
-| Recommendation | What should the chain do, and what is it worth? | Final deck and a two-page handoff | Consultant A | Week 6 | All of the above |
+| Diagnose the morning line | Where and when do morning customers leave? | Transactions and order times by store, day, and 15-minute interval, with the three largest patterns named | Consultant A | Week 2 | Register data from the client |
+| Menu | Which twelve items make up most morning sales, and how much faster is an order from them? | Item ranking by morning sales; timed orders at two stores | Consultant B | Week 3 | Item-level sales; two store visits |
+| Staffing | How does the morning schedule compare with the rush? | Staff on shift versus orders per 15 minutes, for the eight busiest stores | Consultant C | Week 3 | Schedules |
+| The prep planner | Will managers use a morning prep plan? | A deployed app, tested with three people in the store manager role | Consultant B, with A | Week 5 | Menu ranking; interviews |
+| Recommendation | What should Hearth change, and what is it worth? | Final deck, a four-store pilot plan, and a two-page handoff | Consultant A | Week 6 | All of the above |
 
-Read the dependencies column before anything else. The demand forecast feeds the app, and the app
+Read the dependencies column before anything else. The menu analysis feeds the app, and the app
 feeds the recommendation, so a slip in week 3 moves the end date unless something else changes.
 That is the chain to watch.
 
@@ -110,8 +116,11 @@ have not asked yet.
 
 Order the work so that you learn the most important thing first. Put the analysis or test that could
 kill the Day-1 hypothesis (the riskiest assumption, in Chapter 5's terms) at the front of the plan.
-If the smoothie chain's sales cannot be forecast well enough to plan from, the planning app does not
-make sense, and the team wants to know that in week 2, while there are still four weeks left.
+If a shorter menu does not make Hearth's orders faster, the menu change and the prep planner do not
+make sense, and the team wants to know that in week 2, while there are still four weeks left. The
+riskiest assumption Chapter 5 named, that regulars will accept fewer morning options, cannot be
+settled from the client's data at all, so the team raises the four-store pilot with the client in
+week 1, when there is still time to schedule it.
 
 Four principles help:
 
@@ -147,9 +156,9 @@ team. A plan nobody agreed to is a document, and nobody feels bound by it.
 ## Owning a workstream
 
 Owning a workstream means taking responsibility for your piece from the question to the answer,
-which is more than completing the tasks listed under it. The owner of the waste workstream is
-responsible for knowing where the fruit goes and why. The spreadsheet is a means to that. If the
-spreadsheet is done and the answer is still unclear, the work is not done.
+which is more than completing the tasks listed under it. The owner of Hearth's morning-line
+workstream is responsible for knowing why morning customers leave. The spreadsheet is a means to
+that. If the spreadsheet is done and the answer is still unclear, the work is not done.
 
 What ownership looks like in practice:
 
@@ -186,8 +195,8 @@ An owner looks ahead for what could stop the work. Four kinds of risk come up on
 
 | Risk | Example | What to do about it |
 |---|---|---|
-| Data | The client cannot export the waste logs | Ask in week 1; find a proxy (purchase orders minus sales) in case it never arrives |
-| Timeline | The forecast takes twice as long as planned | Start early; build a week of buffer before the readout |
+| Data | The client cannot export register data by 15-minute interval | Ask in week 1; find a proxy (hourly totals plus timed observations at two stores) in case it never arrives |
+| Timeline | The menu analysis takes twice as long as planned | Start early; build a week of buffer before the readout |
 | Stakeholder | The CFO changes their view of the problem | Meet them early and often (Chapter 13, Get it used, covers prewiring) |
 | Technical | The app cannot read the point-of-sale data | Test the connection with one day of data before building the rest |
 
@@ -224,7 +233,7 @@ moving, while staying ready to change it.
 | Wait for perfect data | Use the best data available and note its limits |
 | Ask clarifying questions until the uncertainty is gone | Make reasonable assumptions and state them |
 | Freeze when uncertain | Form a hypothesis and test it |
-| Report false precision ("waste is 14.37 percent") | Use ranges and sensitivities ("12 to 16 percent; the answer holds anywhere in that range") |
+| Report false precision ("morning sales are down 14.37 percent") | Use ranges and sensitivities ("down 13 to 16 percent; the answer holds anywhere in that range") |
 
 The 80/20 rule applies here: you can often get most of the insight from a small share of the work.
 The skill is knowing when the answer is good enough for the decision it supports. A decision about
@@ -235,20 +244,23 @@ one.
 
 When the data you want does not exist, make the call in four steps:
 
-1. **State the assumption.** "I am assuming fruit is prepared to the same schedule every weekday,
-   because the two managers we interviewed both said so."
-2. **Use a proxy, and say why it is reasonable.** "We do not have waste logs for 12 stores, so I
-   am estimating their waste from purchases minus sales, which matched the logged waste within 10
-   percent at the 28 stores where we have both." (Illustrative numbers.)
-3. **Bound the answer.** "This puts chain-wide waste between $X and $Y a year."
-4. **Name what would change it.** "If weekend prep runs to a different schedule, the estimate is
-   too low."
+1. **State the assumption.** "I am assuming every store runs the same morning menu, because the
+   two managers we interviewed both said so."
+2. **Use a proxy, and say why it is reasonable.** "Six stores still use an older register that
+   does not record order times, so I am estimating their order times from transactions per staffed
+   register hour, which matched the recorded order times within 10 percent at the 14 stores where
+   we have both." (Illustrative numbers.)
+3. **Bound the answer.** "This puts the morning sales lost to the slow line between $X and $Y a
+   year."
+4. **Name what would change it.** "If the six older stores serve more catering pickups in the
+   morning, their lines move differently and the estimate is off."
 
 Then write the conclusion with its confidence attached:
 
-> Based on 28 stores with complete logs and an estimate for the other 12, fruit waste costs the
-> chain between $X and $Y a year. Key assumption: weekday prep follows a fixed schedule.
-> Confidence: medium. We will confirm with two more store visits in week 3.
+> Based on 14 stores with recorded order times and an estimate for the other 6, the slow morning
+> line costs Hearth between $X and $Y a year in lost sales. Key assumption: every store runs the
+> same morning menu. Confidence: medium. We will confirm with visits to two of the six stores in
+> week 3.
 
 The same steps apply in product work. You have six users, not six hundred, and you need to decide
 whether to rebuild onboarding. With six users, no test will settle it statistically: one person
@@ -258,7 +270,7 @@ date to look again.
 
 ### Reversible and irreversible decisions
 
-How much evidence a call needs depends on how hard it is to undo. Jeff Bezos, in his letters to
+How much evidence a call needs depends on how hard it is to undo. Jeff Bezos, in his 2015 letter to
 Amazon shareholders, distinguishes decisions that are like a one-way door (hard or impossible to
 reverse) from those like a two-way door (easy to reverse), and argues that most decisions are the
 second kind and should be made quickly by small groups. That distinction is useful at any scale:
@@ -277,20 +289,20 @@ make a change easy to take back.
 
 ### Ambiguity about the problem itself
 
-Sometimes the ambiguity is about what you were asked to do. The client said "reduce waste," and
+Sometimes the ambiguity is about what you were asked to do. The client said "fix the mornings," and
 it is not clear whether staffing is in scope. Do not guess silently, and do not stop work to wait
 for an answer. Write down your reading of the scope, tell the person who can decide, and keep
 working on the parts that are clearly in scope while you wait. "I am treating staffing as in scope
-because it drives the lunch-rush shortfall; tell me if you see it differently" is a sentence the
-client can answer in one reply.
+because it sets how fast the morning line moves; tell me if you see it differently" is a sentence
+the client can answer in one reply.
 
 ## Managing up
 
 **Managing up** means keeping the person you report to informed, so they can do their job: answer
 the client, defend the team's work, decide what to change, and avoid surprises. In consulting
 that person is usually the engagement manager (EM), and above them the partner. In product it is the
-product lead or head of product, and often an engineering lead as well. In this course it is the
-professor or TA reviewing your work, and on a client project it can be the client's sponsor.
+product lead or head of product, and often an engineering lead as well. On a class project it is the
+instructor reviewing your work, and on a client project it can be the client's sponsor.
 
 The rule underneath all of it: **your manager should not hear bad news from someone else first.**
 A missed date reported on Tuesday, with a plan, is a problem the two of you can solve. The same
@@ -316,8 +328,8 @@ The weakest updates list activity. The strongest report what the activity found.
 
 | Task update | Finding update |
 |---|---|
-| "I analyzed the waste logs for 28 stores." | "Half of all waste is in the first two hours after opening, at stores that prep to a fixed schedule." |
-| "I researched three competitors." | "All three competitors close fruit prep at 2 p.m.; our client preps until close." |
+| "I analyzed the register data for 14 stores." | "Most of the morning drop is between 7:30 and 8:15, and order times rose about 40 seconds after the custom options were added." |
+| "I researched three competitors." | "All three competitors offer fewer than fifteen morning items; Hearth offers about forty." |
 | "I added event tracking to onboarding." | "Of 80 signups, 16 finished a first quiz. Most of the rest stopped at the upload step." |
 | "I talked to five users." | "Four of five reread their notes instead of testing themselves; none had tried a quiz tool." |
 
@@ -330,14 +342,14 @@ Both use illustrative numbers.
 
 A consulting update to the engagement manager, end of week 2:
 
-> **Status: at risk for the week-3 forecast.**
-> **Progress:** Waste is concentrated in the first two hours after opening at the 28 stores with
-> logs; fixed-schedule prep explains most of it.
-> **Issue:** The client has not sent sales data for the other 12 stores. Without it, the forecast
-> covers 70 percent of stores.
+> **Status: at risk for the week-3 menu analysis.**
+> **Progress:** At the 14 stores with recorded order times, most of the morning drop is customers
+> leaving between 7:30 and 8:15, and order times rose after the custom options were added.
+> **Issue:** The client has not sent item-level sales for the other 6 stores. Without them, the
+> menu ranking covers 70 percent of stores.
 > **Ask:** Can you raise it with the operations VP on Thursday's call? If it has not arrived by
-> Monday, I will build the forecast on the 28 and estimate the rest.
-> **Next:** Forecast tested against the last eight weeks for the 28 stores, by Friday.
+> Monday, I will rank the menu on the 14 stores and check the other 6 against it later.
+> **Next:** Menu ranking for the 14 stores, and timed orders at two stores, by Friday.
 
 A product update to the product lead, middle of a sprint:
 
@@ -356,7 +368,7 @@ busy.
 ### Bring a recommendation with the problem
 
 When you raise a problem, bring at least one proposed answer. "The data is late" is a problem.
-"The data is late; I can build on the 28 stores we have and estimate the other 12, which costs us
+"The data is late; I can rank the menu on the 14 stores we have and check the other 6 later, which costs us
 some precision but keeps the date. I recommend that unless you can get the data by Monday" is a
 problem your manager can decide in one sentence. You may be overruled, and that is fine. The
 manager now has a choice instead of a task.
@@ -366,7 +378,7 @@ manager now has a choice instead of a task.
 A product lead often manages several teams and sees your work through a few windows: the roadmap,
 the sprint goal, the sprint review, and whatever you send them. Three habits help:
 
-- **Tie every update to the sprint goal or the outcome on the roadmap.** "Shipped the new upload
+- **Tie each update to the sprint goal or the outcome on the roadmap.** "Shipped the new upload
   page" is output. "Time to a first quiz is down from 11 minutes to 4" is the outcome they are
   responsible for.
 - **Show working software.** A short demo of the real thing, with real data, in the sprint review
@@ -505,7 +517,8 @@ A team presents one answer. Before any client meeting or product review, align o
 the numbers, and who covers what. A client who hears two consultants give different figures for the
 same savings will doubt both, and a stakeholder who hears the engineer contradict the product manager
 in a review will wonder who is right. Disagree inside the team; present a single recommendation
-outside it. Chapter 9 covers building the storyline; Chapter 13 covers bringing stakeholders along.
+outside it. Chapter 9, Synthesis and answer first, covers building the storyline; Chapter 13, Get it
+used, covers bringing stakeholders along.
 
 ## Coachability
 
@@ -522,7 +535,7 @@ Ask for feedback instead of waiting for it, and ask specifically. "Any feedback?
 - "What is one thing that would make this deck clearer to the CFO?"
 - "Where did you get lost in the demo?"
 - "If you had to cut one slide, which one?"
-- "What would you have done differently on the forecast?"
+- "What would you have done differently on the menu analysis?"
 
 Ask people who will be honest, including people who see the work differently than you do. A user
 who struggled with your app is a better source than a teammate who built it with you.
@@ -578,8 +591,8 @@ change is yours.
 
 ## Practice
 
-1. **Build a workplan (consulting).** A regional bakery chain with 15 locations wants to know
-   whether to add a delivery service. Your team of three has four weeks. Draw a short issue tree,
+1. **Build a workplan (consulting).** Hearth Bakery wants to know whether to add its own delivery
+   service for catering orders. Your team of three has four weeks. Draw a short issue tree,
    then turn it into a workplan with five rows: workstream, key question, deliverable, owner, due
    date, dependencies. Mark the longest chain of dependencies and the one row you would start on
    day 1 because it could change everything else.
@@ -590,9 +603,9 @@ change is yours.
    I added some tracking and talked to a few users. Still working on the upload page. Will keep
    going next week."
 
-3. **Make a call with incomplete data.** You are estimating how much a 40-store smoothie chain
-   could save by preparing fruit to forecast instead of to a fixed schedule. You have waste logs
-   for only half the stores. Write the four steps (assumption, proxy, bound, what would change it)
+3. **Make a call with incomplete data.** You are estimating how much Hearth Bakery could save by
+   baking pastries to a daily forecast instead of to a fixed schedule. You have waste logs (unsold
+   items thrown out at close) for only 10 of its 20 stores. Write the four steps (assumption, proxy, bound, what would change it)
    and a three-line conclusion with a confidence level. Then classify three decisions on the
    project as one-way or two-way doors, and say how much evidence each needs.
 

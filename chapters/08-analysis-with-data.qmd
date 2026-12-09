@@ -7,7 +7,9 @@ shops with more than one location churn less; do they? Opinions about these ques
 plentiful. The facts are in files: sales records, financial filings, usage exports, survey
 responses.
 
-This chapter covers how to get from a question to an answer the facts support. You build a fact
+The problem this chapter helps you make go away is a recommendation built on a belief that nobody
+checked against the data. It covers how to get from a question to an answer the
+facts support. You build a fact
 base, turn each question into an analysis plan, do the analysis with a coding agent writing Python
 or building a spreadsheet, and check the numbers before anyone else sees them. The last part
 matters most. A coding agent can produce a clean table of results in minutes, and the table can be
@@ -32,7 +34,9 @@ Teams usually build the fact base in two passes.
 
 **Outside-in** facts come from public sources, gathered before or without access to the client's
 own data. They let you arrive at the first meeting already knowing the company's revenue trend,
-its segments, its competitors, and what management has said in public.
+its segments, its competitors, and what management has said in public. A private company such as
+Hearth Bakery, the example later in this chapter, files no public reports, so outside-in work on it
+turns to competitors that do, industry reports, and what customers write in reviews.
 
 | Source type | Examples |
 |---|---|
@@ -61,9 +65,10 @@ Two habits keep a fact base honest:
 
 - **Record the source of every fact** as you collect it: document, page or table, date. A number
   with no source cannot be checked later, and you will be asked where it came from.
-- **Keep facts and assumptions apart.** "Revenue was $412 million in fiscal 2025 (10-K, Item 8)"
-  is a fact. "About a third of revenue is from grocery customers" is an assumption until you see
-  the data. Label each one.
+- **Keep facts and assumptions apart.** "Wholesale revenue was $7.1 million in fiscal 2025
+  (Hearth's income statement)" is a fact. "About a third of wholesale revenue is from grocery
+  customers" is an assumption until you see the data. Label each one. (Hearth's figures are
+  illustrative.)
 
 ### Client data and AI tools
 
@@ -87,10 +92,12 @@ For each question on your issue tree, sketch the exhibit that would answer it be
 data. A **ghost chart** (in a ghost deck) or a mock table in a PRD draft is the plan: title, axes,
 what the bars or rows would be, and what result you expect.
 
-Suppose the client is a regional bakery supplier that delivers bread and pastries to about 600
-customers: restaurants, grocery stores, smoothie shops, and schools. The CEO believes the grocery
-stores are the most profitable customers because they place the largest orders. The question on the
-issue tree: **which customer segments are most profitable, after the cost of serving them?**
+The client is **Hearth Bakery**, the regional bakery chain with 20 stores used across this book.
+Besides its stores, Hearth runs a wholesale business that delivers bread and pastries to about 300
+customers: grocery stores, restaurants, cafes, and schools. The CEO believes the grocery stores are
+the most profitable wholesale customers because they place the largest orders. The question on the
+issue tree: **which customer segments are most profitable, after the cost of serving them?** (All
+of Hearth's numbers in this chapter are illustrative.)
 
 The ghost chart: a bar chart, one bar per segment, showing profit margin after product cost and
 delivery cost, for the last two fiscal years. Your expected answer, written down at Frame: "Grocery
@@ -225,8 +232,8 @@ is. Steps 3 to 5 repeat until the output answers the question.
 Suppose the first run prints:
 
 ```
-orders loaded:            412,318 rows, revenue $81.4M, dates 2023-07-01 to 2025-06-30
-after customer join:      418,902 rows, revenue $82.7M
+orders loaded:            412,318 rows, revenue $14.2M, dates 2023-07-01 to 2025-06-30
+after customer join:      418,902 rows, revenue $14.4M
 unmatched customer IDs:   0
 after product-cost join:  418,902 rows
 lines missing unit cost:  1,206
@@ -242,7 +249,7 @@ The customer join added 6,584 rows. Find the duplicate customer IDs in
 customers.xlsx, show me both rows for each, and stop. Don't pick one yet.
 ```
 
-The agent finds 14 customers listed twice, each with two different segment labels: a school
+The agent finds 6 customers listed twice, each with two different segment labels: a school
 district's cafeteria accounts listed as both "School" and "Restaurant". Only the client can say which
 label is correct, so you ask, update the file, and rerun.
 
@@ -287,8 +294,9 @@ The figure's steps under the timeline are the loop for this analysis:
 
 ### Example: the same loop on a product team
 
-A product team at a company that sells scheduling software to small shops wants to know which
-customers cancel most, before it decides what to build next quarter. The facts are in three
+The product team behind Crewplan, the made-up scheduling app for small smoothie and juice shops
+from Chapter 7, Estimation and business math, wants to know which customers cancel most before it decides what to build next
+quarter. The facts are in three
 exports: accounts (plan, start date, number of locations), cancellations (account, date, reason
 selected), and support tickets (account, date, category).
 
@@ -315,7 +323,7 @@ comparing groups at the same age applies there.
 
 For outside-in work on a public company, the annual report filed with the U.S. Securities and
 Exchange Commission, the **10-K**, is the most useful single document. It is free on the SEC's
-EDGAR system (sec.gov), and every U.S. public company files one each year in a standard structure.
+EDGAR system (sec.gov), and U.S. public companies file one each year in a standard structure.
 The sections used most:
 
 | Section | What it contains | Use it for |
@@ -361,11 +369,12 @@ produce a plausible one. The instruction to leave blanks and cite sources is how
 Step 6, **Check**, is the step most often skipped and the one that matters most. A table produced
 by an agent looks finished. It has headers, consistent decimals, and no typos, and that polish makes
 errors harder to see. In the field experiment that named the "jagged technological frontier,"
-consultants at Boston Consulting Group who used GPT-4 on a task just outside what the model could
-do were right roughly 60 to 70 percent of the time, while those who worked without it were right
-about 84 percent of the time; many accepted the model's plausible but wrong analysis
+consultants at Boston Consulting Group who worked without AI on a task chosen to sit just outside
+what GPT-4 could do reached the correct answer about 85 percent of the time (84.5 percent). Those
+given GPT-4 were right 71 percent of the time, and those given GPT-4 plus a short training on
+prompting, 60 percent; many accepted the model's plausible but wrong analysis
 [@dellacqua2023jagged]. Chapter 12, How software works, explains why models fail this way. The
-practical response is a set of checks you run every time.
+practical response is a set of checks you run on each analysis.
 
 ### Row counts at every step
 
@@ -383,8 +392,8 @@ revenue in your 10-K table should sum to consolidated revenue, or reconcile thro
 filing lists.
 
 If your total is 2 percent off the client's reported revenue, you need an explanation before you
-present a segment breakdown. "Our total is $81.4 million; finance reports $83.0 million for the same
-two years; the difference is freight charges billed separately, which we excluded" is an
+present a segment breakdown. "Our total is $14.2 million; finance reports $14.5 million for the
+same two years; the difference is delivery fees billed separately, which we excluded" is an
 explanation. "Close enough" is not.
 
 ### Recompute one number by hand
@@ -491,8 +500,8 @@ the next quarter's data arrives.
 
 ## Practice
 
-1. **Consulting: plan before you open the data.** A regional chain of smoothie shops says its
-   suburban locations are more profitable than its downtown ones. Write the hypothesis, sketch the
+1. **Consulting: plan before you open the data.** Hearth Bakery's CFO says its suburban stores
+   are more profitable than its downtown ones. Write the hypothesis, sketch the
    ghost chart that would answer it, list the data you would request and from whom, and write the
    result that would prove the hypothesis wrong. Do not touch any data.
 
@@ -503,7 +512,7 @@ the next quarter's data arrives.
    what changed most across the three years, what management says caused it (MD&A), and one
    question you would ask management that the filing does not answer.
 
-3. **Product: which accounts leave?** You have three exports from a scheduling product: accounts,
+3. **Product: which accounts leave?** You have three exports from Crewplan: accounts,
    cancellations, and support tickets. Write the analysis steps to find whether accounts that file
    setup tickets in their first month cancel more often. Then write the brief for the agent,
    including the row counts you want printed and the rule that keeps recent accounts from looking

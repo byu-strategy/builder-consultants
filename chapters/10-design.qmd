@@ -4,8 +4,8 @@ A recommendation can be right and still leave the problem in place, because nobo
 out. "Route every catering order to one central desk" says what to do. It does not say who answers
 the phone, what they type, what the store sees the next morning, or what happens when an order
 changes the day before. A product can fail the same way: the right feature, built so that nobody
-can figure out how to use it. Design is the step that turns an answer into something people can
-carry out. It sits between synthesis (Chapter 9, Synthesis and answer first) and the prototype you
+can figure out how to use it. This chapter helps you make that problem go away: a right answer that people cannot carry out.
+Design is the step that turns an answer into something people can carry out. It sits between synthesis (Chapter 9, Synthesis and answer first) and the prototype you
 put in front of people (Chapter 11, Prototype and test).
 
 Design matters more when a coding agent does the building. An agent will build a working application from
@@ -20,7 +20,7 @@ and words, then the theory behind the rules, and last the spec. Testing the desi
 is the subject of Chapter 11.
 
 ::: {.callout-note title="The two examples in this chapter"}
-**Hearth Bakery**, from Chapter 9, is a regional bakery chain with 24 stores. The recommendation
+**Hearth Bakery**, from Chapter 9, is a regional bakery chain with 20 stores. The recommendation
 was to route every catering order to one central desk with one order tool. This chapter designs
 that process and that tool. **ShiftSwap** is an app for student employees at a campus job: a
 student who cannot work a shift posts it, a coworker picks it up, and the manager approves the
@@ -99,7 +99,7 @@ memo, or a spreadsheet model.
 |---|---|---|---|---|
 | Hearth's recommendation deck | No (owners) | No | No | Document |
 | The cost model behind the desk | No (owners, finance) | Rarely | No | Spreadsheet with live formulas |
-| Hearth's order tool | Yes (desk and 24 stores) | Yes (menu, prices) | Yes (every order) | Software |
+| Hearth's order tool | Yes (desk and 20 stores) | Yes (menu, prices) | Yes (every order) | Software |
 | A one-time market sizing for a product idea | No | No | No | Document or spreadsheet |
 | A weekly dashboard of catering orders by store | Yes | Yes | Reads the order data | Software |
 | ShiftSwap | Yes | Yes | Yes (every trade) | Software |
@@ -137,26 +137,12 @@ A process map and a user flow use the same blocks. The process map adds lanes fo
 flow zooms in on one person's screens. Count the steps and decisions in either: each one is a
 chance for someone to stop.
 
-**ShiftSwap: posting a shift**
+**ShiftSwap: posting a shift.** The student's goal is to get their Thursday 4-to-8 shift covered
+and approved. They start from "My shifts," tap the shift, tap "Give away this shift," add an
+optional note, and confirm. If a coworker picks it up within 48 hours, the manager gets an approval
+request; if not, the student gets a reminder 24 hours before the shift.
 
-```
-GOAL: Get my Thursday 4-8 shift covered, approved by my manager.
-
-ENTRY  Home screen ("My shifts")
- 1.  Tap the Thursday shift
- 2.  Tap "Give away this shift"
- 3.  Optional note to coworkers ("Midterm that night")
- 4.  Confirm  -> shift is posted, visible to eligible coworkers
-       DECISION: someone picks it up within 48 hours?
-         yes -> 5. Manager gets an approval request
-                  DECISION: approve?
-                    yes -> EXIT (success): both students notified, schedules updated
-                    no  -> EXIT: shift returns to me, with the manager's reason
-         no  -> EXIT: reminder to me 24 hours before the shift, with "Ask a specific coworker"
- CANCEL at any step before pickup -> shift returns to me, nothing sent
-```
-
-![The same flow as a picture. The happy path is one line through five steps; three of the four ways it can end are off that path, and each needs a designed screen.](../images/ch10/ch05-shiftswap-flow.svg){#fig-shiftswap-flow fig-alt="Flow diagram of posting a shift on ShiftSwap. Entry at the My shifts home screen, then step 1 tap the Thursday shift, step 2 tap Give away this shift, step 3 add an optional note, step 4 confirm so the shift is posted. A dashed bracket under steps 1 to 4 leads to an exit: cancel before anyone picks it up, the shift returns and nothing is sent. From step 4 a decision asks whether someone picks it up within 48 hours. If yes, step 5 sends the manager an approval request, then a decision asks whether the manager approves; yes leads to the success exit, both notified and schedules updated. If the manager says no, the shift returns with the manager's reason. If nobody picks it up, the student gets a reminder 24 hours before the shift with an Ask a specific coworker option. The happy path is drawn in navy; the three off-path exits are outlined in blue." width="100%"}
+![The flow as a picture. The happy path is one line through five steps; three of the four ways it can end are off that path, and each needs a designed screen.](../images/ch10/ch05-shiftswap-flow.svg){#fig-shiftswap-flow fig-alt="Flow diagram of posting a shift on ShiftSwap. Entry at the My shifts home screen, then step 1 tap the Thursday shift, step 2 tap Give away this shift, step 3 add an optional note, step 4 confirm so the shift is posted. A dashed bracket under steps 1 to 4 leads to an exit: cancel before anyone picks it up, the shift returns and nothing is sent. From step 4 a decision asks whether someone picks it up within 48 hours. If yes, step 5 sends the manager an approval request, then a decision asks whether the manager approves; yes leads to the success exit, both notified and schedules updated. If the manager says no, the shift returns with the manager's reason. If nobody picks it up, the student gets a reminder 24 hours before the shift with an Ask a specific coworker option. The happy path is drawn in navy; the three off-path exits are outlined in blue." width="100%"}
 
 Mapping the flow surfaces questions a screen mockup hides. Who counts as an "eligible" coworker?
 What does the student see while waiting for approval? What happens if two people tap "Pick up" at
@@ -164,7 +150,7 @@ the same moment? Each is a design decision, and each is one an agent would other
 
 **Diverge before you converge.** The UK Design Council's Double Diamond describes design as two
 rounds of widening the options and then narrowing to one: first on the problem, then on the
-solution. Chapter 4, Discovery, covers the first round. The second is the one builders skip,
+solution. Chapter 4, Diagnose before you define, covers the first round. The second is the one builders skip,
 because with an agent the first solution arrives in minutes and works. Before choosing, produce two
 or three different flows for the same problem. For Hearth: one central desk, a shared order inbox
 every store can see, or online ordering with no desk. Each implies different software.
@@ -186,13 +172,9 @@ prominent, the user has to read every label to find the next step. Adam Wathan a
 *Refactoring UI* makes hierarchy the central idea of visual design, and it notes that you create
 hierarchy as much by de-emphasizing secondary items as by emphasizing the primary one.
 
-| Property | Draws attention when | Common mistake |
-|---|---|---|
-| **Size** | Larger than its neighbors | Making every heading big |
-| **Weight** | Bolder text or a filled button | Bold everywhere, so bold means nothing |
-| **Contrast and color** | Darker, more saturated, or the one colored element | Five colors competing; color as the only signal |
-| **Spacing** | Surrounded by more white space | Cramming, so groups blur together |
-| **Position** | Top, or where the eye or thumb already is | Burying the primary action below the fold |
+An element draws attention when it is larger, bolder, higher in contrast, surrounded by more
+space, or placed where the eye or thumb already is. The common mistake is to use these on
+everything: bold everywhere means bold signals nothing.
 
 Three measured regularities explain why the ranking matters:
 
@@ -240,12 +222,11 @@ or they turn to something else.
 
 ![ShiftSwap's "My shifts" screen in its four states off the happy path. Each one says what is true right now and offers the next thing to do.](../images/ch10/ch05-four-states.svg){#fig-four-states fig-alt="Four phone mockups of ShiftSwap's My shifts screen. Empty: a calendar icon, the heading Your shifts will show up here, a line saying to add them from a photo of the posted schedule or type them in, and two buttons, Scan schedule and Add a shift. Loading: gray placeholder cards shaped like shift cards. Error: a message, We couldn't load your shifts. Check your connection and try again, with a Try again button, and two faded shift cards under the label May be out of date. Partial: normal shift cards plus one pending trade outlined in blue, reading Approval status unavailable, with its own Refresh button." width="100%"}
 
-**Buttons that change data need a loading state of their own.** When someone presses Save, the
-app sends a request to the server and waits for the reply. If the button shows no sign of being
-pressed, people assume the click missed and click again, and the action runs twice: two orders, two
-charges, two emails. Give every button that saves, sends, or deletes a visible change the moment it
-is pressed and a spinner in place of its label while the request runs, and disable it until the
-request finishes. Build that once, in the shared button component, so every screen gets it.
+**Buttons that change data need a loading state of their own.** If a Save button shows no sign of
+being pressed, people assume the click missed and click again, and the action runs twice: two
+orders, two charges. Give each button that saves, sends, or deletes a visible change the moment it
+is pressed, a spinner in place of its label while the request runs, and disable it until the
+request finishes. Build that once, in the shared button component.
 
 The same thinking applies to the process. Hearth's to-be process has its own off-path states: an
 order for a store that is closed, a change after the cutoff, a customer who calls the store
@@ -259,16 +240,10 @@ word a user has to puzzle over slows them down [@krug2014think]. Nielsen's heuri
 between the system and the real world** adds a second rule: use the user's words for things, never
 the database's.
 
-| Text | Its job | Rule of thumb |
-|---|---|---|
-| **Buttons and links** | Say what happens when pressed | Verb plus object: "Post shift," "Confirm order" |
-| **Headings and labels** | Name the thing in the user's terms | "Shifts I'm covering," never "Accepted transfers" |
-| **Error messages** | Explain what went wrong and how to fix it | Plain words, specific cause, a way forward, no blame |
-| **Empty states and hints** | Teach the next step when it is needed | One sentence, one action |
-| **Confirmations** | Show that the action happened | Say what changed and what happens next |
-
-The Nielsen Norman Group's error-message guidelines make the error row concrete: put the message
-next to the problem, say specifically what is wrong, offer a remedy, keep the user's input, and do
+A button says what happens when it is pressed, as a verb plus an object ("Post shift," "Confirm
+order"). A heading names the thing in the user's terms ("Shifts I'm covering," not "Accepted
+transfers"). A confirmation says what changed and what happens next. For error messages, the
+Nielsen Norman Group's guidelines are specific: put the message next to the problem, say specifically what is wrong, offer a remedy, keep the user's input, and do
 not blame the user [@neusesser2023error].
 
 | Before | After | Why it is better |
@@ -282,13 +257,11 @@ This is the discipline of an action title (Chapter 9) applied to two to four wor
 ## Decide once: design systems
 
 A **design system** makes each design decision one time, so a button looks and behaves the same
-everywhere. It has three layers:
-
-| Layer | What it holds | Example |
-|---|---|---|
-| **Tokens** | The raw choices: a color palette, a type scale, a spacing scale, corner radius | One accent color, six text sizes, spacing in steps of 4 pixels |
-| **Components** | Reusable pieces built from tokens, each with variants and states | A button in primary, secondary, and text-only variants, each with default, disabled, and loading states |
-| **Patterns** | Components combined to solve a recurring problem | "Confirm before a destructive action," "form with errors shown next to each field" |
+everywhere. It has three layers: **tokens** (the raw choices, such as one accent color, six text
+sizes, and spacing in steps of 4 pixels), **components** built from them (a button in primary,
+secondary, and text-only variants, each with default, disabled, and loading states), and
+**patterns** that combine components to solve a recurring problem ("confirm before a destructive
+action").
 
 The visual rules behind the tokens are short: one typeface, a fixed type scale and spacing scale
 with nothing in between, neutral grays, one accent color for the primary action, and red and green
@@ -374,21 +347,18 @@ list without that confirmation.
 ## Fidelity: sketch, wireframe, mockup, prototype
 
 **Fidelity** is how closely a design artifact matches the finished product. The four classic
-levels:
-
-| Level | What it is | The question it answers | What it cannot answer |
-|---|---|---|---|
-| **Sketch** | A rough drawing, on paper or a whiteboard | Which screens exist, in what order? Is this the right flow? | How it looks; whether people can use it |
-| **Wireframe** | A grayscale layout of placeholder boxes and real labels | What is on each screen, where, and what is it called? | Look, feel, and real behavior |
-| **Mockup** | A static, fully styled picture of a screen | What will it look like? Is the hierarchy clear? | Whether people can complete a task |
-| **Prototype** | Screens that respond to clicks or taps, from linked pictures to working code | Can a person complete the task without help? | Behavior with real data at real scale, unless it runs on real code and data |
+levels are a **sketch** (a rough drawing that answers "is this the right flow?"), a **wireframe**
+(a grayscale layout with real labels that answers "what is on each screen, and what is it
+called?"), a **mockup** (a static, styled picture that answers "is the hierarchy clear?"), and a
+**prototype** (screens that respond to clicks, from linked pictures to working code, which answers
+"can a person finish the task without help?").
 
 The ghost deck from Chapter 5 is consulting's low-fidelity prototype of the answer: titles in the
 right order, with the evidence still to come. A wireframe does the same job for a screen.
 
 Fidelity has more than one dimension, among them visual refinement, how much works, and how real
-the data is [@mccurdy2006breaking]. A wireframe with real labels is low in visual refinement and
-real in its words, which is often the most useful combination, because words are interface.
+the data is [@mccurdy2006breaking]. A wireframe with real labels is low in one and high in
+another, which is often the most useful combination.
 
 Bill Buxton argues that a sketch invites exploration and a finished-looking rendering invites
 confirmation [@buxton2007sketching]. People respond to what an artifact appears to ask. Show
@@ -427,9 +397,6 @@ Draw each screen of the order-confirmation flow as an ASCII mockup in
 the terminal, with the real labels and buttons in the real order. Do
 not write any code. I want to mark up the flow before anything is built.
 ```
-
-Figma is the standard shared tool for exact layout when a designer or a client's team works in it;
-otherwise a prototype in code is the default for a builder, because it shows real behavior.
 
 ## Norman and Nielsen: why the rules work
 
@@ -471,20 +438,11 @@ model: the desk takes and confirms orders, and the store still owns baking and h
 Jakob Nielsen published ten rules of thumb for usable interfaces, which grew out of his work with
 Rolf Molich on heuristic evaluation [@nielsen1990heuristic; @nielsen1994enhancing]. The current
 wording is on [nngroup.com](https://www.nngroup.com/articles/ten-usability-heuristics/). Most of
-them restate a principle from earlier in this chapter as a check:
-
-| # | Heuristic | What it asks |
-|---|---|---|
-| 1 | Visibility of system status | Does the design always say what is going on? |
-| 2 | Match between the system and the real world | Does it use the user's words and real-world order? |
-| 3 | User control and freedom | Can people cancel or undo a mistake? |
-| 4 | Consistency and standards | Do the same words and actions mean the same thing everywhere? |
-| 5 | Error prevention | Does it stop errors before they happen? |
-| 6 | Recognition rather than recall | Is the needed information visible, so people need not remember it? |
-| 7 | Flexibility and efficiency of use | Are there shortcuts for frequent users that stay out of new users' way? |
-| 8 | Aesthetic and minimalist design | Is anything shown that is irrelevant or rarely needed? |
-| 9 | Help users recognize, diagnose, and recover from errors | Do errors say what went wrong and how to fix it? |
-| 10 | Help and documentation | When help is needed, is it short, findable, and tied to the task? |
+them restate a principle from earlier in this chapter as a check: (1) visibility of system status,
+(2) match between the system and the real world, (3) user control and freedom, (4) consistency and
+standards, (5) error prevention, (6) recognition rather than recall, (7) flexibility and efficiency
+of use, (8) aesthetic and minimalist design, (9) help users recognize, diagnose, and recover from
+errors, and (10) help and documentation.
 
 A **heuristic evaluation** reviews an interface against these rules without users. An agent can be
 one of the reviewers:
@@ -610,20 +568,10 @@ how it will work, break it into tasks, and have the agent implement one task at 
 each against its acceptance criteria before the next. Each task is one short pass through the loop
 with a clear check at the end.
 
-Tools such as Kiro and GitHub Spec Kit package this workflow as three files (`requirements.md`,
-`design.md`, `tasks.md`). Kiro writes requirements in EARS form (Easy Approach to Requirements
-Syntax), which makes each one testable:
-
-```
-WHEN a desk agent saves an order with a delivery date in the past
-THE SYSTEM SHALL show "Delivery date has passed" next to the date field
-AND keep every other value the agent entered
-```
-
-Claude Code's **plan mode** has the agent read the code and write a plan without editing any files
-until you approve it; check your agent's documentation for its equivalent. A rule written in a spec
-or an instructions file is still advice to the agent. A rule that must hold every time also needs
-an automatic check, as Chapter 2 explains.
+Some tools package this workflow as three files (`requirements.md`, `design.md`, `tasks.md`), and
+an agent's plan mode (Chapter 2, Working with a coding agent) lets you approve the plan before any
+file changes. A rule written in a spec is still advice to the agent. A rule that must hold every
+time also needs an automatic check, as Chapter 2 explains.
 
 Two habits make a spec checkable:
 

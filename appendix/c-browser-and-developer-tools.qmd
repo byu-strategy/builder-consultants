@@ -42,8 +42,7 @@ Google Analytics), 4 for small files built into the page, and 17 from a browser 
 installed on that computer. Extensions run their own code on the pages you visit.
 
 **React** is JavaScript that runs this loop for you. You describe what the screen should show for
-the current data, and React works out which parts of the DOM to change (Chapter 12, How software
-works, covers the loop of state, render, event, and state).
+the current data, and React works out which parts of the DOM to change.
 
 Two facts about browsers shape how apps are built:
 

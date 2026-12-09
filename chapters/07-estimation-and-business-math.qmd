@@ -6,8 +6,10 @@ whether opening four more shops will raise or lower profit. A product lead asks 
 company makes or loses money on each user. An interviewer asks how many smoothies a campus shop
 sells in a day and watches how you get there.
 
-None of these questions needs a perfect answer. Each needs a defensible one, produced quickly,
-with the assumptions in view so that someone else can disagree with a specific step. This chapter
+The problem this chapter helps you make go away is a decision that stalls, or goes the wrong way,
+because nobody has a number the room can believe. None of these questions needs a perfect answer.
+Each needs a defensible one, produced quickly, with the assumptions in view so that someone else
+can disagree with a specific step. This chapter
 covers the four kinds of math that come up most: sizing a market, estimating under pressure, the
 profit and break-even math of a case, and the unit economics and pricing of a product, including
 the per-use cost that AI features add.
@@ -16,8 +18,13 @@ In the seven-step loop from Chapter 1, Make problems go away, this math shows up
 **Frame**, you write down the answer you expect before anyone builds anything: "I think this
 market is around $100 million a year." At **Check**, you recompute a number by hand to see whether
 what the agent built agrees with you. A coding agent can build a 400-row financial model in a few
-minutes. It cannot tell you whether $1.3 billion is a believable size for a smoothie market in one
+minutes. It cannot tell you whether $1.3 billion is a believable size for the bakery market in one
 city. You can, if you have done the rough math first.
+
+The consulting example is **Hearth Bakery**, the regional bakery chain with 20 stores used across
+this book; it sells breakfast and pastries to walk-in customers, catering to offices, and bread
+wholesale to grocers and cafes. The product example is **Crewplan**, a made-up scheduling app for
+small smoothie and juice shops.
 
 Every number in this chapter's worked examples is illustrative: made up to show the method, and
 round so the arithmetic is easy to follow. When you size a real market, each of these numbers
@@ -54,28 +61,30 @@ Consulting teams size markets to decide whether a client should enter, invest, o
 teams size markets to decide whether a problem is worth solving and to set a target. The product
 vocabulary adds three labels:
 
-| Term | What it means | Smoothie example |
+| Term | What it means | Bakery example |
 |---|---|---|
-| **TAM**, total addressable market | Everyone who could buy this kind of product, if you had no competitors and no limits | All smoothies bought at shops in the metro area |
-| **SAM**, serviceable addressable market | The part of TAM your business model and geography can reach | Smoothies bought near the locations the chain could open |
-| **SOM**, serviceable obtainable market | The part of SAM you can realistically win in a set period | The share the chain could take in five years |
+| **TAM**, total addressable market | Everyone who could buy this kind of product, if you had no competitors and no limits | All walk-in purchases at bakeries in the metro area |
+| **SAM**, serviceable addressable market | The part of TAM your business model and geography can reach | Walk-in purchases near the locations Hearth could open |
+| **SOM**, serviceable obtainable market | The part of SAM you can realistically win in a set period | The share Hearth could take in five years |
 
 Consultants use the same distinctions without always using the acronyms: "the market," "the part
 we can serve," "what we can win."
 
 ### Define what you are sizing
 
-Most sizing errors start before any arithmetic, with a vague question. "How big is the smoothie
+Most sizing errors start before any arithmetic, with a vague question. "How big is the bakery
 market?" could mean any of these:
 
-- **Units or dollars?** Smoothies sold, or revenue from smoothies?
+- **Units or dollars?** Loaves and pastries sold, or revenue from them?
 - **Where?** One city, one state, the country?
 - **When?** Per day, per year, in five years?
-- **Which channel?** Shops only, or also grocery-store bottles and blenders at home?
-- **Whose spending?** Consumers, or the businesses that supply the shops?
+- **Which channel?** Walk-in bakeries only, or also bread on grocery shelves, catering, and
+  wholesale to cafes?
+- **Whose spending?** Consumers, or the businesses that buy from bakeries?
 
 Before you calculate, say the question back in one sentence that answers each of these: "I will
-estimate annual revenue from smoothies sold at shops in the metro area, in today's dollars." That
+estimate annual revenue from walk-in purchases at bakeries in the metro area, in today's dollars."
+That
 sentence also tells the person who asked whether you understood them, which is cheaper to learn
 now than after twenty minutes of math.
 
@@ -86,7 +95,7 @@ A **top-down** estimate starts from a large known population and narrows it with
 > people in the area × share who buy × purchases per buyer × price
 
 It is fast and uses numbers that are easy to find or defend (population, household counts, total
-industry revenue). Its weakness is the percentages: "25 percent of people buy a smoothie at a shop
+industry revenue). Its weakness is the percentages: "16 percent of people buy something at a bakery
 in a typical week" is a guess unless you have a survey, and a guess multiplied by a large number
 can be far off.
 
@@ -94,7 +103,7 @@ can be far off.
 
 A **bottom-up** estimate starts from the units that sell the product and adds them up:
 
-> number of shops × smoothies per shop per day × days open × price
+> number of shops × sales per shop per day × days open × average sale
 
 It uses numbers you can observe: you can count shops on a map, stand outside one for an hour, read
 a menu board. Its weakness is coverage: you may miss shops you did not know about, or assume every
@@ -104,78 +113,81 @@ When you can, do both. If two methods built from different assumptions land near
 have more reason to believe either one. If they disagree by a factor of five, one of the
 assumptions is wrong, and finding which one is usually the most useful thing you learn.
 
-### Worked example: a smoothie chain enters a new metro
+### Worked example: Hearth Bakery enters a new metro
 
-A regional smoothie chain with 40 shops is deciding whether to enter a new metro area of about 1.2
-million people. The CEO asks the team: how big is the smoothie-shop market there, and how many
-shops could the chain support? (All numbers illustrative.)
+Hearth Bakery is deciding whether to open stores in a new metro area of about 1.2 million people.
+The CEO asks the team: how big is the walk-in bakery market there, and how many stores could Hearth
+support? Catering and wholesale are left out; they are different markets and would be sized
+separately. (All numbers illustrative.)
 
 **Top-down.**
 
 | Step | Assumption | Result |
 |---|---|---|
 | People in the metro | 1,200,000 | 1,200,000 |
-| Share who buy a smoothie at a shop in a typical week | 25% | 300,000 buyers a week |
-| Smoothies per buyer per week | 1.2 | 360,000 smoothies a week |
-| Weeks per year | 52 | 18.7 million smoothies a year |
-| Average price | $7.00 | about $131 million a year |
+| Share who buy at a bakery in a typical week | 16% | 192,000 buyers a week |
+| Visits per buyer per week | 1.25 | 240,000 visits a week |
+| Weeks per year | 52 | about 12.5 million visits a year |
+| Average sale per visit | $10 | about $125 million a year |
 
 **Bottom-up.**
 
 | Step | Assumption | Result |
 |---|---|---|
-| Smoothie shops in the metro (counted on a map) | 120 | 120 shops |
-| Smoothies per shop per day | 400 | 48,000 a day |
-| Days open per year | 360 | 17.3 million smoothies a year |
-| Average price | $7.00 | about $121 million a year |
+| Bakeries in the metro (counted on a map) | 130 | 130 bakeries |
+| Sales per bakery per day | 280 | 36,400 a day |
+| Days open per year | 360 | about 13.1 million sales a year |
+| Average sale | $10 | about $131 million a year |
 
-The two estimates are $131 million and $121 million, about 8 percent apart. Say "roughly $120 to
-$130 million a year" and move on. False precision ("$126.4 million") claims a confidence the
+The two estimates are $125 million and $131 million, about 5 percent apart. Say "roughly $125 to
+$130 million a year" and move on. False precision ("$127.9 million") claims a confidence the
 assumptions do not support.
 
-**The so-what.** The number only matters for the decision it informs. If the chain could reach 10
-percent of the market within five years, that is about $12 million a year. The bottom-up method
-says an average shop sells about $1 million a year (400 × 360 × $7 = $1,008,000). So the chain
-could support roughly 12 shops in the metro, which is the answer the CEO needs: "The metro is a
-$120 to $130 million market. At 10 percent share, it supports about 12 of our shops."
+**The so-what.** The number only matters for the decision it informs. If Hearth could reach 5
+percent of the market within five years, that is about $6.4 million a year (5 percent of about $128
+million). The bottom-up method says an average bakery sells about $1 million a year (280 × 360 ×
+$10 = $1,008,000). So the metro could support about six Hearth stores, which is the answer the CEO
+needs: "The metro is a $125 to $130 million market. At 5 percent share, it supports about six of
+our stores."
 
 ### Sanity checks
 
 Before you present a size, test it against things you already know.
 
-- **Per person.** $130 million divided by 1.2 million people is about $108 per person per year,
+- **Per person.** $131 million divided by 1.2 million people is about $109 per person per year,
   or about $2 a week. Is that plausible for an average across everyone, including people who never
-  buy a smoothie? It is in a believable range. If the answer had been $2,000 per person a year, an
+  visit a bakery? It is in a believable range. If the answer had been $2,000 per person a year, an
   assumption would be off by a factor of ten.
-- **Per unit.** The bottom-up method implies about 400 smoothies a day per shop. If a shop is open
-  12 hours, that is about 33 an hour, or one every two minutes. A busy shop can do that at lunch,
-  but not all day. That suggests 400 might be high for an average shop, and it tells you where to
-  get better data: a few hours of counting outside two shops.
-- **Against an anchor.** If the chain's own 40 shops average $1 million each, your per-shop
-  assumption is in line with the client's actual data, which is the best anchor you have.
+- **Per unit.** The bottom-up method implies about 280 sales a day per bakery. If a bakery is open
+  12 hours, that is about 23 an hour, or one every two and a half minutes. A busy store can do that
+  in the morning rush, but not all day. That suggests 280 might be high for an average bakery, and
+  it tells you where to get better data: a few hours of counting outside two bakeries.
+- **Against an anchor.** If Hearth's own 20 stores average about $1 million each in walk-in
+  sales, your per-store assumption is in line with the client's actual data, which is the best
+  anchor you have.
 - **Order of magnitude.** Ask whether the answer is in the right power of ten: is this a $10
   million, $100 million, or $1 billion market? Most large sizing errors are off by a factor of ten
   or more, which the order-of-magnitude question catches.
 
 ### Which assumption matters most
 
-Every estimate rests on a few assumptions, and they do not matter equally. A **sensitivity** check
+An estimate rests on a few assumptions, and they do not matter equally. A **sensitivity** check
 changes one assumption at a time and watches the answer move.
 
-In the top-down estimate, if the weekly buying share is 15 percent instead of 25, the market is
-about $79 million; at 35 percent it is about $184 million. That single assumption moves the answer
-by more than a factor of two. The price assumption matters less: $6 or $8 instead of $7 moves the
-answer by about 14 percent either way. So the team's next hour goes to the buying share: find a
-survey, ask the client for loyalty-card data from a similar metro, or count customers.
+In the top-down estimate, if the weekly buying share is 10 percent instead of 16, the market is
+about $78 million; at 24 percent it is about $187 million. That single assumption moves the answer
+by more than a factor of two. The price assumption matters less: $9 or $11 instead of $10 moves the
+answer by 10 percent either way. So the team's next hour goes to the buying share: find a survey,
+compare with loyalty-card data from Hearth's current metro, or count customers.
 
-This habit carries into every model you build later. When you present a number, say which
+This habit carries into the models you build later. When you present a number, say which
 assumption it depends on most and what the answer would be if that assumption were wrong.
 
 ### Sizing a software market
 
-The same methods apply to a product. Suppose a product team is considering a scheduling app for
-independent smoothie and juice shops: the app drafts each week's staff schedule from sales history
-and staff availability. Bottom-up sizing counts buyers and multiplies by what each would pay:
+The same methods apply to a product. Suppose a product team is considering Crewplan, a scheduling
+app for independent smoothie and juice shops: the app drafts each week's staff schedule from
+sales history and staff availability. Bottom-up sizing counts buyers and multiplies by what each would pay:
 
 > independent shops in the target region × share that schedule hourly staff × price per shop per
 > year
@@ -201,7 +213,7 @@ process.
 
 ::: {.content-visible when-profile="consulting"}
 In this course you practice this every Thursday in the paired case interviews. Use the steps below
-for every estimation question, and ask your partner to note which step you skipped.
+for each estimation question, and ask your partner to note which step you skipped.
 :::
 
 ### Steps to say out loud
@@ -243,16 +255,16 @@ revenue, and a faster blender or a second line matters more than longer hours.
 
 ### Arithmetic habits that save time
 
-- **Use powers of ten for big numbers.** 1.2 million × 25% × 1.2 is 1.2 × 10^6^ × 0.25 × 1.2 =
-  0.36 × 10^6^ = 360,000. Count the zeros once, at the end.
+- **Use powers of ten for big numbers.** 1.2 million × 16% × 1.25 is 1.2 × 10^6^ × 0.16 × 1.25
+  = 1.2 × 10^6^ × 0.2 = 0.24 × 10^6^ = 240,000. Count the zeros once, at the end.
 - **Round to friendly numbers, and say so.** 52 weeks becomes 50; 365 days becomes 360 or 350.
   Round some numbers up and some down so the errors partly cancel.
-- **Keep units on every line.** "360,000 smoothies a week" catches the mistake of multiplying a
+- **Keep units on every line.** "240,000 visits a week" catches the mistake of multiplying a
   weekly number by 365.
 - **Percent of a percent.** 25 percent of people, of whom 40 percent buy at chains, is 10 percent
   of people. Multiply the decimals: 0.25 × 0.4 = 0.1.
-- **Divide by checking.** To divide 460,000 by 4.34, ask how many 4s go into 460,000: about
-  115,000. Then adjust down a little, since 4.34 is more than 4: about 106,000.
+- **Divide by checking.** To divide 510,000 by 6.70, ask how many 7s go into 510,000: about
+  73,000. Then adjust up a little, since 6.70 is less than 7: about 76,000.
 - **Name a range when you are unsure.** "Somewhere between 300 and 500, and I'll use 400" is more
   credible than a single number stated with false confidence.
 
@@ -261,7 +273,7 @@ revenue, and a faster blender or a second line matters more than longer hours.
 - Starting to calculate before the question is clear, then answering a different question.
 - Making an assumption silently, so the interviewer cannot tell whether a wrong answer came from
   bad arithmetic or a bad assumption.
-- Spending a minute on precise arithmetic ("7 times 18.72 million is...") that rounding would have
+- Spending a minute on precise arithmetic ("10 times 12.48 million, times 1.04...") that rounding would have
   made easy.
 - Stopping at the number. An estimate without a so-what leaves the interviewer to finish the
   thinking.
@@ -300,43 +312,46 @@ A useful distinction: **margin** (profit as a percent of revenue) and **profit**
 in different directions. A business that grows revenue with lower-margin sales can earn more
 dollars at a lower margin, or fewer dollars at a higher one. Say which one you mean.
 
-### Worked example: why did the chain's profit fall?
+### Worked example: why did Hearth's profit fall?
 
-The smoothie chain's profit fell from $5.0 million to $2.7 million in one year. (Numbers
-illustrative.)
+Hearth Bakery's store profit fell from $2.0 million to about $0.9 million in one year, the year it
+opened its 19th and 20th stores. The table covers the stores' walk-in sales; catering and wholesale
+are left out to keep it short. (Numbers illustrative.)
 
 | | Year 1 | Year 2 | Change |
 |---|---|---|---|
-| Shops | 40 | 44 | +4 |
-| Revenue per shop | $1.00M | $0.95M | −5% |
-| **Revenue** | $40.0M | $41.8M | +$1.8M |
-| Variable costs, % of revenue | 35% | 38% | +3 points |
-| Variable costs | $14.0M | $15.9M | +$1.9M |
-| Fixed costs per shop | $450K | $460K | +$10K |
-| Shop fixed costs | $18.0M | $20.2M | +$2.2M |
-| Corporate overhead | $3.0M | $3.0M | 0 |
-| **Profit** | $5.0M | $2.7M | −$2.3M |
-| Profit margin | 12.5% | 6.4% | −6.1 points |
+| Stores | 18 | 20 | +2 |
+| Revenue per store | $1.00M | $0.95M | −5% |
+| **Revenue** | $18.0M | $19.0M | +$1.0M |
+| Variable costs, % of revenue | 30% | 33% | +3 points |
+| Variable costs | $5.40M | $6.27M | +$0.87M |
+| Fixed costs per store | $500K | $510K | +$10K |
+| Store fixed costs | $9.0M | $10.2M | +$1.2M |
+| Corporate overhead | $1.6M | $1.6M | 0 |
+| **Profit** | $2.00M | $0.93M | −$1.07M |
+| Profit margin | 11.1% | 4.9% | −6.2 points |
 
-Profit fell $2.3 million. Break the change into its pieces:
+Profit fell about $1.1 million. Break the change into its pieces:
 
-- **Revenue rose $1.8 million.** Four new shops added revenue, but revenue per shop fell 5 percent.
-- **Variable costs rose $1.9 million.** Two causes. If the rate had stayed at 35 percent, the
-  extra revenue alone would have added $0.63 million (35% × $1.8M). The other $1.25 million comes
-  from the rate rising 3 points (3% × $41.8M). Something made each smoothie more expensive to make:
-  fruit prices, waste, discounting, or a shift toward lower-margin items.
-- **Shop fixed costs rose $2.2 million.** Most of that is the four new shops (4 × $460K = $1.84M);
-  the rest is a $10K increase per shop across all 44.
+- **Revenue rose $1.0 million.** Two new stores added revenue, but revenue per store fell 5
+  percent.
+- **Variable costs rose $0.87 million.** Two causes. If the rate had stayed at 30 percent, the
+  extra revenue alone would have added $0.30 million (30% × $1.0M). The other $0.57 million comes
+  from the rate rising 3 points (3% × $19.0M). Something made each sale more expensive to make:
+  flour or butter prices, unsold goods thrown out at close, discounting, or a shift toward
+  lower-margin items.
+- **Store fixed costs rose $1.2 million.** Most of that is the two new stores (2 × $510K =
+  $1.02M); the rest is a $10K increase at each of the original 18 stores ($0.18M).
 
-So the decline has two main drivers of similar size: the variable-cost rate and the new shops'
-fixed costs. That leads to the next questions, which are requests for data: Is revenue per shop
-down at the original 40 shops (a same-store decline), or only because the new shops are still
-ramping up? Which ingredients or products drove the variable-cost rate? Each question sends you
-down one branch of the tree.
+So costs rose about $2.1 million while revenue rose $1.0 million. The two largest pieces are the
+new stores' fixed costs and the higher variable-cost rate. That leads to the next questions, which
+are requests for data: Is revenue per store down at the original 18 stores (a same-store decline),
+or only because the two new stores are still ramping up? Which ingredients or products drove the
+variable-cost rate? Each question sends you down one branch of the tree.
 
-In an interview, say this structure out loud before you ask for data: "Profit fell because revenue
-grew less than costs. I'd like to split it into the new shops and the existing shops, and look at
-the variable-cost rate separately." That sentence shows the interviewer the tree.
+In an interview, say this structure out loud before you ask for data: "Profit fell because costs
+grew faster than revenue. I'd like to split it into the new stores and the existing stores, and
+look at the variable-cost rate separately." That sentence shows the interviewer the tree.
 
 ### Break-even
 
@@ -349,26 +364,26 @@ above it, you make money. The math needs one idea, contribution margin:
 
 Product teams use the same formula per customer instead of per unit, which the next section covers.
 
-**Worked example: when does a new shop break even?** A new shop has $460,000 a year in fixed
-costs. Each $7 smoothie carries 38 percent variable costs, so the contribution margin is $7 ×
-(1 − 0.38) = $4.34. (Numbers illustrative.)
+**Worked example: when does a new store break even?** A new Hearth store has $510,000 a year in
+fixed costs. The average sale is $10 and carries 33 percent variable costs, so the contribution
+margin is $10 × (1 − 0.33) = $6.70. (Numbers illustrative.)
 
 | | Calculation | Result |
 |---|---|---|
-| Break-even smoothies per year | $460,000 ÷ $4.34 | about 106,000 |
-| Break-even smoothies per day (360 days) | 106,000 ÷ 360 | about 294 |
-| Average shop's sales | | 400 a day |
-| Profit at 400 a day | 144,000 × $4.34 − $460,000 | about $165,000 a year |
+| Break-even sales per year | $510,000 ÷ $6.70 | about 76,000 |
+| Break-even sales per day (360 days) | 76,000 ÷ 360 | about 211 |
+| Average store's sales | | 280 a day |
+| Profit at 280 a day | 100,800 × $6.70 − $510,000 | about $165,000 a year |
 
-A shop at the chain's average clears break-even comfortably. A new shop selling 250 a day in its
-first months loses money, which may explain part of the profit decline above. If the chain's new
-shops typically take a year to reach 300 a day, the CEO should expect each new shop to cost money
-for most of its first year.
+A store at the chain's average clears break-even comfortably. A new store making 180 sales a day in
+its first months loses money, about $76,000 a year at that pace, which may explain part of the
+profit decline above. If Hearth's new stores take a year to reach 250 a day, the CEO should expect
+each new store to lose money for most of its first year.
 
-**Payback.** If opening a shop costs $350,000 to build out, and a mature shop earns $165,000 a
-year, the build-out pays back in about $350,000 ÷ $165,000 ≈ 2.1 years of mature operation, plus
-whatever the ramp-up year loses. Clients often decide on payback because it is easy to compare
-across investments.
+**Payback.** If opening a store costs $500,000 to build out (ovens are expensive), and a mature
+store earns $165,000 a year, the build-out pays back in about $500,000 ÷ $165,000 ≈ 3 years of
+mature operation, plus whatever the ramp-up year loses. Clients often decide on payback because it
+is easy to compare across investments.
 
 ### Price changes and volume
 
@@ -376,12 +391,12 @@ A common case question: "If we cut prices 10 percent, how much more do we need t
 same profit?" The answer depends on the contribution margin, and it is usually more than people
 expect.
 
-At $7 and 38 percent variable costs, each smoothie contributes $4.34, a 62 percent contribution
-margin. A 10 percent price cut takes $0.70 off every smoothie, so each now contributes $3.64. To
-earn the same total contribution, volume must rise by $4.34 ÷ $3.64 − 1 ≈ 19 percent.
+At a $10 average sale and 33 percent variable costs, each sale contributes $6.70, a 67 percent
+contribution margin. A 10 percent price cut takes $1.00 off each sale, so each now contributes
+$5.70. To earn the same total contribution, volume must rise by $6.70 ÷ $5.70 − 1 ≈ 18 percent.
 
 The general form: required volume increase = price cut ÷ (contribution margin % − price cut). Here
-that is 10% ÷ (62% − 10%) ≈ 19%. The lower the margin, the more volume a price cut needs: at a 30
+that is 10% ÷ (67% − 10%) ≈ 18%. The lower the margin, the more volume a price cut needs: at a 30
 percent margin, a 10 percent cut needs 50 percent more volume. This is why discounting often
 lowers profit even when it raises sales.
 
@@ -435,7 +450,7 @@ With an AI product, your heaviest users can cost more than they pay.
 
 ### Worked example: a SaaS scheduling app
 
-Return to the scheduling app for smoothie shops. Call it Crewplan (a made-up product). It charges
+Return to Crewplan, the scheduling app for smoothie and juice shops. It charges
 $60 per shop per month. Each time a manager asks for a schedule draft, the app sends about 20,000
 tokens (sales history, staff availability, rules) and gets back about 4,000 tokens (the schedule
 and its reasoning). At illustrative model prices of $3 per million input tokens and $15 per million
@@ -524,7 +539,7 @@ range, with room to absorb some heavy users.
 middle of their answers. People invent a number for a hypothetical question. Add up what the
 problem already costs them instead: the workaround they pay for, the hours lost, the substitute
 they buy. The strongest evidence is someone paying: a preorder, a paid pilot, a signed letter.
-Chapter 4, Discovery, covers the difference between what people say, do, and pay.
+Chapter 4, Diagnose before you define, covers the difference between what people say, do, and pay.
 
 ### Flat, usage, or both
 
@@ -543,7 +558,7 @@ payment is the evidence that the problem is worth solving.
 Consulting has its own pricing math. Firms have traditionally charged **time and materials** (an
 hourly or daily rate for each person, plus expenses) or a **fixed fee** for a defined scope. A
 growing share of work uses **outcome-based** or **at-risk** fees, where part of the fee depends on
-results the client can measure, such as costs saved or revenue gained. Chapter 1 describes why
+results the client can measure, such as costs saved or revenue gained. Chapter 1, Make problems go away, describes why
 firms are moving in this direction.
 
 An at-risk fee changes the consultant's math. Under time and materials, the firm earns the same
@@ -581,7 +596,7 @@ Tell me if your model disagrees and why.
 ```
 
 ```
-Here is my market-sizing estimate for smoothie shops in a metro of
+Here is my market-sizing estimate for walk-in bakeries in a metro of
 1.2 million people (pasted below). Don't redo it. Check my arithmetic
 line by line, flag any step where the units don't match, and tell me
 which single assumption moves the answer most.
@@ -627,9 +642,9 @@ of 60 drafts would bring that back to about 200."
 
 ## Practice
 
-1. **Consulting: size a market two ways.** A bakery chain asks whether a metro area of 800,000
-   people could support a new location of its fresh bread delivery service. Estimate annual
-   spending on bakery bread delivery top-down and bottom-up. State every assumption, label which
+1. **Consulting: size a market two ways.** Hearth Bakery asks whether to start selling bread
+   wholesale in a metro area of 800,000 people, to the grocers, restaurants, and cafes there.
+   Estimate annual spending on wholesale bread in that metro top-down and bottom-up. State every assumption, label which
    ones you would check first, and write the one-sentence answer the client needs. Then do a
    per-person sanity check.
 
@@ -672,7 +687,7 @@ of 60 drafts would bring that back to about 200."
 - Define the question precisely (units, place, time, channel) before you calculate.
 - Estimate top-down and bottom-up when you can. Agreement builds confidence; disagreement points to
   the assumption to check.
-- Sanity-check every estimate per person, per unit, against an anchor, and by order of magnitude,
+- Sanity-check each estimate per person, per unit, against an anchor, and by order of magnitude,
   and name the assumption the answer depends on most.
 - In an interview, say the structure before the numbers, state each assumption, compute where the
   interviewer can see, and end with the so-what.

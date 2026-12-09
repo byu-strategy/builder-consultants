@@ -32,6 +32,9 @@ book:
       chapters:
         - chapters/13-get-it-used.qmd
         - consulting/14-getting-hired.qmd
+    - part: "Part VI. The build track"
+      chapters:
+        - build-track.qmd
     - references.qmd
   appendices:
     - appendix/a-coding-agent-reference.qmd

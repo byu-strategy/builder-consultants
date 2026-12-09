@@ -1,13 +1,14 @@
 # Prototype and test
 
-By this point in the work you have a problem worth solving (Chapter 4, Discovery), a structured
-view of what would have to be true (Chapter 5, Structure the problem), and a design for the
-solution (Chapter 10, Design). You do not yet know whether the solution makes the problem go away.
-The client has not used it, the users have not tried it, and the riskiest assumption is still an
-assumption.
+By this point in the work you have a problem worth solving (Chapter 4, Diagnose before you
+define), a structured view of what would have to be true (Chapter 5, Structure the problem), and a
+design for the solution (Chapter 10, Design). You do not yet know whether the solution makes the
+problem go away. The client has not used it, the users have not tried it, and the riskiest
+assumption is still an assumption. The problem this chapter helps you make go away is building the
+wrong thing, or the right thing in a form people cannot use, and finding out only after launch.
 
-This chapter is about finding out, at the lowest cost that still gives you an honest answer. It
-covers the smallest test that answers your riskiest assumption, the decision to commit, how to
+This chapter is about finding out early, at the lowest cost that still gives you an honest
+answer. It covers the smallest test that answers your riskiest assumption, the decision to commit, how to
 scope the first version and cut the rest, how to rank what is left, and how to put a prototype in
 front of real people, watch what they do, and fix what you see. In the seven-step loop from
 Chapter 1, this is where Check stops meaning "it runs on my laptop" and starts meaning "a person
@@ -18,17 +19,26 @@ The same work goes by two sets of names. A consultant calls a small trial of a r
 creep**; a product team worries about **feature creep**. The method underneath is the same, and
 this chapter uses examples from both.
 
+::: {.callout-note title="The examples in this chapter"}
+**Hearth Bakery**, the 20-store regional bakery chain from Chapters 9 and 10, is the consulting
+example. The recommendation was to route every catering order to one central desk with one order
+tool, and Chapter 10 designed the process and the tool. This chapter tests them. The product
+examples are a **dues tracker** that shows student club treasurers who has paid, and
+**ShiftSwap**, the app from Chapter 10 that lets student employees trade shifts. All are invented
+for teaching, and every number in them is illustrative.
+:::
+
 ## The prototype is the recommendation made testable
 
 A traditional consulting recommendation arrives as a deck. It says what the client should do and
 why, and it asks the steering committee to imagine the result. The committee then argues about
 the imagined result, because that is all anyone in the room has to look at.
 
-A builder consultant can bring the result itself. If the recommendation is "give branch managers a
-pricing tool that flags quotes below target margin," the team can build a working version of that
-tool, load it with a sample of the client's real quotes, and hand it to three branch managers for
-a week. The recommendation stops being a claim about the future and becomes something people can
-use and react to. A saying at the design firm IDEO, quoted by John Maeda, puts the same point in
+A builder consultant can bring the result itself. Hearth's recommendation is "route every catering
+order to one central desk with one order tool." The team can build a working version of the order
+tool, load it with last month's real catering requests, and hand it to two people acting as the
+desk and to the managers of three stores for two weeks. The recommendation stops being a claim
+about the future and becomes something people can use and react to. A saying at the design firm IDEO, quoted by John Maeda, puts the same point in
 one line: "If a picture is worth 1000 words, a prototype is worth 1000 meetings"
 ([Maeda 2014](https://twitter.com/johnmaeda/status/518556402902925313)).
 
@@ -42,9 +52,9 @@ A prototype changes three things about a recommendation:
    viability (does it work as a business). A deck can only assert these. A prototype in front of
    users tests usability directly, tests feasibility for the parts you built, and gives you
    behavior on value instead of opinions.
-2. **It moves the argument from opinions to evidence.** A steering committee that has watched five
-   branch managers use the tool argues about what they saw, which is a better argument than one
-   about what each executive imagines.
+2. **It moves the argument from opinions to evidence.** A steering committee (product: stakeholder
+   review) that has watched the desk and three store managers use the tool argues about what they
+   saw, which is a better argument than one about what each executive imagines.
 3. **It becomes part of the final story.** The demo in a readout (Chapter 9, Synthesis and answer
    first) is stronger when it shows a tool that real users have already tried, with what you
    changed because of them.
@@ -73,7 +83,7 @@ building the product. These are the classic tests, ordered roughly from least to
 | **Wizard of Oz** | Make the product *look* automated while a person does the work behind the scenes | Value and usability of the real experience | Did |
 | **Presell** | Ask for money or a binding commitment before it exists: a pre-order, a deposit, a signed letter | Value and viability | Paid |
 
-The evidence rungs are the said, did, paid ladder from Chapter 4, Discovery: what people say is
+The evidence rungs are the said, did, paid ladder from Chapter 4, Diagnose before you define: what people say is
 weak evidence, what they do is stronger, and what they pay is strongest.
 
 **One definition of a smoke test.** A smoke test is any offer of a product that does not exist yet,
@@ -96,13 +106,13 @@ standard practice under other names:
 
 | Test | Product team | Consulting engagement |
 |---|---|---|
-| Smoke test | A landing page with a waitlist | An announcement to the client's branch managers that a new quoting tool is coming, with a sign-up for early access; count who signs up |
-| Concierge | Do the service by hand for three customers | For two weeks, an analyst on the team prices one branch's quotes in a spreadsheet and sends the flagged quotes each morning; see whether the branch acts on them |
-| Wizard of Oz | A chat screen answered by a person | A simple web form for branch managers that looks automated, while the analyst fills in each answer |
-| Presell | A pre-order or deposit | The client signs the next phase of work, or a business unit commits budget, before the full tool is built |
+| Smoke test | A landing page with a waitlist | A "Catering: one number, a reply within an hour" banner on the web pages of eight stores; count the requests that come through it |
+| Concierge | Do the service by hand for three customers | For two weeks, one team member answers every catering request for the eight Salt Lake stores from a shared inbox and emails each store a spreadsheet of tomorrow's orders by 5 p.m.; see whether customers reorder and whether stores bake from the list |
+| Wizard of Oz | A chat screen answered by a person | A web form that sends an instant confirmation and looks automated, while a team member checks each order with the store behind it |
+| Presell | A pre-order or deposit | The owners budget for a desk staff role, or sign the next phase of work, before the full tool is built |
 
-A **pilot**, in consulting language, is a small trial of the recommendation with one branch, one
-region, or one team before the client rolls it out everywhere. Most pilots are concierge or Wizard
+A **pilot**, in consulting language, is a small trial of the recommendation with one store, one
+region, or one team before the client rolls it out everywhere. Many pilots are concierge or Wizard
 of Oz tests with a different name. Calling them by the product names helps, because the names make
 you say which risk the pilot tests and which rung of evidence it can reach.
 
@@ -111,13 +121,17 @@ on the highest rung, in the fewest hours? For a dues tracker for student club tr
 concierge test is the best choice: ask three treasurers to send you their payment export each
 Sunday and send back a "who has paid" list you built by hand. In two weeks you learn whether they
 send it (did), whether they read the list, and whether they would pay for it, with no code at all.
+For Hearth, the riskiest assumption is that office customers who get a reply within an hour order
+again. The first two weeks of the 60-day pilot the Chapter 9 deck asked for can run as a
+concierge desk for the eight Salt Lake stores, which tests that assumption on the did rung before
+anyone writes code.
 
 ![The four smallest tests in rough order of effort, and the highest evidence rung each can reach. A working app shown to friends stays on the said rung for value, however much it cost to build.](../images/ch11/ch04-smallest-test.svg){#fig-smallest-test fig-alt="A chart with three rows for the evidence rungs, Paid at the top, Did in the middle, Said at the bottom, and four columns along an effort axis, in rough order from fewer hours to more hours: smoke test, concierge, Wizard of Oz, presell. The smoke test has a point on Did labeled sign-up joined to a point on Paid labeled pre-order. The concierge has a solid point on Did labeled done by hand and an open point on Paid labeled if you charge, joined by a dashed line. Wizard of Oz has one point on Did labeled looks automated. Presell has one point on Paid labeled deposit. Across the Said row is a red-outlined box with a laptop icon: a working app shown to friends, said-rung evidence for value, however long it took to build." width="100%"}
 
 Building is cheap now, so sometimes the build *is* the cheapest test, especially for usability and
 feasibility. But a working app tested on friends, or on a client sponsor who already likes the
 idea, sits on the said rung for value. Whatever you build, attach a real action to it: a sign-up, a
-return visit, a payment, a branch manager who uses it on Tuesday without being reminded.
+return visit, a payment, a store manager who uses it on Tuesday without being reminded.
 
 *Smoke test and Wizard of Oz framing from Nile Hatch, [Expeditionary Innovation](https://ei.nilehatch.com/); both are established lean-startup techniques he assembles into the method [@hatch_expeditionary].*
 
@@ -156,12 +170,13 @@ and a spreadsheet); and the concierge test ran for two Sundays with treasurers s
 exports each week. Not ready looks like this: two treasurers said it sounded useful, and neither
 has sent you anything.
 
-For the pricing tool, ready looks like this: in the concierge pilot, the branch acted on most of
-the flagged quotes, its margin on those quotes rose over the two weeks, and the branch manager
-asked when the other branches would get it. Not ready looks like this: the sponsor loves the demo,
-and nobody at the branch opened the morning email.
+For Hearth, ready looks like this: in the concierge pilot, every request got a reply within an
+hour, the eight stores baked from the emailed list without being reminded, several office managers
+ordered again, and the operations lead asked when the other twelve stores would get it. Not ready
+looks like this: the owners love the demo, and the store managers kept working from their own
+paper slips.
 
-**Committing too early is the more common mistake.** Four patterns show up again and again:
+**Committing too early is a common mistake.** Four patterns recur:
 
 - **Solution love.** You are attached to a specific solution before you have confirmed the
   problem. "We should build an AI tool for this" is a solution looking for a problem.
@@ -187,14 +202,10 @@ experience well enough that their response tells you something. A broken prototy
 reactions that tell you nothing.
 
 The consulting equivalent is a **pilot scope**: the smallest version of the recommendation that one
-branch or one team can actually use, defined well enough that the result tells the client whether
+store or one team can actually use, defined well enough that the result tells the client whether
 to roll it out.
 
 ![An MVP is a thin slice through every level of the product: functional, reliable, usable, and delightful. A first version that is only functional fails the test the minimum awesome product (next section) sets. Image source: *The Lean Product Playbook* by Dan Olsen [@olsen2015lean].](../images/ch11/mvp.png){fig-alt="Two pyramids, each with four levels from bottom to top: Functional, Reliable, Usable, Delightful. The left pyramid, labeled Not this, has only a horizontal strip along the bottom of the Functional level shaded. The right pyramid, labeled This, has a narrow vertical slice shaded along its left edge, running through all four levels. Copyright Dan Olsen."}
-
-The build-measure-learn loop behind the MVP comes from the same book [@ries2011lean]. AI has changed
-its balance. Building is cheap now, so measuring and learning (deciding what to build and checking
-that it worked) take most of the effort.
 
 ## Minimum viable, or minimum awesome?
 
@@ -205,10 +216,10 @@ action, but good enough at that one thing that people are delighted by it [@furr
 awesome-at-one-thing product gives you honest signal. People either want it or they do not, which
 is what you are trying to learn.
 
-So cut the scope to the minimum, then make what remains excellent. For the pricing tool, that means
-one screen that shows a quote, its margin against target, and a suggested price, loaded with the
-branch's real quotes and fast enough to use while a customer is on the phone. It does not mean a
-dashboard with twelve charts, half of them empty.
+So cut the scope to the minimum, then make what remains excellent. For Hearth's order tool, that
+means one screen where the desk can enter and confirm an order in under a minute while the customer
+is on the phone, and one list per store of tomorrow's orders. A dashboard with twelve charts, half of
+them empty, is the opposite.
 
 ## Scoping: deciding what to cut {#scoping-what-to-cut}
 
@@ -225,30 +236,31 @@ optional for the first version.
 
 | Product | First version | Left out of the first version |
 |---|---|---|
-| Dropbox (from Ries) | A demo video of file sync, before the product was public | The public product itself |
-| Dues tracker (illustrative) | Upload a payment export and see who has paid | Reminders, multiple clubs, payment collection |
-| Pricing tool (illustrative) | One quote at a time: margin against target and a suggested price | Approval workflows, reporting, links to the order system |
-| Shift-swap app (illustrative) | Post a shift and have a qualified coworker claim it | Chat, manager analytics, calendar sync |
+| Dues tracker | Upload a payment export and see who has paid | Reminders, multiple clubs, payment collection |
+| Hearth's order tool | Enter and confirm an order; build each store's list for tomorrow | Online payment, customer accounts, delivery routes, links to the stores' registers |
+| ShiftSwap | Post a shift and have a qualified coworker claim it | Chat, manager analytics, calendar sync |
 
 **Feature thinking versus product thinking.** Feature thinking starts from a list: "We need user
 profiles, notifications, settings, an admin panel, analytics." Product thinking starts from the
-outcome: "Branch managers need to know, before they send a quote, whether it is below target
-margin. What is the least we can build that lets them?" Start from the outcome, and add a feature
+outcome: "Each store needs to know by 5 p.m. exactly which trays to bake tomorrow, and each
+customer needs a confirmation within an hour. What is the least we can build that does that?" Start from the outcome, and add a feature
 only when the outcome needs it.
 
 **Write down what is out.** A consulting statement of work has a section for what the engagement
 will not do, for a reason: it is the defense against scope creep, the slow growth of the work past
 what was agreed. A product brief needs the same list, and so does the brief you give a coding
-agent. An agent asked for "a pricing tool" fills every blank with a guess drawn from the average
-pricing tool it has seen, which usually means a login page, a settings screen, and a dashboard
+agent. An agent asked for "a catering order app" fills every blank with a guess drawn from the
+average ordering app it has seen, which usually means a login page, a settings screen, and a dashboard
 nobody asked for. An explicit "out" list stops it.
 
 ```text
-Build the first version of the quote-check screen described in docs/brief.md.
-In scope: one page that takes a quote (part number, quantity, price), looks up
-the target margin from data/targets.csv, and shows the margin and a suggested price.
-Out of scope for this version: sign-in, saving quotes, approvals, charts, and any
-connection to the order system. Use the sample quotes in data/sample-quotes.csv.
+Build the first version of the order desk described in docs/spec.md.
+In scope: one page where the desk enters an order (customer, store, date,
+items, quantities) and marks it confirmed, and one page that shows a chosen
+store's confirmed orders for tomorrow. Out of scope for this version: sign-in,
+online payment, customer accounts, delivery routes, sending email, and any
+connection to the stores' registers. Use the sample orders in
+data/sample-orders.csv.
 When you finish, list anything you were tempted to add and did not.
 ```
 
@@ -259,7 +271,8 @@ each one instead of discovering it in the code.
 
 You will usually have more ideas than time. After the one core action, these three methods help you
 rank the rest. In consulting the same job is prioritizing the issues or the workstreams by impact
-and feasibility; on a product team it is prioritizing the backlog.
+and feasibility (Chapter 5, Structure the problem); on a product team it is prioritizing the
+backlog.
 
 ### ICE
 
@@ -273,17 +286,17 @@ Score each candidate feature from 1 to 10 on three factors:
 
 **ICE score = Impact × Confidence ÷ Effort.** Higher scores go first.
 
-A worked example for the pricing tool, with illustrative scores:
+A worked example for Hearth's order tool, with illustrative scores:
 
 | Candidate | Impact | Confidence | Effort | ICE |
 |---|---|---|---|---|
-| Show the customer's last three prices | 7 | 8 | 2 | 28 |
-| Approval step for quotes below a floor | 8 | 5 | 5 | 8 |
-| Margin trend chart by branch | 4 | 6 | 4 | 6 |
+| Copy a returning customer's last order | 7 | 8 | 2 | 28 |
+| Online payment when the order is placed | 8 | 5 | 5 | 8 |
+| Weekly chart of orders by store | 4 | 6 | 4 | 6 |
 
 The scores are judgments, so the ranking is only as good as the reasons behind them. Write one
-sentence of evidence for each confidence score. "Three of five branch managers asked for the last
-price in the pilot" supports an 8; "seems useful" supports a 3.
+sentence of evidence for each confidence score. "In the pilot, the desk was asked to repeat last
+week's order on most calls from offices" supports an 8; "seems useful" supports a 3.
 
 ### MoSCoW
 
@@ -306,8 +319,8 @@ Give yourself, or better, a few target users, $100 to spend across the candidate
 it must be spent, and it cannot be spread evenly. The features that attract real money are the
 first version; the ones that get a few dollars are not. It works because it forces trade-offs that
 a flat list lets you avoid: you feel the cost of each feature you fund. Run it with users and watch
-where they put the money. In an engagement, run it with the people who will use the tool, not only
-with the sponsor.
+where they put the money. In an engagement, run it with the people who will use the tool (for
+Hearth, the desk staff and the store managers) as well as with the owners.
 
 *The $100 test is from Nile Hatch, [Expeditionary Innovation](https://ei.nilehatch.com/) [@hatch_expeditionary].*
 
@@ -319,7 +332,7 @@ they need to be. Four choices matter most for a prototype you plan to test:
 
 1. **Build the one core action end to end.** A user should be able to start, do the thing, and see
    the result, with no dead ends on the path the test tasks use.
-2. **Use realistic data.** A pricing tool with "Part A, $10" teaches nobody anything. Load a sample
+2. **Use realistic data.** An order tool with "Item A, $10" teaches nobody anything. Load a sample
    that looks like the real data, and, for client data, check what the engagement letter and the
    client's rules allow before any of it touches an AI tool (Chapter 12, How software works,
    covers why).
@@ -350,9 +363,9 @@ This is the **curse of knowledge**: once you know something, it is very hard to 
 it [@heath2007stick]. The only way around it is to watch people who do not know.
 
 Consultants have the same problem with their analysis. After six weeks in the client's data, the
-team knows what "contribution margin by SKU family" means and why the chart is sorted that way. The
-branch manager does not, and a tool built around the team's vocabulary will confuse the people it
-was built for.
+team knows what "confirmed," "changed late," and "desk order" mean in the tool. A store manager
+opening the list at 5 a.m. does not, and a tool built around the team's vocabulary will confuse the
+people it was built for.
 
 The curse also applies to the agent that built your app. It knows what each element was meant to
 do, so asking it "is this usable?" gets you the builder's view. It can review your screens against
@@ -367,11 +380,6 @@ signifier is usually missing. Steve Krug gives the standard to test against: eac
 to stop and figure out the interface is friction you can remove [@krug2014think]. AI makes this
 check more important. An agent will generate a screen that looks polished in seconds, and a
 polished screen can still make people stop and think.
-
-Garry Tan, president and CEO of Y Combinator, tells founders to watch at least ten people use their
-software, sitting next to them and saying nothing
-([Tan 2024](https://twitter.com/garrytan/status/1849137742200135761)). His ten fit the five-user
-rule below: ten sessions run best as two rounds of five, with a fix between them.
 
 **What usability testing reveals:**
 
@@ -405,11 +413,11 @@ argument:
 ![New findings fall off fast: five users find about 85 percent of the problems, and the next ten mostly repeat them. Fifteen sessions find more as three rounds of five with a fix between. Curve after Nielsen and Landauer's model [@nielsen1993mathematical].](../images/ch11/ch06-five-users.svg){#fig-five-users fig-alt="A line chart of the share of usability problems found against users tested, from 0 to 15. The curve rises steeply, reaches about 85 percent at five users, which is highlighted, and flattens toward 100 percent; the region from 6 to 15 users is shaded and labeled Users 6 to 15 mostly repeat what you have seen. Below, three boxes of five user icons labeled Round 1, Round 2, and Round 3 are joined by arrows labeled Fix." width="100%"}
 
 The rule assumes your testers are the same kind of user. If you have two very different groups,
-test three or four from each. In a consulting engagement this matters often: the people who will
-use a pricing tool (branch managers, inside sales staff) and the people who will review its output
-(regional directors, finance) are different groups with different tasks.
+test three or four from each. In a consulting engagement this matters often. Hearth's order tool
+has two groups of users with different tasks: the desk staff who enter orders, and the store
+managers who bake from the list. The owners, who will review its weekly numbers, are a third.
 
-**Test with users, not only with the sponsor.** The client executive who hired you is rarely the
+**Test with users as well as the sponsor.** The client executive who hired you is rarely the
 person who will use the tool each day. The sponsor's reaction tells you whether the recommendation
 will be approved. The users' behavior tells you whether it will work. You need both, and only the
 second is a usability test.
@@ -419,9 +427,9 @@ second is a usability test.
 **Before the session:**
 
 1. **Define your goals.** What questions are you trying to answer?
-2. **Prepare three to five tasks**, written as goals ("Get your Thursday shift covered," "Check
-   whether this quote is safe to send"), never as instructions ("Click Give away," "Open the
-   margin tab").
+2. **Prepare three to five tasks**, written as goals ("Get your Thursday shift covered," "Enter
+   this email's lunch order for forty people"), never as instructions ("Click Give away," "Click
+   New order").
 3. **Recruit the right people.** They should match your target user.
 4. **Set up recording**, screen and audio, with permission.
 5. **Prepare your script**, so every tester hears the same introduction and tasks.
@@ -475,8 +483,8 @@ A consulting team has an extra temptation here: the client's staff are senior, a
 rude. Explain at the start that staying quiet is the method, then stay quiet.
 
 ::: {.callout-tip title="Try it"}
-**Find the mistakes** in this session transcript. The tester is trying to post a shift in a
-shift-swap app.
+**Find the mistakes** in this session transcript. The tester is trying to post a shift in
+ShiftSwap.
 
 > Builder: "Okay, so to post a shift you'd tap Give Away, the green button at the bottom."
 >
@@ -494,17 +502,9 @@ prompt so it gives a goal instead of the answer.
 
 ### What to observe
 
-| Observe | What it tells you |
-|---|---|
-| **Task completion** | Can they do the core thing? |
-| **Time on task** | Is it faster or slower than you expected? |
-| **Errors** | Where do mistakes happen? |
-| **Recovery** | Can they fix their own mistakes? |
-| **What they say** | What frustrates or pleases them |
-| **Where they pause** | Where they are unsure what to do next |
-| **What they try first** | What they expected the interface to offer |
-
-Record what people **did** before what they **said**. A tester who says "this is easy" after three
+Note whether each tester completes the task, how long it takes, where they make mistakes and
+whether they recover, where they pause, and what they try first (which shows what they expected
+the interface to offer). Record what people **did** before what they **said**. A tester who says "this is easy" after three
 wrong taps has told you two things, and the taps are the reliable one. Watch closely at the states
 Chapter 10 calls off the happy path: the first empty screen, the wait while something loads, and
 any error.
@@ -520,8 +520,8 @@ from observations, to themes, to the one or two changes that matter.
 1. **Write each observation on its own note**, physical or digital: one behavior, one quote, or one
    error per note.
 2. **Group similar observations together.**
-3. **Name each group.** The names are your themes ("Testers did not know which price was the
-   suggestion").
+3. **Name each group.** The names are your themes ("Store managers did not notice which orders
+   had changed late").
 4. **Rank the groups** by how many testers hit each one and how severe it was.
 
 A coding agent is useful here once the observing is done. Paste in your notes and ask it to group
@@ -542,13 +542,12 @@ that lasted two seconds from one that ended the task.
 
 | Severity | Description | Example |
 |---|---|---|
-| **Critical** | Users cannot complete the core task | Cannot sign up; cannot find where to enter the quote |
+| **Critical** | Users cannot complete the core task | Cannot sign up; cannot find where to enter a new order |
 | **Major** | The task is hard but possible | Takes five minutes to find the main feature |
 | **Minor** | Annoying but does not block | The date field rejects "10/14" the first time; the user retypes it and continues |
 | **Cosmetic** | Polish | An icon looks dated |
 
-Severity depends on what a problem does to the task, not on what kind of problem it is. A
-confusing label on the core action ("Submit" where the user expected "Post shift") can be critical
+Severity is set by what a problem does to the task. A confusing label on the core action ("Submit" where the user expected "Post shift") can be critical
 if testers stop there. Words are part of the interface (Chapter 10).
 
 **Fix critical and major problems first.** Minor problems can wait for a later round.
@@ -590,11 +589,11 @@ The method depends on repeating this loop:
 4. Check that the problem is gone and that the fix did not create a new one.
 
 ```text
-In round 1, 4 of 5 testers did not notice the suggested price. They read the
-"Target margin" number and stopped. On the quote-check screen, make the suggested
-price the largest number on the page and put it first, labeled "Suggested price".
-Keep the margin below it. Change nothing else. Then show me the screen at
-phone width and desktop width.
+In round 1, 4 of 5 desk testers saved an order with no store chosen. The
+store field sits below the item list, and they never scrolled to it. On the
+new-order page, move the store field to the top, make it required, and show
+"Choose a store" next to it if Save is pressed without one. Change nothing
+else. Then show me the page at phone width and desktop width.
 ```
 
 ### Build, measure, learn
@@ -602,10 +601,11 @@ phone width and desktop width.
 ![One round of usability testing is one turn of the Build-Measure-Learn loop. What passes between the steps is the changed screen, the notes from five sessions, and the one or two problems the notes say to fix next. Loop after Eric Ries [@ries2011lean].](../images/ch11/ch06-build-measure-learn.svg){#fig-build-measure-learn fig-alt="Three boxes from left to right. Build, with a hammer icon: you and your agent make a small fix. An arrow labeled changed screen leads to Measure, highlighted, with an eye icon: five new users try the same tasks. An arrow labeled notes from 5 sessions leads to Learn, with a numbered-list icon: you group the notes and rank problems by frequency and severity. A return arrow from Learn back to Build is labeled top 1 or 2 problems to fix." width="100%"}
 
 Eric Ries's **build-measure-learn** loop [@ries2011lean] describes each turn: build a small, testable
-change; measure by watching users with it; learn by deciding what to do next. The common mistake is
-building too much before measuring. Smaller changes let you learn sooner, and with a coding agent
+change; measure by watching users with it; learn by deciding what to do next. Building is cheap
+now, so measuring and learning take most of the effort. A common mistake is building too much
+before measuring. Smaller changes let you learn sooner, and with a coding agent
 a small change can go from note to deployed link in under an hour, so the limit on how fast you
-learn is usually how quickly you can find the next five testers.
+learn is often how quickly you can find the next five testers.
 
 ### Pivot or persevere
 
@@ -628,8 +628,11 @@ improve how well it works.
 - users ask when they can have it.
 
 For a consulting team, a pivot means going back to the steering committee with a changed
-recommendation. That conversation is easier when the committee has seen the testing all along, and
-Chapter 13 covers how to prepare it.
+recommendation. If Hearth's store managers keep baking from their paper slips after two rounds of
+fixes, the next question is whether the stores need a change in their own routine, such as a
+manager who checks the list at close, before any more changes to the screen. That
+conversation is easier when the owners have seen the testing all along, and Chapter 13, Get it
+used, covers how to prepare it.
 
 ### Testing at larger scale
 
@@ -640,9 +643,7 @@ question:
 |---|---|
 | **Usability testing** | Why people struggle; about five per round, repeated |
 | **A/B testing** (half the users see version A, half see version B, and you compare a number such as sign-ups) | Which of two versions moves a metric |
-| **Surveys** | Broad sentiment across many users |
 | **Analytics** (counts of what users do, recorded automatically) | Patterns of behavior across all users |
-| **Session replay** (a recording of one user's clicks and scrolling) | One specific problem, seen in detail |
 | **In-app feedback button** | Bugs and confusion, reported when they happen |
 | **Agent walk-through** | Steps where the app does something a user would not expect, checked before each round with people |
 
@@ -702,8 +703,8 @@ and what a real pilot would need to confirm.
 
 ## Practice
 
-1. **Consulting: design the pilot.** A regional chain of bakeries has hired your team because
-   too much bread is thrown out at closing. Your recommendation is a daily ordering tool that
+1. **Consulting: design the pilot.** Hearth Bakery's owners ask your team a second question: too
+   much bread is thrown out at closing. Your recommendation is a daily ordering tool that
    suggests how much of each item each store should bake, based on past sales. Name the riskiest
    assumption. Design a concierge version and a Wizard of Oz version of the tool, and for each say
    what you would count, which rung of evidence it reaches, and how many hours it would take. Pick
@@ -737,7 +738,7 @@ and what a real pilot would need to confirm.
 
 5. **Spot the false signal.** For each, say what it tells you and what it does not: (a) the client
    sponsor says the prototype "looks exactly like what we need"; (b) 40 people join a waitlist from
-   a landing page; (c) a tester completes every task but says "I'd never use this"; (d) one branch
+   a landing page; (c) a tester completes every task but says "I'd never use this"; (d) one store
    manager in a pilot asks for a chart that none of the others mentioned.
 
 ## Key ideas
@@ -754,6 +755,6 @@ and what a real pilot would need to confirm.
   client, the team, and the agent.
 - Rank the rest with ICE, MoSCoW, or the $100 test, and write the evidence behind each score.
 - Test with about five real users per round, with tasks written as goals, and watch what they do.
-  Test with the people who will use the tool, not only the sponsor.
+  Test with the people who will use the tool as well as the sponsor.
 - Synthesize by grouping observations, ranking them by frequency and severity, fixing the top one
   or two, and retesting to confirm the fix worked and broke nothing else.

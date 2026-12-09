@@ -1,10 +1,10 @@
 # Diagnose before you define: discovery
 
-A problem you have not understood is hard to make go away. The most expensive mistake in a
-consulting engagement or a product cycle is careful work on the wrong problem: a precise answer to
-a question the client did not need answered, or a well-built app for a pain nobody has. Building
-is cheap now, which makes it easy to build the wrong thing quickly. What a wrong problem costs is
-the weeks spent on it and the trust you lose when you show the result.
+This chapter helps you avoid the most expensive mistake in a consulting engagement or a product
+cycle: careful work on the wrong problem. That looks like a precise answer to a question the client
+did not need answered, or a well-built app for a pain nobody has. A problem you have not understood
+is hard to make go away, and the cost of a wrong one is the weeks spent on it and the trust you
+lose when you show the result.
 
 This chapter covers the work that comes before the answer. Consultants call it diagnosing the
 current state and defining the problem, steps 0 and 1 of the seven-step process. Product managers
@@ -20,12 +20,14 @@ Two examples run through the chapter. Both are invented for teaching, and their 
 illustrative.
 
 ::: {.callout-note title="The two examples in this chapter"}
-**A consulting engagement.** A regional bakery chain with 14 stores hires your team. Same-store
-sales have fallen for six straight quarters, and the CEO's first words are "we need a loyalty app."
+**A consulting engagement.** Hearth Bakery, the 20-store regional chain from Chapter 3, hires your
+team. Same-store sales have fallen for six straight quarters, and the CEO's first words are "we
+need a loyalty app."
 
-**A product team.** A student club collects membership dues. Members pay the treasurer on Venmo,
-and every Sunday the treasurer matches those payments, one by one, against a sign-up sheet to see
-who still owes. A student builder thinks one page that shows who has paid would save that Sunday.
+**A product team.** A student builder is considering a **dues tracker** for a student club. Members
+pay the treasurer on Venmo, and every Sunday the treasurer matches those payments, one by one,
+against a sign-up sheet to see who still owes; the builder thinks one page that shows who has paid
+would save that Sunday.
 :::
 
 Notice that both examples arrive with a solution already attached: a loyalty app, a dues page. That
@@ -50,14 +52,14 @@ Diagnosis has four moves:
 4. **Separate symptoms from causes.** Falling sales is a symptom. A long Sunday for the treasurer
    is a symptom. A cause is something that, if it changed, would make the symptom go away.
 
-The bakery CEO's request shows why the order matters. "We need a loyalty app" presumes the cause:
+The Hearth CEO's request shows why the order matters. "We need a loyalty app" presumes the cause:
 that customers are leaving because nothing rewards them for coming back. That may be true. It may
 also be that the morning line got longer, or a competitor opened, or prices rose faster than the
 neighborhood's income. Each cause calls for a different answer, and only one of them calls for a
 loyalty app. If you build the app and the cause was the line, the problem stays, and you have done
 the work without doing the job.
 
-A first pass at the bakery's data might show this (illustrative):
+A first pass at Hearth's data might show this (illustrative):
 
 | Fact | Where it came from |
 |---|---|
@@ -104,12 +106,9 @@ It helps to see where a belief can sit (@fig-truth-seeking).
 | **Undiscovered need** | True, and nobody has evidence yet. The largest opportunities and the largest risks are both here. |
 
 A correct assumption and a wrong assumption have the same evidence behind them, so from the inside
-they feel the same. Only a test tells you which one you hold.
-
-Two failures account for much of the wasted work in both fields. The first is acting from false
-confidence: shipping the product or the recommendation you were sure of and never checked. The
-second is leaving a truth available but unseen: the answer was one interview or one cut of the data
-away, and you worked from a guess instead.
+they feel the same. Much wasted work in both fields comes from two regions: acting from false
+confidence, and leaving a truth available but unseen when it was one interview or one cut of the
+data away.
 
 ### Six ways of knowing, each with a flaw
 
@@ -125,15 +124,12 @@ You gather evidence in six ways, and each can mislead you.
 | **Epiphany** | The idea in the shower | Feels convincing because it has not been tested |
 
 Because each fails in its own way, you **triangulate**: treat a belief as established only when
-independent sources agree. For the bakery, that might be the store managers' account of the
-morning, the point-of-sale timestamps, and your own hour standing in line at 7:30. The common
-mistake is trusting one source, usually your own logic or one enthusiastic executive, and promoting
-it straight to certainty.
-
-How much evidence is enough depends on the stakes. A throwaway prototype needs very little. A
-recommendation the client will spend a year carrying out, or a semester spent building one product,
-needs much more. Hold beliefs as probabilities ("I'm about 60 percent sure the line is the cause")
-and let each piece of evidence move the number [@duke2018bets].
+independent sources agree. For Hearth, that might be the store managers' account of the morning,
+the point-of-sale timestamps, and your own hour standing in line at 7:30. How much evidence is
+enough depends on the stakes: a throwaway prototype needs very little, and a recommendation the
+client will spend a year carrying out needs much more. Hold beliefs as probabilities ("I'm about 60
+percent sure the line is the cause") and let each piece of evidence move the number
+[@duke2018bets].
 
 ::: {.callout-note title="What makes evidence good"}
 Good evidence would look different if you were wrong. "Walk me through last Tuesday morning" is
@@ -153,7 +149,7 @@ The five whys comes from Toyota's production system, where Taiichi Ohno taught e
 would not happen again [@ohno1988toyota]. The number five is a habit; some chains need three and some need seven. Stop when you reach a cause
 that someone could change and that, if changed, would make the symptom go away.
 
-The bakery:
+Hearth:
 
 1. **Why are same-store sales down?** Because morning transactions fell.
 2. **Why did morning transactions fall?** Because some customers leave the line before ordering.
@@ -175,18 +171,16 @@ The dues tracker:
 4. **Why not?** Because members pay from a roommate's account, or write an emoji or nothing.
 5. **Why?** Because nobody ever told members what to write.
 
-Here the five whys finds something useful for a builder to know: part of the problem might go away
-with one line in the club's welcome email ("put your name and 'Fall dues' in the Venmo note"). A
-builder consultant's job is to make the problem go away, and sometimes the right answer is to build
-less or nothing. Whether a rule fixes enough of the Sunday to matter is now a question you can test.
-
-Three cautions keep the method honest:
+Here the five whys finds that part of the problem might go away with one line in the club's
+welcome email ("put your name and 'Fall dues' in the Venmo note"). Sometimes the right answer is to
+build less or nothing, and whether a rule fixes enough of the Sunday is now a question you can
+test. Three cautions keep the method honest:
 
 - **Check each answer against evidence.** A chain of plausible guesses is still guesses. Mark which
   links rest on data and which on someone's account.
 - **Follow more than one branch.** A symptom can have several causes. Write at least two other
   explanations at each level (a competitor, a price increase) and keep them until the evidence
-  rules them out. Chapter 5 turns these branches into an issue tree.
+  rules them out. Chapter 5, Structure the problem, turns these branches into an issue tree.
 - **Stop at a cause someone can act on.** "Customers are busy in the morning" is true and does not
   help. "The menu change slowed each order" points to a decision.
 
@@ -204,7 +198,7 @@ the morning by commuters, and the job was to make a long, boring drive more inte
 full until lunch. The milkshake's competition was bananas, bagels, and donuts. The fixes followed
 from the job: make it thicker so it lasts the drive, and make it faster to buy.
 
-The bakery's morning customer is hiring something too. If the job is "get breakfast on the way to
+Hearth's morning customer is hiring something too. If the job is "get breakfast on the way to
 work without being late," a slow line fails the job, however good the pastry. That explains the
 five whys result from the customer's side.
 
@@ -227,12 +221,10 @@ Write it as progress the person would recognize if your product never existed.
 
 ### The client's job
 
-In consulting, two jobs are in play. The client's customers have jobs, like the commuter above. The
-client has a job too: the progress the executive who hired you is trying to make. The bakery CEO's
-job might be "when the board asks why sales are down, I want a credible plan, so I can keep their
-confidence." The loyalty app was one way the CEO pictured getting there. Understanding the client's
-job tells you what a useful answer must do for them, which is part of the problem definition at the
-end of this chapter.
+In consulting, two jobs are in play. The client's customers have jobs, like the commuter above,
+and the executive who hired you has one too. Hearth's CEO's job might be "when the board asks why
+sales are down, I want a credible plan, so I can keep their confidence." The loyalty app was one way
+the CEO pictured getting there. The client's job tells you what a useful answer must do for them.
 
 ### Three kinds of job
 
@@ -242,9 +234,8 @@ end of this chapter.
 | **Emotional** | How they want to feel | Not dread Sunday afternoon |
 | **Social** | How they want to be seen | Seen by the club as reliable with its money |
 
-Products and recommendations often address only the functional job. The emotional and social jobs
-often decide whether someone acts. A treasurer who fears being seen as careless with the club's
-money has a stronger reason to change than one who only wants to save an hour.
+Products and recommendations often address only the functional job, while the emotional and
+social jobs often decide whether someone acts.
 
 ### Map the whole job
 
@@ -254,9 +245,8 @@ and feels at each step, shows where the pain is greatest, which is often not whe
 
 ![A journey map for the club treasurer. The treasurer's mood drops below neutral while matching and chasing payments, and the opportunities sit under those two dips. Invented for teaching.](../images/ch04/journey-map.svg){#fig-journey-map fig-alt="A customer journey map for a student club treasurer collecting dues. Four phases run left to right: collect dues, match payments, chase who owes, and report totals. Doing row: receives Venmo payments, some with no name; checks each payment against the sign-up sheet; texts members the sheet shows as unpaid; sends the paid total to the club president. Thinking row: dues are coming in; whose 20 dollars is this; what if she already paid; done until next Sunday. Feeling row: a line traces the treasurer's mood, calm above neutral while collecting, dropping below neutral to frustrated while matching and lowest, anxious, while chasing, then back above neutral, relieved, after reporting. Opportunity row: opportunities appear only under the two dips: match payments to members automatically, and show who has paid before anyone is texted." width="100%"}
 
-The map shows something the five whys did not: the lowest point is chasing, the moment the
-treasurer texts a member who may already have paid. That is a social and emotional pain on top of
-the functional one.
+The map shows something the five whys did not: the lowest point is chasing, when the treasurer
+texts a member who may already have paid, a social and emotional pain on top of the functional one.
 
 ## The five kinds of pain
 
@@ -271,10 +261,10 @@ what to listen for [@hatch_expeditionary].
 | **Emotional** | Stress, anxiety, embarrassment, frustration |
 | **Social** | Status, belonging, how others see them |
 
-One problem often hurts in several ways. The bakery's slow morning line is functional for the
-customer (time), financial for the bakery (lost sales), and, for a store manager whose numbers are
-reviewed each week, emotional and social. When you interview, listen for all five. People usually
-mention the functional pain first. The pains that move them to act are often emotional or social.
+One problem often hurts in several ways. Hearth's slow morning line is functional for the
+customer (time), financial for Hearth (lost sales), and emotional and social for a store manager
+whose numbers are reviewed each week. People usually mention the functional pain first; the pains
+that move them to act are often emotional or social.
 
 ## Your main competitor is the current habit
 
@@ -282,18 +272,17 @@ mention the functional pain first. The pains that move them to act are often emo
 somehow. That way is already paid for, already learned, and already shared with the people around
 them. Your answer has to beat it by more than the cost of switching.
 
-The milkshake's rival was a banana. The dues tracker's rival is a Venmo feed and a spreadsheet. The
-bakery's recommendation competes with the way the stores run today, which every manager knows and
-nobody has to be trained on. Consultants call the current way the **as-is** or **status quo**, and
-"do nothing" is always one of the client's options. Product managers call it the current habit or
-the existing alternative.
+The milkshake's rival was a banana. The dues tracker's rival is a Venmo feed and a spreadsheet.
+Hearth's recommendation competes with the way the stores run today, which the managers already know.
+Consultants call the current way the **as-is** or **status quo**, and "do nothing" is one of the
+client's options. Product managers call it the current habit or the existing alternative.
 
-Bob Moesta, who worked with Christensen on the milkshake study, describes every switch as a contest
-of four forces [@moesta2020demand] (@fig-forces).
+Bob Moesta, who worked with Christensen on the milkshake study, describes a switch as a contest of
+four forces [@moesta2020demand] (@fig-forces).
 
 ![Four forces act on every switch. Push and pull move a person toward the new way; anxiety and habit hold them where they are. Forces of progress from Bob Moesta.](../images/ch04/forces-of-progress.svg){#fig-forces fig-alt="On the left, a panel labeled Current habit, how they do it today. On the right, a panel labeled Your product, the new way. Two blue arrows point right, toward switching: Push, frustration with how it works today, and Pull, what the new way promises. Two gray arrows point left, against switching: Anxiety, worry the new way will not work for them, and Habit, comfort of what they already know. A line at the bottom reads: they switch only when push plus pull is greater than anxiety plus habit." width="100%"}
 
-| Force | Direction | Dues tracker | Bakery recommendation |
+| Force | Direction | Dues tracker | Hearth recommendation |
 |---|---|---|---|
 | **Push** of the current situation | Toward switching | Sunday afternoons lost to matching | Morning sales falling for six quarters |
 | **Pull** of the new way | Toward switching | One page that shows who has paid | Shorter lines, sales back |
@@ -301,11 +290,9 @@ of four forces [@moesta2020demand] (@fig-forces).
 | **Habit** of the present | Against switching | Everyone already pays on Venmo | Managers know the current prep routine |
 
 People switch only when push plus pull outweighs anxiety plus habit. Many first products and first
-recommendations are all pull: the builder pictures the new thing and forgets how hard the old way is
-to leave. The costs of switching are real: learning something new, moving data, getting other people
-to change too, and the risk that the new way fails at a bad moment.
-
-This changes what you ask. "What do you do today?" is as important a question as "What is hard?"
+recommendations are all pull: the builder pictures the new thing and forgets the costs of leaving
+the old way (learning something new, moving data, getting other people to change too). This changes
+what you ask. "What do you do today?" is as important a question as "What is hard?"
 And when the honest answer to "what do you do today" is "nothing, and it's fine," the problem may not
 hurt enough to beat any habit.
 
@@ -314,15 +301,13 @@ hurt enough to beat any habit.
 **The idea:** ask people about their life and what they actually did, and avoid asking what they
 think of your idea.
 
-Most discovery evidence comes from conversations. In product work they are user interviews or
-problem interviews. In consulting they are client interviews (the people inside the client who live
-the problem) and expert interviews (people outside who know the industry). The same rules apply to
-all of them, because the same thing goes wrong: people tell you what they think you want to hear.
-
-Rob Fitzpatrick named the problem in *The Mom Test* [@fitzpatrick2013mom]. If you tell your mother
-about your business idea, she will say it is great. She loves you and does not want to hurt your
-feelings, and her answer tells you nothing. The fix is to ask questions that even your mother could
-not answer falsely, because they are about what happened.
+Most discovery evidence comes from conversations: user or problem interviews in product work,
+client interviews (people inside the client who live the problem) and expert interviews (people
+outside who know the industry) in consulting. The same rules apply to all of them, because the same
+thing goes wrong: people tell you what they think you want to hear. Rob Fitzpatrick named the
+problem in *The Mom Test* [@fitzpatrick2013mom]. If you tell your mother about your idea, she will
+say it is great, and her answer tells you nothing. The fix is to ask questions even your mother
+could not answer falsely, because they are about what happened.
 
 ### Three rules
 
@@ -339,9 +324,9 @@ not answer falsely, because they are about what happened.
 | "How much would you pay for this?" | They will guess to be polite | "What do you spend on this now, in money or time?" |
 | "Is the menu too complicated?" | Suggests the answer you expect | "Which orders take longest? Show me one." |
 
-The fourth row matters for consultants. Once you have a hypothesis, it is easy to ask questions that
-confirm it. A store manager who hears "is the menu too complicated?" may agree to be agreeable.
-Ask about events, and let the hypothesis survive or fail on what they describe.
+The fourth row matters for consultants. Once you have a hypothesis, it is easy to ask questions
+that confirm it, and a store manager may agree to be agreeable. Ask about events, and let the
+hypothesis survive or fail on what they describe.
 
 ### The most useful question
 
@@ -353,14 +338,12 @@ problem is probably not frequent or painful enough to matter.
 
 ### Running the interview
 
-Before: write down what you believe (your hypotheses), prepare five to seven open questions about
-past behavior, and choose people who live the problem. For a client engagement, that means people
-who do the work, as well as the executives who describe it. A store's opening shift will tell you
-things the regional vice president cannot.
-
-During: talk less than a fifth of the time. Ask "tell me more about that" and "what happened next?"
-Ask to see the thing they describe: the spreadsheet, the order screen, the shift schedule. Notice
-emotion, because strong feelings point to strong needs. Take notes, or record with permission.
+Before: write down your hypotheses, prepare five to seven open questions about past behavior, and
+choose people who live the problem. In a client engagement that means the people who do the work as
+well as the executives who describe it: a store's opening shift will tell you things the regional
+vice president cannot. During: talk less than a fifth of the time, ask "what happened next?", ask to
+see the spreadsheet or the order screen they describe, notice emotion, and take notes (or record
+with permission).
 
 A short script:
 
@@ -380,13 +363,11 @@ this?" An introduction is a commitment, which leads to the next section.
 
 ### Signs you are onto something, and signs you are not
 
-You are onto something when people get animated describing the problem, when they have already
-tried to fix it, when they have spent money on partial fixes, and when they take an action that
-costs them something (they send you their real spreadsheet, book a second conversation, or introduce
-you to someone with the same problem). You should reconsider when they cannot remember the last
-time it happened, shrug and say it is not a big deal, have never tried to fix it, and would not pay
-anything to make it go away. To **pivot** is to change direction: drop the problem, or keep the
-person and look for a different problem they have.
+You are onto something when people get animated describing the problem, have already tried or
+paid to fix it, and take an action that costs them something (they send you their real spreadsheet
+or introduce you to someone with the same problem). Reconsider when they cannot remember the last
+time it happened, shrug, have never tried to fix it, and would not pay to make it go away. Then
+**pivot**: drop the problem, or keep the person and look for a different problem they have.
 
 ## The evidence ladder: said, did, paid
 
@@ -414,8 +395,8 @@ Three rules follow:
    rewards" when the only source is the CEO.
 
 The ladder applies to executives as much as to users. A client leader's account of the business is
-said-rung evidence about the business, however senior the leader. It is often right and still needs
-checking against what the data shows people did.
+said-rung evidence, however senior the leader, and still needs checking against what the data shows
+people did.
 
 ## Interview synthesis
 
@@ -423,10 +404,8 @@ checking against what the data shows people did.
 separates what you know from what you suspect.
 
 There is no fixed number of interviews. The practical rule is to **stop when new interviews stop
-surprising you** [@hatch_expeditionary]. Early on, each conversation adds something. As you near
-saturation, you hear the same problems, quotes, and workarounds again. When two or three in a row
-tell you nothing new, you have enough to act. If each one still surprises you, keep going; your
-sample may be too narrow.
+surprising you** [@hatch_expeditionary]: when two or three in a row tell you nothing new, you have
+reached saturation and have enough to act.
 
 A synthesis has five parts:
 
@@ -439,9 +418,9 @@ A synthesis has five parts:
 - **What it means and what is next:** your interpretation, and the open questions that remain.
 
 Consultants write the same thing after a round of client interviews and call it an interview
-readout or a set of emerging findings. The form is the same, and so is the discipline: a finding
-with only said-rung support is labeled as such. Chapter 9, *Synthesis and answer first*, covers how
-findings become a recommendation.
+readout or emerging findings, with the same discipline: a finding with only said-rung support is
+labeled as such. Chapter 9, *Synthesis and answer first*, covers how findings become a
+recommendation.
 
 ::: {.callout-tip title="Synthesis with an agent"}
 An agent can sort a stack of interview notes into themes quickly. Two cautions. It will group by
@@ -458,18 +437,12 @@ answer may not be the person who pays for it.
 
 ### Start narrow
 
-Geoffrey Moore's advice for new products is to win one narrow segment completely before expanding:
-a **beachhead** [@moore1991crossing]. A narrow segment works better early. Its people share the same
-habit, so one product can beat it. They talk to each other, so word spreads. And you can reach all
-of them, so you learn quickly. For a student builder, a beachhead might be the treasurers of clubs
-with 20 to 100 members that collect dues on Venmo.
-
-Say who it is **not** for, too. "Not for clubs that collect by check, not for clubs over 200
-members" is a decision that keeps you from building for everyone and serving no one well.
-
-Consulting engagements narrow in the same way, and the term is **scope**. A recommendation for "the
-bakery" is too broad to test. A recommendation for the morning daypart at the 14 existing stores is
-a problem you can answer. Scope appears again in the problem statement worksheet below.
+Discovery goes faster with a narrow group of people who share the same habit and talk to each other.
+For the dues tracker, that might be the treasurers of clubs with 20 to 100 members that collect
+dues on Venmo, and *not* clubs that collect by check or have over 200 members. (Choosing that first
+segment as a market, the **beachhead**, is covered in Chapter 13, Get it used.) Consulting
+engagements narrow in the same way, and the term is **scope**. A recommendation for "Hearth" is too
+broad to test; one for the morning rush (7 to 9 a.m.) at its 20 stores is a problem you can answer.
 
 ### The user, the payer, and the client
 
@@ -482,24 +455,16 @@ In many products the person who uses it is not the person who pays.
 | A consulting engagement | Store managers and staff, who carry out the recommendation | The CEO, who hired the firm |
 | A pricing tool built for a client | The client's sales reps | The client's head of sales |
 
-Each has a different job and a different habit. The user cares whether it works for them day to day.
-The payer cares whether it is worth the money. If they differ, you need evidence from both. In
-consulting, the client who hires you is usually the payer, and the people who must change what they
-do are often the users. A recommendation the CEO approves and the stores ignore has not made the
-problem go away. Chapter 13, *Get it used*, covers adoption.
+The user cares whether it works day to day; the payer cares whether it is worth the money. If they
+differ, you need evidence from both. A recommendation the CEO approves and the stores ignore has not
+made the problem go away (Chapter 13, *Get it used*, covers adoption).
 
 ### Can you reach them?
 
-A real, frequent, painful problem is still a poor choice if you cannot reach the people who have it.
-Run a quick access test [@hatch_expeditionary]:
-
-1. **Location.** Can you name where these people already gather, online or in person?
-2. **Engagement.** Will they talk to you and try something early?
-3. **Reciprocity.** Do you have something to offer in return for their time?
-
-If you cannot reach a group cheaply now, find a group within it that you can reach, or reconsider the
-problem. In consulting, access is negotiated in the engagement: ask early which people and which data
-you will be allowed to see.
+A real, painful problem is still a poor choice if you cannot reach the people who have it. Ask
+three questions [@hatch_expeditionary]: can you name where they already gather, will they talk to
+you and try something early, and do you have something to offer in return for their time? In
+consulting, access is negotiated: ask early which people and which data you will be allowed to see.
 
 ## Personas
 
@@ -509,8 +474,8 @@ interview evidence. It turns a synthesis into a character the team can keep in m
 
 ![A one-page persona: segment and name, demographics, a quote in her own words, a short story, then goals, technology use, and interests. Adapted from Dan Olsen, *The Lean Product Playbook* [@olsen2015lean]. Photo: Clay Elliot, Unsplash (Unsplash License).](../images/ch04/persona.svg){#fig-persona fig-alt="A one-page persona. A portrait photo of a smiling woman sits beside the segment name, The Busy Mom, and the name Lisa Bennett. Demographics: age 32, female, married, bachelor's degree, teacher, income 55,000 dollars. A pull quote: My children's health is my top priority, but raising two kids is a full-time job, so I need an easy way to stay on top of their prescriptions and medical appointments. A short story: she is an elementary school teacher who lives with her husband Dave and their children Addison, 12, and Caleb, 9; Dave often works late, so Lisa is the primary caregiver; Addison has asthma and must always have her inhaler, and Lisa worries she might forget to refill the prescription. Three columns. Goals: be reminded of children's medical appointments, keep track of children's health information, refill prescriptions easily. Technology use: average, owns an iPhone, uses a desktop PC, uses Facebook to keep up with family and friends. Interests: spending time with family, being involved in her children's extracurricular activities, tennis." width="100%"}
 
-What makes this persona useful is that the quote and the inhaler detail come from a real interview.
-A persona summarizes evidence you already have. A useful persona includes:
+A persona summarizes evidence you already have; this one is useful because its quote and the
+inhaler detail come from a real interview. A useful persona includes:
 
 - **Name and role**, and the segment they represent
 - **Goals**, in their words
@@ -519,16 +484,14 @@ A persona summarizes evidence you already have. A useful persona includes:
 - **The current habit**: what they do today, step by step
 - **Willingness to pay**, from what they already spend, and whether they are also the payer
 
-Consultants use the same tool under other names: customer segments with a profile for each, or a
-stakeholder map that describes each group the recommendation affects. A store-manager profile for the
-bakery ("runs the opening shift, measured weekly on sales and labor cost, has watched regulars leave
+Consultants use the same tool as segment profiles or a stakeholder map. A store-manager profile for
+Hearth ("runs the opening shift, measured weekly on sales and labor cost, has watched regulars leave
 the line") keeps the team from writing a recommendation only the CEO would like.
 
-The easy failure now is asking an agent to write a persona before you have talked to anyone and
-treating it as evidence. A model learned from a great deal of real writing, so the result may sound
-right, and parts of it may be right. You cannot tell which parts fit your people until you talk to
-them, and it tends to lean toward whatever your prompt assumed. Treat a generated persona as a list
-of guesses to test in interviews.
+The easy failure now is asking an agent to write a persona before you have talked to anyone. The
+result may sound right, and parts of it may be right, but you cannot tell which parts fit your
+people until you talk to them, and it tends to lean toward whatever your prompt assumed. Treat a
+generated persona as a list of guesses to test in interviews.
 
 ## Define the problem
 
@@ -536,9 +499,8 @@ of guesses to test in interviews.
 precisely enough that everyone agrees on what you are solving and you will know when it has gone
 away.
 
-Everything above feeds this step. The diagnosis says what is happening and why. The job says what
-progress the person wants. The interviews and the evidence ladder say how sure you are. Now you
-commit it to one statement.
+Everything above feeds this step: the diagnosis says what is happening and why, the job says what
+progress the person wants, and the evidence ladder says how sure you are.
 
 ### A good problem statement
 
@@ -553,23 +515,23 @@ A good problem statement:
 
 | | Weak | Strong |
 |---|---|---|
-| Bakery | "We need a loyalty app." | "Morning (7 to 9 a.m.) transactions at the 14 stores have fallen about 15% over two years while afternoon sales held, and order times rose after the menu change. What should the chain change so morning sales return to their earlier level within 12 months, without raising labor cost as a share of sales?" (illustrative) |
+| Hearth | "We need a loyalty app." | "Morning (7 to 9 a.m.) transactions at Hearth's 20 stores have fallen about 15% over two years while afternoon sales held, and order times rose after the menu change. What should the chain change so morning sales return to their earlier level within 12 months, without raising labor cost as a share of sales?" (illustrative) |
 | Dues tracker | "Treasurers need an app." | "Treasurers of clubs with 20 to 100 members spend two to three hours each week (illustrative) matching Venmo payments to members by hand, and sometimes chase members who already paid. How can they know who owes, with less time and no wrong reminders?" |
 
 Both weak statements are solutions. Neither names who has the problem, how large the gap is, or how
 you would know it had closed.
 
-The strong bakery statement is framed as a question. Consultants often call it the **key question**
+The strong Hearth statement is framed as a question. Consultants often call it the **key question**
 or basic question: a question phrased so that its answer is the recommendation. Product teams
 usually write a problem statement and a job statement. Both do the same work.
 
 ### The problem statement worksheet
 
-McKinsey teams write the frame of an engagement on one page, often called a problem statement
+Consulting teams write the frame of an engagement on one page, often called a problem statement
 worksheet. Charles Conn and Robert McLean, who describe the seven-step process in *Bulletproof
 Problem Solving*, use one as the tool for step 1 [@conn2019bulletproof]. Each field keeps working in
-a later step, so the worksheet acts as a contract for the whole engagement. Product teams write the
-same fields in a one-page brief, and the right column shows the product name for each.
+a later step, so the worksheet acts as a contract for the engagement. Product teams write the same
+fields in a one-page brief.
 
 | Field | What it asks | Product term | Step it feeds |
 |---|---|---|---|
@@ -590,25 +552,23 @@ events [@bcg2016dallas]. The constraints were not stated on the public slides. T
 ask the client for them.
 
 For a product, the same page is the brief you hand a teammate or a coding agent. An agent given only
-"build a dues tracker" fills every blank with a guess, and its guesses come from the average app it
-has seen. A brief with who, the problem, what done looks like, and what is out replaces those
-guesses with your evidence. Chapter 10, *Design*, turns the brief into user stories and a product
-requirements document (PRD).
+"build a dues tracker" fills every blank with a guess drawn from the average app it has seen; a
+brief replaces those guesses with your evidence. Chapter 10, *Design*, turns the brief into user
+stories and a product requirements document (PRD).
 
 ### The frame is a hypothesis too
 
 A problem statement is your best current description of the problem. If later work shows it is
 wrong (the morning drop turns out to come from a road closure, or treasurers turn out not to mind
-Sunday), go back and redefine it. Redefining the problem on evidence is a sign of good judgment, and
-it is what the top anchors of the Judgment axis describe: the team changes direction because of how
-you framed the problem.
+Sunday), redefine it. Redefining the problem on evidence is a sign of good judgment, one of the four
+axes of the diamond in Chapter 1.
 
 ### Agree on it before you go on
 
 Share the problem statement with the person who will act on the answer before you start structuring
 it. For a client, that is the engagement sponsor. For a product, it is the team and whoever decides
 what gets built. A short conversation now ("is this the problem you need solved?") is cheaper than a
-finished answer to a question they did not ask. The bakery CEO may resist at first, because the
+finished answer to a question they did not ask. Hearth's CEO may resist at first, because the
 request was for a loyalty app. Show the morning data. A problem statement backed by did-rung
 evidence is easier to agree to than one backed by your opinion.
 
@@ -617,10 +577,8 @@ evidence is easier to agree to than one backed by your opinion.
 | Term | Meaning |
 |---|---|
 | **Diagnose the current state** (consulting); **discovery** (product) | Finding out what is happening and why before defining the problem |
-| **Symptom** | What you can observe going wrong, such as falling sales |
-| **Root cause** | A cause someone could change that would make the symptom go away |
+| **Symptom / root cause** | What you can observe going wrong / a cause someone could change that would make the symptom go away |
 | **Five whys** | Asking "why" repeatedly, checking each answer against evidence, until you reach a root cause |
-| **Truth-seeking** | Treating beliefs as guesses and replacing them with evidence |
 | **Triangulation** | Treating a belief as established only when independent sources agree |
 | **Jobs to Be Done (JTBD)** | People "hire" a product to make progress in a specific situation |
 | **Job statement** | When I'm [situation], I want to [motivation], so I can [outcome], with no product named |
@@ -633,7 +591,6 @@ evidence is easier to agree to than one backed by your opinion.
 | **Evidence ladder** | Said, did, paid: each rung costs more to fake and counts for more |
 | **Interview synthesis** (product); **interview readout, emerging findings** (consulting) | A short summary of what interviews showed, each finding tagged with its evidence |
 | **Saturation** | The point where new interviews stop telling you anything new |
-| **Beachhead** | A narrow first segment you can win completely and expand from |
 | **Customer, user, payer** (product); **client** (consulting) | Who uses the answer, who pays for it, and who hired you; they may be different people |
 | **Persona** (product); **segment profile, stakeholder profile** (consulting) | A realistic description of a person served, built from evidence |
 | **Problem statement**; **key question, basic question** (consulting) | One statement of the gap to close, specific, measurable, and free of a presumed solution |
@@ -681,19 +638,10 @@ evidence is easier to agree to than one backed by your opinion.
    (One names a product, one has a situation too vague to observe, and one is a solution dressed as
    a job. For the third, write the CEO's job and one job of the CEO's customers.)
 
-4. **The problem statement worksheet (both).** For the bakery, or for a problem from exercise 1 or
+4. **The problem statement worksheet (both).** For Hearth, or for a problem from exercise 1 or
    2, fill in all seven fields of the worksheet. Then check the basic question against the five
    tests for a good problem statement. Exchange worksheets with a classmate and have them name the
    solution your statement quietly presumes, if any.
-
-5. **Define the gap to a hireable you.** Treat your own job search as an engagement. Diagnose the
-   current state: what do the firms or product teams you want actually hire for? Look at the
-   backgrounds of several people they hired in the last two years, and compare them with what the
-   careers page says. Rate yourself honestly against that picture. Then write a problem statement:
-   "To be competitive for [role] at [type of firm], I need to close gaps in [areas], shown by
-   [evidence], by [date]." Check that it is specific, measurable, and free of a presumed solution.
-   You can ask an agent to argue the hiring manager's side, as long as you supply the facts about
-   yourself and decide what is true.
 
 ## Key ideas
 

@@ -4,12 +4,14 @@ A company hiring a product manager has a problem: it is about to give someone in
 team builds, and it has to decide from a resume, a few conversations, and a few interviews whether that
 person will build the right things. Recruiting is how the company makes that problem go away. Your job
 as a candidate is to make the decision easy, and the strongest evidence you can offer is a product you
-built that people use.
+built that people use. Everything in this book applies: you diagnose what the company needs, make your
+case with evidence, and communicate it answer first.
 
-This chapter covers how companies hire product managers, associate product manager programs, the
-portfolio, the kinds of product interviews, the stories you need for behavioral questions, and how to
-network into a role. Product hiring varies more from company to company than consulting recruiting
-does, so treat the specifics here as a starting point and confirm them with the companies you target.
+This chapter follows recruiting from the first conversation to the offer: what companies hire for,
+how and when they hire, choosing where to apply, networking, the resume and the portfolio, product
+interviews, stories and fit questions, and mock interviews. Product hiring varies more from company
+to company than consulting recruiting does, so treat the specifics here as a starting point and
+confirm them with the companies you target.
 
 ## What companies are hiring for
 
@@ -23,10 +25,10 @@ profiles from Chapter 1:
 
 The hex matters more in product hiring than in most consulting recruiting, because the product manager
 works every day with engineers and designers on software. You do not need to be an engineer. You do
-need to show that you understand what you are asking engineers to build, and, more and more, that you
-can build a working version yourself.
+need to show that you understand what you are asking engineers to build, and, at more companies, that
+you can build a working version yourself.
 
-## How companies hire product managers
+## How companies hire, and when
 
 There are several paths into product management, and many product managers came through one of the
 indirect ones.
@@ -43,9 +45,16 @@ indirect ones.
 Large technology companies often recruit for internships and new graduate roles on a schedule similar to
 other business recruiting, with applications opening in the late summer and fall for the following
 summer. Smaller companies usually hire when they have an opening. Check each target company's career
-site, and ask the people you talk to when their company hires for your class year.
+site, ask the people you talk to when their company hires for your class year, and plan backward from
+those dates the way you would plan a roadmap (Chapter 6, Own the work).
 
-## Associate product manager programs
+## Choosing where to apply
+
+Start wide. Most students hear about a handful of large technology companies and apply only to those,
+which leaves out most of the jobs: product roles exist at software companies of every size, and at
+banks, retailers, health systems, and manufacturers that build their own software.
+
+### Associate product manager programs
 
 Google started its Associate Product Manager program in 2002 [@gupta2022history]. The idea was to hire
 promising new graduates directly into product management, train them as a cohort, and rotate them
@@ -53,19 +62,69 @@ across teams so they saw several kinds of products before settling on one. Many 
 have since started similar programs under titles such as associate product manager, rotational product
 manager, or product manager I.
 
-The programs are small and competitive, and they look for evidence of product work, not only grades.
-Read each program's own description of what it wants, and talk to people who went through it. The
-programs also change: some companies close them, start them, or rename them from year to year.
+The programs are small and competitive, and they look for evidence of product work as well as grades.
+They also change: companies close, start, and rename them from year to year, so read each program's
+current description and talk to people who went through it. An APM program is one way in among
+several. Many product managers started in another role and moved over once they had shown product
+judgment.
 
-If you do not get into an APM program, it is not the only way in. Many product managers started in
-another role and moved over once they had shown product judgment.
+### What to find out about each company
+
+For each company on your list, build a one-page profile:
+
+1. **What it sells, and to whom.** Consumers or businesses; the main product lines.
+2. **How it makes money,** and which product teams matter most to that (Chapter 3, What is worth
+   building).
+3. **How product managers work there.** How many engineers each one works with, how much they build
+   or prototype themselves, and how they decide what to build.
+4. **Hiring.** Does it hire new graduates into product roles? Through a program, or team by team?
+   What does its interview loop involve?
+5. **People.** Which BYU alumni work there, on which teams?
+6. **Your fit.** Where are you strong for this company, and where are you not yet?
+
+A coding agent can draft these profiles quickly. Check every claim against the company's own site and
+the people you talk to, because agents state guesses with the same confidence as facts.
+
+```
+I am an undergraduate building a target list of companies for product management roles.
+For each company below, draft a one-page profile: what it sells and to whom, how it makes
+money, whether it hires new graduates as product managers (and through what program),
+its interview steps, and its main U.S. offices. Give the source URL for every claim and
+mark anything unsourced as "unverified." Companies: [LIST]
+Then make a comparison table with one row per company.
+```
+
+## Networking
+
+Product management has fewer formal recruiting events than consulting, so conversations with people
+who work in product matter more. The method is the same as in consulting. Research the person, ask
+questions you could not answer from the website, keep the conversation about them, and follow up
+within a day with a thank-you that names one thing you learned. The trust equation from Chapter 13,
+Get it used, applies directly: homework builds credibility, following up builds reliability, and not
+asking for a job in the first conversation keeps self-orientation low.
+
+Useful questions for a product manager:
+
+- How does your team decide what to build next?
+- What does a strong first-year product manager do that a weak one does not?
+- How much do product managers on your team build or prototype themselves?
+- How did you get into product management?
+
+If you have a product you built, it gives the conversation a concrete subject: ask what they would
+change about it. That also shows them your work without asking them for anything.
+
+Keep a tracker with one row per person: name, company and role, how you met, the date of the last
+contact, what you learned, and the next step. Review it weekly, set a target number of conversations,
+and start with warm connections (BYU alumni, people a friend or professor can introduce) before cold
+outreach on LinkedIn or email.
 
 ## The resume and the portfolio
 
 ### The resume
 
-A product resume works the same way as a consulting resume: it is a hypothesis that you are the right
-hire, with each bullet a proof point that leads with a result. For product roles, emphasize:
+A product resume is a hypothesis that you are the right hire, with each bullet a proof point that
+leads with a result (Chapter 5, Structure the problem, teaches hypothesis-driven work). For product
+roles, emphasize:
 
 - **Things you shipped** and what happened after: users, retention, revenue, time saved.
 - **Decisions you made** about what to build and what not to build, and why.
@@ -77,13 +136,13 @@ hire, with each bullet a proof point that leads with a result. For product roles
 | "Worked on the company app" | "Interviewed 15 users, found that setup caused most first-week drop-off, and shipped a shorter setup flow; completion rose from 40% to 65%" |
 | "Interested in AI products" | "Built and launched a study-planning app with a coding agent; 80 students used it in the first month, 30 still use it weekly" |
 
-(The examples are illustrative.)
+(The examples are illustrative.) Keep it to one page, and have someone who hires product managers
+read it.
 
-### The portfolio: a shipped product beats a claim
+### The portfolio: a shipped product as evidence
 
 A resume can say you understand users, can work with engineers, and can launch. A product you built and
-shipped shows it. A recruiter can click the link, try the product, and see what you made, which is
-stronger evidence than any sentence about yourself.
+shipped shows it. A recruiter can click the link, try the product, and see what you made.
 
 A useful portfolio entry is short and specific:
 
@@ -98,7 +157,6 @@ A useful portfolio entry is short and specific:
 One product with real users and an honest account of what worked and what did not is worth more than
 several demos nobody used. If a product failed, say so and say what you learned; that is a good answer
 to a behavioral question too. The products you build in this course can become portfolio entries.
-
 Check that whatever you link to works on the day you apply, on a phone as well as a laptop, and that it
 contains nothing you would not want a recruiter to see.
 
@@ -110,7 +168,7 @@ part of the hex or the diamond.
 | Interview | What you are asked | What it tests | Where this book covers it |
 |---|---|---|---|
 | **Product sense or product design** | Design a product or improve one: "Design an app for people who care for an aging parent." "How would you improve a product you use?" | Choosing a user, finding their problem, generating and choosing solutions, judgment about trade-offs | Chapters 4, 5, 10, and 11 |
-| **Execution** | Make a call on a live product: "Signups are up but weekly active users are down. What do you do?" "Two teams need the same engineer this sprint." | Diagnosing a problem from data, prioritizing, making decisions with incomplete information | Chapters 6 and 13 |
+| **Execution** | Make a call on a live product: "Signups are up but weekly active users are down. What do you do?" "Two teams need the same engineer this month." | Diagnosing a problem from data, prioritizing, making decisions with incomplete information | Chapters 6 and 13 |
 | **Metrics or analytical** | Define success: "How would you measure whether this feature worked?" Estimate a number. | Choosing measures that reflect the outcome, reasoning about cause and coincidence, estimation | Chapters 7, 8, and 13 |
 | **Strategy** | "Should this company enter this market?" "How would you respond to a new competitor?" | Where to play and how to win, value creation and capture | Chapter 3 |
 | **Technical** | "Explain how this app gets data from the server." "What would you need to build this feature?" Some companies now ask candidates to build a prototype. | Understanding of how software works and what is hard to build | Chapters 2 and 12 |
@@ -138,14 +196,14 @@ For a metric that moved, separate the possible causes before you guess: Is the d
 something change in the product, in the users who arrive, or outside the company? Which segment moved?
 Then say what you would check first and what you would do with each possible answer. For a metric
 question, choose a measure tied to the core action that solves the user's problem, and say what could
-make it look good when nothing improved (Chapter 13 covers this).
+make it look good when nothing improved (Chapter 13, Get it used, covers this).
 
 ### Technical and build interviews
 
 Technical interviews for product managers usually test whether you understand how software works, and
-most do not ask you to write code. Can you explain what
-happens when a user taps a button, where data is stored, why a feature is harder than it looks?
-Chapter 12, How software works, covers what you need.
+most do not ask you to write code. Can you explain what happens when a user taps a button, where data
+is stored, why a feature is harder than it looks? Chapter 12, How software works, covers what you
+need.
 
 Some companies have added a building component. Shopify announced in 2025 that its product manager
 interviews would include a coding section, starting with associate product managers, in which
@@ -153,14 +211,26 @@ candidates build a prototype of the product they proposed in the case interview 
 companies may follow or may not, but the skill is the one this course trains: brief a coding agent,
 build the smallest working version, and check that it works.
 
-## Behavioral stories
+## Stories and fit questions
 
 Product behavioral questions focus on working with others when you do not have authority over them:
 disagreements with engineers or designers, a stakeholder who wanted something different, a decision to
-say no, a launch that went wrong.
+say no, a launch that went wrong. The interviewer will probe: "What did *you* do?" "What would you do
+differently?" A story that holds up has specific details and a clear account of your own actions,
+with credit given to others where it is due.
 
-Build a bank of six to ten stories using PARADE (Problem, Action, Result, Application,
-Differentiation, Evidence), a structure that extends STAR (Situation, Task, Action, Result):
+Prepare for the fit questions as well:
+
+| Question | What they want to know | What a good answer does |
+|---|---|---|
+| "Why product management?" | Do you understand the work, and is this a considered choice? | Gives specific reasons from your own experience of building or of working with users |
+| "Why this company?" | Have you done the research? | Names its users, its products, and people you talked to |
+| "Tell me about a product you love and how you would improve it" | Do you think about users and trade-offs? | Picks a product you actually use, names its users and business model, and proposes one change with a reason |
+
+### PARADE stories
+
+Build a bank of six to ten stories using PARADE, a structure that extends STAR (Situation, Task,
+Action, Result):
 
 | Element | What it covers |
 |---|---|
@@ -171,31 +241,18 @@ Differentiation, Evidence), a structure that extends STAR (Situation, Task, Acti
 | **D**ifferentiation | What made your approach different from the obvious one |
 | **E**vidence | The numbers and specifics that prove it |
 
-Each story should take about two minutes, lead with the point, and hold up when the interviewer asks
-"What did *you* do?" or "What would you do differently?" Include at least one story about something you
-built: the decision of what to build, a moment when users did not behave as you expected, and what you
-changed.
+Each story should take about two minutes, lead with the point, and flex to more than one question.
+Include at least one story about something you built: the decision of what to build, a moment when
+users did not behave as you expected, and what you changed.
 
-Prepare for the fit questions as well: "Why product management?", "Why this company?", and "Tell me
-about a product you love and how you would improve it." For the last one, pick a product you actually
-use, and know its users and its business model.
+## Mock interviews and feedback
 
-## Networking
-
-Product management has fewer formal recruiting events than consulting, so conversations with people
-who work in product matter more. The method is the same as in consulting: research the person, ask
-questions you could not answer from the website, keep the conversation about them, follow up within a
-day, and keep a tracker. Chapter 13's trust equation applies.
-
-Useful questions for a product manager:
-
-- How does your team decide what to build next?
-- What does a strong first-year product manager do that a weak one does not?
-- How much do product managers on your team build or prototype themselves?
-- How did you get into product management?
-
-If you have a product you built, it gives the conversation a concrete subject: ask what they would
-change about it. That also shows them your work without asking them for anything.
+A mock interview is worth what you do with the feedback. Treat each one like the real thing: time
+limits, no notes, and a partner who probes. Ask for one or two specific things to improve, write them
+down, and work on them before the next mock. Feedback you hear three times is the thing to fix.
+Chapter 6, Own the work, covers coachability; recruiting is a good place to practice it. When feedback
+is about a story, revise the story. When it is about product sense or metrics, practice that part
+alone with short drills before your next full mock.
 
 ## Words used in this chapter
 
@@ -223,9 +280,9 @@ change about it. That also shows them your work without asking them for anything
    named a solution. If the solution came first, do it again.
 
 3. **A consulting scenario.** A consulting firm with a technology practice interviews you and asks a
-   case: "A chain of bakeries wants to reduce food waste. What would you recommend?" Answer it as a
-   consulting case, then say how you would answer it as a product sense question with the bakery's shift
-   managers as users. Which parts of your answer changed?
+   case: "Hearth Bakery, a regional chain with 20 stores, wants to reduce food waste. What would you
+   recommend?" Answer it as a consulting case, then as a product sense question with Hearth's store
+   managers as the users. Which parts of your answer changed?
 
 4. **An execution question.** "Weekly active users of a meal-planning app fell 12% in two weeks
    (illustrative). What do you do?" Write a structure of possible causes that is MECE, say which you
@@ -249,13 +306,13 @@ change about it. That also shows them your work without asking them for anything
 - A company hiring a product manager wants evidence you will build the right things; a product you
   built and shipped is the strongest evidence you can offer.
 - There are several paths into product management: APM programs, direct hires, MBA internships,
-  internal transfers, consulting, and startups.
-- APM programs began at Google in 2002; they are small and competitive and look for evidence of
-  product work.
+  internal transfers, consulting, and startups. Plan backward from each company's dates.
+- Look beyond the best-known technology companies; product roles exist wherever software is built.
+- Network to build trust: do your homework, listen, follow up, and keep a tracker.
 - A useful portfolio entry gives a live link, the problem, your decisions, what happened, and a short
   demo.
 - Product interviews test product sense, execution, metrics, strategy, technical understanding, and
-  behavior, and some companies now ask candidates to build.
-- In a product sense answer, choose the user and the problem before you name a solution.
+  behavior, and some companies now ask candidates to build. In a product sense answer, choose the
+  user and the problem before you name a solution.
 - Build a bank of PARADE stories, including one about something you built and what you changed when
-  users surprised you.
+  users surprised you, and practice them in mock interviews.

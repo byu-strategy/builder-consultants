@@ -3,13 +3,14 @@
 Good analysis can leave a problem exactly where it was. The numbers are right, the charts are
 clean, and the reader finishes the deck still unsure what to do. A client cannot act on a
 recommendation they cannot find, and a product team cannot decide on a finding nobody has turned
-into a decision. This chapter is about the last two steps of the problem-solving process:
+into a decision. The problem this chapter helps you make go away is work that is finished and
+still does not lead to a decision. It covers the last two steps of the problem-solving process:
 **synthesize** (work out what the evidence means and what to do about it) and **communicate** (put
 that answer where the reader sees it first, then prove it).
 
 The consulting name for the method is the **Pyramid Principle**: lead with the answer, then the
 reasons, then the evidence. Product teams use the same discipline under other names, such as the
-narrative memo, the product brief, and the sprint demo, but they have no common name for the
+narrative memo, the product brief, and the product demo, but they have no common name for the
 method itself. This chapter uses the consulting name and shows both kinds of work.
 
 In the seven-step loop from Chapter 1, Make problems go away, synthesis is the **Frame** and
@@ -21,9 +22,10 @@ for a builder consultant the strongest evidence for a recommendation is often th
 itself.
 
 ::: {.callout-note title="The two examples in this chapter"}
-**Hearth Bakery** is a regional bakery chain with 24 stores. Its catering business (pastry and
-sandwich trays for offices and events) has stopped growing, and the owners hired a team to find
-out why. **QuizMe** is a student-built app that turns a student's lecture notes into a practice
+**Hearth Bakery** is a regional bakery chain with 20 stores, the consulting client used across
+this book. It sells to morning walk-in customers, caters offices and events with pastry and
+sandwich trays, and sells wholesale to cafes and grocers. Chapters 9 to 11 follow one engagement:
+Hearth's catering business has stopped growing, and the owners hired a team to find out why. **QuizMe** is a student-built app that turns a student's lecture notes into a practice
 quiz, for \$4 a month. Both are invented for teaching, and every number in them is illustrative.
 :::
 
@@ -48,14 +50,14 @@ The question that turns a finding into an answer is "so what?" Ask it of every f
 reach something the reader can do. The rungs:
 
 1. **Data.** What is true. "Catering revenue was flat last year while store revenue grew."
-2. **Insight.** Why it is true. "Catering orders arrive by phone, email, and a web form at 24
+2. **Insight.** Why it is true. "Catering orders arrive by phone, email, and a web form at 20
    different stores, and about a third of web-form requests got no reply within a day."
 3. **Implication.** Why it matters. "Hearth is losing orders it already had, from customers who
    came to it, before any competitor is involved."
 4. **Recommendation.** What to do. "Route every catering order to one central desk with one order
-   tool, and send each store its orders for the next day every morning."
+   tool, and send each store tomorrow's orders by 5 p.m. each day."
 
-Stopping at rung one or two is the most common failure. "Revenue is flat" is a fact the client
+A common failure is to stop at rung one or two. "Revenue is flat" is a fact the client
 already knew. "You are losing orders you already had, and here is how to stop" is a reason to have
 hired someone.
 
@@ -167,7 +169,7 @@ Drawn as one figure, the two halves form an hourglass that meets at the answer:
 ```
 
 The top half is the issue tree worked from its leaves to its root. The bottom half is the same
-tree, answered and turned upright. The most common mistake is to present the top half: walking the
+tree, answered and turned upright. A common mistake is to present the top half: walking the
 audience through the evidence in the order you found it before revealing the answer.
 
 You run the hourglass more than once. On day one you run it fast, on thin evidence, to get a
@@ -214,7 +216,7 @@ answer and its support.
   requests got no reply within a day.
 - *Question:* (implied) How does Hearth capture the catering demand it already has?
 - *Answer:* Route every catering order to one central desk with one order tool, and send each store
-  its orders every morning.
+  tomorrow's orders by 5 p.m. each day.
 
 **QuizMe, in a stakeholder update:**
 
@@ -335,7 +337,7 @@ Before building a deck, decide three things about its audience [@vardrup2023acce
 - **Feel.** Urgency? Confidence in the plan? Concern about doing nothing?
 - **Do.** What exactly should they do next, and by when?
 
-Less experienced presenters plan only what the audience should know. The "do" line is the one to
+It is easy to plan only what the audience should know. The "do" line is the one to
 write first, because it is the reason for the meeting. Who else needs to agree before the meeting,
 and how to bring them along, is the subject of Chapter 13, Get it used.
 
@@ -373,8 +375,8 @@ Each step, for the Hearth deck:
     ```
 
 4. **Build (agent).** The agent writes the slides and renders each one.
-5. **Review and redirect (you).** Read every slide. Send specific fixes ("slide 4: the chart shows
-   all 24 stores; show only the eight with web forms, sorted by reply time"). Steps 3 to 5 repeat
+5. **Review and redirect (you).** Read every slide. Send specific fixes ("slide 4: the chart lists
+   all 20 stores alphabetically; sort them by reply time and label the slowest five"). Steps 3 to 5 repeat
    until the deck is right.
 6. **Check (you).** Recalculate at least one number on each chart by hand from the source data.
    Ask of each slide: does the title follow from this chart? Would a skeptical client agree?
@@ -413,12 +415,12 @@ A **2-minute recommendation** adds the reasons:
 | Reason 3 | 30 seconds | The desk costs less than the orders it would recover |
 | Ask | 15 seconds | Approve a 60-day pilot; we report results at day 30 |
 
-Practice both versions out loud with a timer. Most people's first try at a 30-second version runs
-over a minute and puts the answer last.
+Practice both versions out loud with a timer. A first try at a 30-second version often runs over
+a minute and puts the answer last.
 
 The same answer-first discipline applies to behavioral interview answers, where you are the
 recommendation and your experience is the evidence. The PARADE structure for those stories is in
-Chapter 14, Getting hired.
+the Getting hired chapter.
 
 ## Storytelling: making people care
 
@@ -480,7 +482,7 @@ ends with a call to action [@duarte2010resonate].
 SCQA is the opening of this shape: the situation and complication are *what is*, and the answer
 is the first view of *what could be*. In the Hearth readout, *what is* is the unanswered web form
 and the paper order slip; *what could be* is an office manager who gets a confirmed order within an
-hour and every store that knows its trays for tomorrow by 7 a.m.
+hour and every store that has tomorrow's tray list by 5 p.m.
 
 ### Four choices for every story
 
@@ -526,8 +528,10 @@ nobody used.
 
 **In a consulting readout,** the demo goes inside the pyramid as evidence. Hearth's deck states
 the answer on slide one, gives the reasons, and then shows the order tool working: a request comes
-in from the web form, the desk confirms it in two clicks, and the store's morning list updates. The
-demo proves that the recommendation can be carried out, which is often the client's real doubt.
+in from the web form, the desk confirms it in two clicks, and the store's list for tomorrow
+updates. The demo proves that the recommendation can be carried out, which is often the client's
+real doubt. Chapter 10, Design, designs that tool, and Chapter 11, Prototype and test, puts it in
+front of the people who will use it.
 
 ### Evidence at small scale
 
@@ -542,7 +546,7 @@ covers how to measure what users do.
 ### Winning support
 
 A demo asks people to back you: a client to approve a pilot, a user to trust a stranger's product,
-a manager to give your team another sprint. Dyer and his colleagues call the ability to attract
+a manager to give your team more time. Dyer and his colleagues call the ability to attract
 that support **innovation capital**, built from three sources [@dyer2019innovation]:
 
 - **Human capital:** your skills and your visible commitment to the problem.
@@ -552,7 +556,7 @@ that support **innovation capital**, built from three sources [@dyer2019innovati
 
 They also catalog tactics that strengthen an impression, several of which fit a demo: materialize
 (show the working thing), compare (anchor it to something familiar: "the order desk a national
-caterer runs, sized for 24 stores"), tell a story, and show your own commitment. Used honestly,
+caterer runs, sized for 20 stores"), tell a story, and show your own commitment. Used honestly,
 these help a good product or recommendation get fair consideration. Used to make something that
 does not work look like it does, they become deception; Theranos is the cautionary case
 [@carreyrou2018badblood]. Amplify what is true and never invent it.
@@ -582,7 +586,7 @@ keep a recorded backup.
 | **One-page diagnostic** (product: one-page brief) | The answer, or the starting hypothesis, on a single page |
 | **Read deck, presentation deck** | A deck that stands alone when sent; a deck narrated live |
 | **Know, feel, do** | What the audience should understand, feel, and do when you finish |
-| **Steering committee readout** (product: stakeholder review, sprint demo) | Presenting the work to the people who decide |
+| **Steering committee readout** (product: stakeholder review, demo) | Presenting the work to the people who decide |
 | **30-second and 2-minute recommendation** | The answer spoken in two lengths, answer first both times |
 | **Rider and elephant** | Reasoning and emotion in every listener; facts move one, stakes and specifics move the other |
 | **SUCCESs** | Simple, Unexpected, Concrete, Credible, Emotional, Stories: traits of ideas people remember |

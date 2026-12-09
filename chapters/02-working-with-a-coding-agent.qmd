@@ -1,10 +1,22 @@
 # Working with a coding agent
 
-[Chapter 1](01-make-problems-go-away.qmd) described a loop with seven steps, six of them yours. This
-chapter is about the step in the middle: getting a coding agent to build what you briefed, safely, and
-knowing whether it did. The problem it makes go away is a common one for new users. You have a
-deliverable to produce and an agent that can produce it, and you have almost no control over what the
-agent does or whether it is right.
+::: {.content-visible when-profile="product"}
+::: {.callout-note}
+Mondays teach this material (building and publishing your app, and directing the agent). Read this chapter as reference; Wednesday of this week is a build session.
+:::
+:::
+
+::: {.content-visible when-profile="consulting"}
+::: {.callout-note}
+The build track (Part VI) turns this chapter into weekly practice on your own app. Start Module 1 this week.
+:::
+:::
+
+This chapter makes one problem go away: you have a deliverable to produce and a coding agent that can
+produce it, and you have little control over what the agent does or whether the result is right.
+[Chapter 1, Make problems go away](01-make-problems-go-away.qmd), described a loop with seven steps,
+six of them yours. This chapter is about the step in the middle, Build: getting the agent to build what
+you briefed, safely, and knowing whether it did.
 
 By the end of the chapter you will have built two small things with an agent, one for a consulting
 deliverable and one for a product, and you will know how to direct an agent with three questions you
@@ -118,12 +130,12 @@ Three things to know:
 
 - Paths with spaces need quotes: `cd "My Folder"`.
 - `rm` deletes permanently. Nothing goes to the Trash. Read every `rm` an agent asks to run.
-- On Windows, set VS Code's terminal to Git Bash so these commands work as written. [Appendix
-  A](../appendix/a-coding-agent-reference.qmd) shows how.
+- On Windows, set VS Code's terminal to Git Bash so these commands work as written. [Appendix A,
+  Coding agent reference](../appendix/a-coding-agent-reference.qmd), shows how.
 
 ### VS Code
 
-**Visual Studio Code** is a free code editor from Microsoft. It puts a file browser, an editor, and a
+**Visual Studio Code** (VS Code) is a free code editor from Microsoft. It puts a file browser, an editor, and a
 terminal in one window, and both Claude Code and Codex offer extensions for it. You will use it to see
 the files the agent creates, read the changes it makes, and run the agent in its terminal panel. Other
 editors built on VS Code, such as Cursor, work the same way.
@@ -142,8 +154,8 @@ You need one coding agent. Either of these two works for everything in this book
 | **Undo the agent's file edits** | `/rewind` restores files it edited with its edit tool | No built-in undo for files; use git |
 | **Run one prompt from a script** | `claude -p` | `codex exec` |
 
-Plans, prices, and features change every few weeks. [Appendix A](../appendix/a-coding-agent-reference.qmd)
-gives the install steps for macOS and Windows, a longer comparison, and the date it was last checked.
+Plans, prices, and features change every few weeks. [Appendix A, Coding agent
+reference](../appendix/a-coding-agent-reference.qmd) gives the install steps for macOS and Windows, a longer comparison, and the date it was last checked.
 When the appendix and the vendor's documentation disagree, the documentation is right.
 
 Each agent comes in several **surfaces**: the terminal, a VS Code extension, a desktop app, and a cloud
@@ -193,7 +205,7 @@ still there, the JSON file is doing its job. If they are not, tell the agent exa
 Agents are as useful for analysis and documents as for apps. Make a second folder and put a data file in
 it: a CSV export of anything with dates and amounts (your bank transactions with personal details
 removed, a public dataset, or a small file you make up and label as illustrative). Then run the
-seven-step loop from Chapter 1.
+seven-step loop from Chapter 1, Make problems go away.
 
 First, **frame and draft by hand**: write the question ("Which category of spending grew most this
 year?"), the answer you expect, and the one chart that would show it. Then brief the agent:
@@ -294,8 +306,8 @@ specific file is read last.
 
 **What to write in it.** Write what the agent cannot work out by reading the files: decisions,
 constraints, and traps. The code shows which library you used. It does not say why, which file breaks if
-edited carelessly, or which actions must never happen without asking. A useful set of sections, from the
-AI Foundry's [Agent Team Kit guide to writing CLAUDE.md](https://github.com/ai-foundry-byu/agent-team-kit/blob/main/docs/WRITING-CLAUDE-MD.md):
+edited carelessly, or which actions must never happen without asking. A useful set of sections, adapted from
+the AI Foundry's [Agent Team Kit guide to writing CLAUDE.md](https://github.com/ai-foundry-byu/agent-team-kit/blob/main/docs/WRITING-CLAUDE-MD.md):
 
 | Section | What goes in it |
 |---|---|
@@ -312,7 +324,8 @@ that every number in a deck must trace to a file in `analysis/`; the template to
 "never email or upload anything."
 
 Two habits keep it useful. **Keep it short**: every line is in every request, and long files are
-followed less reliably (Anthropic's documentation suggests under 200 lines for `CLAUDE.md`). And
+followed less reliably ([Anthropic's documentation](https://code.claude.com/docs/en/memory) suggests under 200 lines
+for `CLAUDE.md`). And
 **update it in the same step as the change**: an out-of-date instruction file misdirects every session
 that reads it.
 
@@ -322,7 +335,8 @@ never see it. When a saved note matters to the project, move it into the instruc
 write and can share.
 
 If your team uses both agents, put the shared rules in `AGENTS.md` and make `CLAUDE.md` a single line
-that imports it (`@AGENTS.md`). [Appendix A](../appendix/a-coding-agent-reference.qmd) has the details.
+that imports it (`@AGENTS.md`). [Appendix A, Coding agent reference](../appendix/a-coding-agent-reference.qmd) has
+the details.
 
 ### Skills
 
@@ -360,7 +374,8 @@ release, a send to a client, a change to live data), so the steps should be fixe
 ### Advice versus enforcement
 
 **An instruction is advice the agent usually follows. A permission rule or a hook runs every time.**
-Anthropic's documentation says it directly: `CLAUDE.md` is context, not enforced configuration. The model
+[Anthropic's documentation](https://code.claude.com/docs/en/memory) says that Claude Code treats
+`CLAUDE.md` files "as context, not enforced configuration." The model
 reads your instruction file, weighs it against everything else in the window, and decides. If a later
 message says "looks good, push it," the model may push, whatever the file said.
 
@@ -521,7 +536,7 @@ Three habits make checking cheaper:
   row counts," "screenshot each screen." A claim of success is not evidence of it.
 - **Give the agent a check it can run.** A test, a row count that must match, a screenshot to compare
   against a sketch. Then it can find its own mistakes before you do. Agents can also drive a browser to
-  click through an app ([Appendix C, Browser and developer
+  click through an app ([Appendix C, The browser and developer
   tools](../appendix/c-browser-and-developer-tools.qmd)).
 - **Match the check to the risk.** If the diff shows the whole effect (a changed label, a corrected
   typo), reading the diff is enough. If the change can fail in ways the diff does not show (a new
@@ -579,9 +594,9 @@ software works](12-how-software-works.qmd).
    action, or check. Did it check its own work before saying it was done? If not, what check would you
    have asked for?
 
-2. **Write an instruction file (consulting).** A client, a 40-store smoothie chain (illustrative),
-   has asked your team to find why fruit waste is high. You have a folder with a year of sales by store,
-   waste logs, and two interview transcripts. Write the `CLAUDE.md` or `AGENTS.md` for this project in
+2. **Write an instruction file (consulting).** Hearth Bakery, the regional bakery chain with 20 stores
+   from Chapter 1, has asked your team to find why it throws away so much bread and pastry at closing.
+   You have a folder with a year of sales by store, waste logs, and two interview transcripts. Write the `CLAUDE.md` or `AGENTS.md` for this project in
    under 30 lines, using the sections in this chapter. Include at least one line under "Leave alone
    unless asked." Then decide which of your lines needs enforcement instead of advice, and write it as a
    permission rule.
@@ -589,7 +604,8 @@ software works](12-how-software-works.qmd).
 3. **Sort the instructions (product).** You have four things to tell an agent working on your
    product: "We use Supabase for the database," "To publish a release: write release notes, bump the
    version, commit, then push," "Never push to main without asking me," and "The app's users are
-   landscaping business owners on their phones." Say which belongs in the instruction file, which in a
+   landscaping business owners on their phones." (The product is a reminder tool that texts a small
+   landscaping company's customers the day before a visit.) Say which belongs in the instruction file, which in a
    skill, and which needs a permission rule. Explain each choice in one sentence.
 
 4. **Blast radius.** For each task, name the group it belongs to (edit with undo, change on your laptop,

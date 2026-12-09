@@ -3,9 +3,10 @@
 A person has a problem. They need to split rent with roommates, find a babysitter on short notice, or
 know which of their customers are about to leave. A product team builds something that makes that
 problem go away, and if it works, people adopt it, which is the sense in which a user "hires" a product
-to do a job (Chapter 4, Discovery, treats jobs to be done in depth). The product manager is the person
-responsible for making sure the team builds the right thing and that it works for the people it is
-for.
+to do a job (Chapter 4, Diagnose before you define, treats jobs to be done in depth). A company hires
+a product manager to understand those users' problems and to make sure the team builds what solves
+them. This book's mantra is **make problems go away**, and the rest of the book is about doing that
+well.
 
 This chapter describes the profession before you start practicing it: who a product manager works for,
 what product teams deliver and how that is changing, the kinds of product roles, where the profession
@@ -191,6 +192,9 @@ you hand off. Chapter 1 describes the two profiles the course uses to track this
 whether you can build it, and the diamond, which asks whether people can rely on you while you build
 it.
 
+In this course, each class session teaches one chapter. Chapter 14, Getting hired in product
+management, covers recruiting.
+
 ## Words used in this chapter
 
 | Term | Meaning |
@@ -219,7 +223,8 @@ it.
    new users who send their first invoice within a day from 30 to 40 percent (illustrative numbers),
    and add dark mode. Label each as output or outcome. Rewrite each output as an outcome.
 
-3. **A consulting scenario.** A consulting firm builds a staffing tool for a chain of smoothie shops and
+3. **A consulting scenario.** A consulting firm builds a staffing tool for Hearth Bakery, a regional
+   bakery chain with 20 stores (an invented company this book uses as its consulting example), and
    hands it to the operations team. Which product management tasks from this chapter does the firm now
    have to do? Who are the users, and who is the customer?
 
@@ -240,8 +245,8 @@ it.
 
 ## Key ideas
 
-- A product manager is hired by a company to make users' problems go away in a way that also works for
-  the business, and works through a team they usually do not manage.
+- Make problems go away. A product manager is hired by a company to make users' problems go away in a
+  way that also works for the business, and works through a team they usually do not manage.
 - The user and the customer can be different people, and a product the customer buys and the users
   avoid has not solved the problem.
 - Product managers used to hand engineers documents. More of them now build prototypes and working

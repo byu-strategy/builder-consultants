@@ -1,0 +1,416 @@
+# The build track
+
+Over the semester you build and publish one small app of your own. Pick a real problem that you, a
+client, or a group you belong to has: tracking catering orders for a store, collecting club dues,
+scheduling volunteers, logging customer interviews. The app can be the software deliverable from
+your casework or your product project. Keep it small: a few kinds of records, one screen that does
+the main job, and one useful output, such as a total, a list, or a chart.
+
+The build track has 11 modules, one a week. Each module adds one capability to the same app, so by
+the last module you have a working, published app with a database, sign-in, tests, a rollback plan,
+one outside service, and one AI feature. You direct a coding agent to write the code. Your work is
+deciding what to build, checking what the agent did, and owning the result.
+
+::: {.content-visible when-profile="product"}
+Your Monday sessions teach these modules; use this as your checklist.
+:::
+
+::: {.content-visible when-profile="consulting"}
+Do one module a week on your own; Tuesday class opens with a short check-in. Plan on about one to
+two hours a week.
+:::
+
+The examples in this book use Next.js for the app, Supabase for the database and sign-in, GitHub for
+the code's history, and Vercel to publish it. Another stack is fine if your agent can build and
+publish it. The example prompts below use a catering-order tracker for a bakery; replace the details
+with your own app's.
+
+## The schedule
+
+| Module | Monday (341) | Week of (325) | Read in this book |
+|---|---|---|---|
+| 1 Build and publish your app | Jan 11 | Jan 12 | Chapter 2; Appendix A |
+| 2 Direct the agent | Jan 25 | Jan 26 | Chapter 2 |
+| 3 Architecture | Feb 1 | Feb 2 | Chapter 12 |
+| 4 GitHub | Feb 8 | Feb 9 | Appendix B |
+| 5 User experience | Feb 16 (Tuesday, on a Monday schedule) | Feb 16 (no Tuesday class) | Chapters 10 and 11 |
+| 6 Testing | Feb 22 | Feb 23 | Appendix B; Chapter 2 |
+| 7 Databases | Mar 1 | Mar 2 | Chapter 12 |
+| 8 Logins and security | Mar 8 | Mar 9 | Chapter 12; Appendix C |
+| 9 Deployment | Mar 15 | Mar 16 | Appendix B |
+| 10 APIs and MCP | Mar 22 | Mar 23 | Chapter 12; Chapter 2 |
+| 11 AI in your app | Mar 29 | Mar 30 | Chapter 12 |
+
+Several modules point to sections of Chapter 12, How software works, weeks before that chapter is
+taught in class. Read only the sections listed for the module that week.
+
+## Module 1: Build and publish your app
+
+**Goal.** Get a first version of your app running at a public web address that you can open on your
+phone.
+
+**Read.** [Appendix A, Set up your computer](appendix/a-coding-agent-reference.qmd#set-up-your-computer)
+for accounts and installs. In Chapter 2, Working with a coding agent:
+[What an agent is](chapters/02-working-with-a-coding-agent.qmd#what-an-agent-is),
+[Your first two builds](chapters/02-working-with-a-coding-agent.qmd#your-first-two-builds), and
+[Deploying a prototype](chapters/02-working-with-a-coding-agent.qmd#deploying-a-prototype).
+
+**Do.** Write two or three sentences about the problem and who has it. Then ask the agent to build
+the smallest version that does the main job, and to publish it. Read each action the agent asks to
+take before you approve it, and stop it (Esc) when it heads the wrong way.
+
+```text
+I want to build a small web app for a bakery's catering orders. Store managers
+need to record an order (customer, pickup date, items, quantity, price) and see
+a list of this week's orders with the total due. Keep it to one page for now.
+Before you write code, tell me your plan in five steps or fewer and which
+accounts I will need. Then build it, run it on my laptop, and tell me how to
+open it. After I confirm it works, help me publish it to a public URL.
+```
+
+When the agent says it is done, check it yourself. Open the app, add a record, delete one, and reload
+the page. If something is wrong, describe what you saw ("I saved an order and the list stayed
+empty") instead of guessing at the cause; the agent can usually find the cause from a plain
+description. Expect the first version to lose its data on reload or to store it only in your browser.
+That is fine for now; Module 7 moves it into a database. If you cannot think of a problem to solve,
+list three tasks you or a client do by hand each week with a spreadsheet, a group text, or paper,
+and pick the one with the most repeated steps.
+
+**Done when.** You open the app's live URL on your phone, add a test record, and see it in the list.
+Write the URL in your project notes.
+
+## Module 2: Direct the agent
+
+**Goal.** Give the agent standing instructions about your app so it follows your rules without being
+reminded each session.
+
+**Read.** In Chapter 2: [Directing the agent](chapters/02-working-with-a-coding-agent.qmd#directing-the-agent),
+especially [Small steps, checked as you go](chapters/02-working-with-a-coding-agent.qmd#small-steps-checked-as-you-go),
+[Instruction files](chapters/02-working-with-a-coding-agent.qmd#instruction-files),
+[Advice versus enforcement](chapters/02-working-with-a-coding-agent.qmd#advice-versus-enforcement), and
+[Blast radius](chapters/02-working-with-a-coding-agent.qmd#blast-radius). Then
+[Done means you saw it work](chapters/02-working-with-a-coding-agent.qmd#done-means-you-saw-it-work).
+
+**Do.** Write an instruction file (`CLAUDE.md` or `AGENTS.md`) that says who the app is for, what it
+must do, what it must not do, and how to check a change. Then make one small change and watch
+whether the agent follows the file.
+
+```text
+Draft a CLAUDE.md for this project. Include: who uses the app (store managers),
+the main job (record catering orders and see what is due this week), the stack,
+the command to run it locally, and these rules: ask before installing a new
+package; never delete data without asking; after any change, run the app and
+tell me exactly what to click to check it. Show me the draft before you save it.
+```
+
+Read the draft before you approve it. Cut anything vague ("write clean code") and keep rules the
+agent can follow and you can check. Keep the file short: the agent reads it at the start of every
+session, and a long file of general advice gets followed less closely than a short list of specific
+rules. When the agent makes a mistake twice, add a rule for it. Remember the difference Chapter 2
+draws: a rule in this file is advice the agent usually follows, and a permission setting or a test
+is enforcement it cannot skip. Put anything that must never happen in the second group.
+
+**Done when.** The instruction file is saved in your project, and in a new session the agent follows
+one of its rules (for example, it tells you what to click to check a change) without your asking.
+
+## Module 3: Architecture
+
+**Goal.** Be able to name where each part of your app runs and where its data is kept.
+
+**Read.** In Chapter 12, How software works:
+[Three places code runs and data lives](chapters/12-how-software-works.qmd#three-places-code-runs-and-data-lives),
+[Requests: how the places talk](chapters/12-how-software-works.qmd#requests-how-the-places-talk),
+and the section "The files in a Next.js project."
+
+**Do.** Ask the agent to explain your own app's architecture in plain words, then check its answer
+against the files. Ask follow-up questions until you could explain it to a classmate.
+
+```text
+Explain this app's architecture to me in plain English. For each part, say
+where it runs (the browser, the server, or the database), which files hold it,
+and what happens, step by step, when a manager clicks "Save order." Then draw
+it as a simple text diagram and save it as ARCHITECTURE.md. Do not change any
+code.
+```
+
+Check the agent's explanation against the code. Open two of the files it names and confirm they do
+what it says. Ask where your data is stored right now: if the answer is "in the browser" or "in
+memory," that explains why records may disappear, and it is the problem Module 7 solves. Ask which
+parts any visitor could see if they opened the browser's developer tools; anything in the browser is
+public. Keep `ARCHITECTURE.md` current as the app grows, since the agent can read it in later
+sessions and will make fewer wrong guesses about where things live.
+
+**Done when.** `ARCHITECTURE.md` is in your project, and you can point to the file that handles
+"Save order" and say whether it runs in the browser or on the server.
+
+## Module 4: GitHub
+
+**Goal.** Keep your app's history on GitHub and make each change through a pull request you review.
+
+**Read.** In Appendix B, Shipping safely:
+[Git: a time machine plus parallel copies](appendix/b-shipping-safely.qmd#git-a-time-machine-plus-parallel-copies),
+[Pull requests: the review gate](appendix/b-shipping-safely.qmd#pull-requests-the-review-gate), and
+[Trunk-based development](appendix/b-shipping-safely.qmd#trunk-based-development-small-branches-merged-often).
+
+**Do.** If your project is not yet on GitHub, have the agent put it there. Then make one small
+improvement on a branch, open a pull request, read the diff and the preview, and merge it yourself.
+
+```text
+Put this project on GitHub as a private repository if it is not there already.
+Then create a branch called sort-by-date, change the order list so the soonest
+pickup is at the top, commit it with a clear message, and open a pull request.
+Do not merge it. Give me the pull request link and tell me which lines changed
+and why.
+```
+
+On the pull request page, read the diff before you merge. Every changed line should relate to the
+task; if the agent changed files you did not ask about, ask why before merging. Open the preview
+deployment (Vercel adds a link to the pull request) and check the change there. From now on, make
+every change this way: one branch per small task, merged within a day or two. A pull request is
+also your record of what changed and why, which you will want when something breaks later.
+
+**Done when.** The pull request is merged, the live app shows the change, and you can find the
+commit in the repository's history.
+
+## Module 5: User experience
+
+**Goal.** Make the main task easy for someone who has never seen your app, including what happens
+off the happy path.
+
+**Read.** In Chapter 10, Design: [Flows before screens](chapters/10-design.qmd#flows-before-screens),
+[Off the happy path](chapters/10-design.qmd#off-the-happy-path),
+[Words are interface](chapters/10-design.qmd#words-are-interface), and
+[Accessible by default](chapters/10-design.qmd#accessible-by-default). In Chapter 11, Prototype and
+test: [Usability testing](chapters/11-prototype-and-test.qmd#usability-testing).
+
+**Do.** Write the app's main flow as numbered steps. Ask the agent to add the empty, loading, and error
+states and to check the screen on a phone. Then watch one person who has not seen the app try the
+main task while thinking aloud. Do not help them.
+
+```text
+Here is the main flow of my app: 1. Open the app. 2. Tap "New order." 3. Fill
+in customer, pickup date, items. 4. Save. 5. See it in this week's list.
+Review the current screens against this flow. List every place a first-time
+user could get stuck, and what the app shows when the list is empty, while it
+is loading, and when saving fails. Propose fixes, then make them on a branch
+and open a pull request. Check the layout at phone width.
+```
+
+For the test with a person, give them the task in one sentence ("Record an order for 40 muffins
+picked up Friday") and ask them to say what they are thinking. Write down where they pause, what they
+tap that does nothing, and any word they misread. Resist explaining; each time you want to explain,
+you have usually found a problem in the design. Afterward, rank what you saw by how much it slowed them down,
+and fix the worst one first.
+
+**Done when.** One person outside your team completed the main task while you watched, you wrote down
+where they got stuck, and a pull request that fixes the worst problem is merged.
+
+## Module 6: Testing
+
+**Goal.** Have automated tests that check your app's most important behavior on every pull request.
+
+**Read.** In Appendix B: [Automated checks: tests, types, and lint](appendix/b-shipping-safely.qmd#automated-checks-tests-types-and-lint)
+and [Tests: code that checks your code](appendix/b-shipping-safely.qmd#tests-code-that-checks-your-code).
+In Chapter 2: [Done means you saw it work](chapters/02-working-with-a-coding-agent.qmd#done-means-you-saw-it-work).
+For reading errors yourself, [Appendix C, Developer tools](appendix/c-browser-and-developer-tools.qmd#developer-tools).
+
+**Do.** Name the two or three behaviors that would hurt most if they broke. Ask the agent for tests of
+those, read the test names to see whether anything is missing, and set the tests to run on pull
+requests. When you next find a bug, have the agent write a test that fails because of it before it
+fixes the code.
+
+```text
+The behaviors that matter most in this app are: the weekly total adds up the
+orders correctly, and an order with a pickup date in the past is rejected.
+Write tests for these. First show me the list of test names in plain English
+and wait for my OK. Then write them, run them, and show me the output. Set up
+GitHub so these tests run on every pull request.
+```
+
+Read the test names before the code. A test called "calculates total" is too vague; "weekly total
+excludes cancelled orders" says what it checks. When you review a pull request, look at changes to
+test files first: a test whose expected answer changed, or a test that was deleted or skipped, can
+make a broken change look like it passed. A passing test shows that the behavior it checks works. It
+does not show that the app does what users need, so keep checking by hand as you did in Module 1.
+
+**Done when.** The tests pass, and a pull request page on GitHub shows the test check in green before
+you merge.
+
+## Module 7: Databases
+
+**Goal.** Store your app's records in a real database so they survive a reload, a new device, and a
+new deploy.
+
+**Read.** In Chapter 12: [Design the data model first](chapters/12-how-software-works.qmd#design-the-data-model-first)
+and [Asking the database a question](chapters/12-how-software-works.qmd#asking-the-database-a-question).
+In Appendix B: [Environments](appendix/b-shipping-safely.qmd#environments-where-your-code-runs-and-which-data-it-touches)
+on using a separate database while you build.
+
+**Do.** Write one sentence about what your app keeps track of, underline the nouns, and ask "how many
+of each go with one of the other?" for each pair. Bring that to the agent. Read each schema change
+(a migration) before you approve it, and build against made-up seed data.
+
+```text
+My app keeps track of customers, orders, and the items on each order. One
+customer can have many orders; one order has many items. List the tables,
+columns, and links you would create, in plain English, before writing anything.
+After I approve, create them as a migration in Supabase, add ten made-up orders
+as seed data, and change the app to read and write the database. Tell me how
+many rows each table should have when you are done.
+```
+
+Before you approve the plan, check each table against how the business works. Can an order exist
+without a customer? Can one item appear on many orders? A wrong link is expensive to change once real
+data is in it. After the agent finishes, compare the row counts it predicted with what the table view
+shows. Before any change that deletes or rewrites data, ask the agent how many rows it will touch,
+and back up first. Use seed data while you build so real customer details never sit in a
+development copy.
+
+**Done when.** You open the database's table view in Supabase and see your tables with rows in them,
+and an order you enter on your phone is still there after you reload the page on your laptop.
+
+## Module 8: Logins and security
+
+**Goal.** Make users sign in, and make sure each user can see and change only what they should.
+
+**Read.** In Chapter 12: [Who you are and what you may do](chapters/12-how-software-works.qmd#who-you-are-and-what-you-may-do),
+including [Row level security](chapters/12-how-software-works.qmd#row-level-security);
+[Requests fail, and endpoints are public](chapters/12-how-software-works.qmd#requests-fail-and-endpoints-are-public);
+and [Secrets and sensitive data](chapters/12-how-software-works.qmd#secrets-and-sensitive-data). In
+Appendix C: [Developer tools](appendix/c-browser-and-developer-tools.qmd#developer-tools), to read what
+a request returned.
+
+**Do.** Write your access rules in plain English for each kind of user and each table. Have the agent
+use the database service's sign-in instead of building its own password handling, and add access
+rules in the database. Then test it yourself with two accounts.
+
+```text
+Add sign-in with Supabase Auth. Access rules, in plain English: each store
+manager sees and edits only their own store's orders; nobody can read another
+store's orders, even by typing an order's address in the browser. Enforce this
+with row level security in the database as well as in the screens. Then write
+a permission test that signs in as manager A and confirms manager B's orders
+do not come back.
+```
+
+Test it yourself, the way an outsider would. Create two accounts. Signed in as the second, try to
+reach the first account's records through the screens, by pasting the first account's record address
+into the address bar, and by reading the response in the Network panel. Hiding a button does not
+stop a direct request; the database has to refuse it. Check that no secret key appears in browser code
+or in the repository. If a secret key was ever committed, rotate it (issue a new one and revoke the
+old) instead of only deleting it from the file, because the old key remains in the history.
+
+**Done when.** Signed in as a second account, you cannot reach the first account's records through
+the screens, the address bar, or the Network panel, and the permission test passes on a pull request.
+
+## Module 9: Deployment
+
+**Goal.** Publish changes safely, and know how to undo a bad publish.
+
+**Read.** In Appendix B:
+[Environments](appendix/b-shipping-safely.qmd#environments-where-your-code-runs-and-which-data-it-touches),
+[Rolling back a bad deploy](appendix/b-shipping-safely.qmd#rolling-back-a-bad-deploy), and
+[See what is happening: logs and error reports](appendix/b-shipping-safely.qmd#see-what-is-happening-logs-and-error-reports).
+
+**Do.** Confirm which database each copy of your app uses (your laptop, preview, production). Then
+practice a rollback on a harmless change, so the first time you do it is not during a real problem.
+
+```text
+Tell me which database my local copy, my preview deployments, and production
+each use. Report the project names only, never the keys. Then make a harmless
+visible change (change the page heading to "Catering orders (test)"), open a
+pull request, and after I merge it, walk me through rolling production back to
+the previous deployment in Vercel. Then explain what the rollback did not undo.
+```
+
+Preview deployments should use a separate database from production, so a test on a preview cannot
+change real records. If the agent reports that every copy points at the same database, set up a
+second one with the same tables and seed data before going further. While the test heading is live,
+open your hosting service's logs and find the request for the page. Practicing the rollback now means
+you know the steps before you need them under pressure.
+
+**Done when.** You performed a rollback: the live site showed the test heading, then showed the old
+heading again after your rollback, and you can name one thing a rollback does not undo (data the bad
+version wrote).
+
+## Module 10: APIs and MCP
+
+**Goal.** Connect your app to one outside service safely, and connect your agent to one outside tool.
+
+**Read.** In Chapter 12: [An API is a contract](chapters/12-how-software-works.qmd#an-api-is-a-contract),
+[Requests fail, and endpoints are public](chapters/12-how-software-works.qmd#requests-fail-and-endpoints-are-public),
+and [Secrets and sensitive data](chapters/12-how-software-works.qmd#secrets-and-sensitive-data). In
+Chapter 2: [Reaching beyond your folder](chapters/02-working-with-a-coding-agent.qmd#reaching-beyond-your-folder),
+which explains MCP servers.
+
+**Do.** Pick one service your app would use (email, maps, payments in test mode, a spreadsheet).
+Before connecting it, answer five questions: what it costs, what key it needs, what its limits are,
+what data you send it, and what your app does when it fails. Have the agent call it from the server,
+with the key in an environment variable. Separately, connect your agent to one tool through MCP and
+use it for one task.
+
+```text
+I want to email the customer a confirmation when an order is saved, using a
+transactional email service. First answer: cost on the free tier, daily send
+limit, which key it needs, and what data leaves our app. Then add the call on
+the server only, with the key in .env.local and in Vercel's environment
+variables, never in the code. If the send fails or times out, show the manager
+a clear message and log the attempt. Show me the request and reply with the
+key hidden.
+```
+
+For the MCP part, connect one tool your agent can use while you build: GitHub, a read-only view of
+your database, or a browser it can drive. Use it for one real task, such as "list the open pull
+requests" or "open the live app and check that the order form loads." Then review what each
+connection can reach and disconnect any you are not using, since each one widens what the agent can
+affect.
+
+**Done when.** A saved order sends the email, the app shows a clear message when you turn off Wi-Fi and
+try again, and a search of the repository for the key finds nothing.
+
+## Module 11: AI in your app
+
+**Goal.** Add one feature that calls a language model, and measure whether its answers are good
+enough.
+
+**Read.** In Chapter 12: [What follows from how it is built](chapters/12-how-software-works.qmd#what-follows-from-how-it-is-built),
+[Models in your product](chapters/12-how-software-works.qmd#models-in-your-product) (especially
+[Prompts are product code](chapters/12-how-software-works.qmd#prompts-are-product-code),
+[Structured output](chapters/12-how-software-works.qmd#structured-output),
+[What it costs](chapters/12-how-software-works.qmd#what-it-costs), and
+[Where it breaks](chapters/12-how-software-works.qmd#where-it-breaks)), and
+[Evals: knowing whether it works](chapters/12-how-software-works.qmd#evals-knowing-whether-it-works).
+In Chapter 10: [Designing for an uncertain AI](chapters/10-design.qmd#designing-for-an-uncertain-ai).
+
+**Do.** Choose a task where a wrong answer can be caught and corrected by the user. Before you build,
+collect 20 real or realistic inputs and write the answer you expect for each. Have the agent build
+the feature with a fixed output format, a label that marks the output as a suggestion, and an easy
+way to change it. Estimate the cost per day at your expected use.
+
+```text
+Add a feature that reads a pasted catering request email and fills in the
+order form (customer, pickup date, items, quantities) as a suggestion the
+manager confirms. Call the model from the server only. Use structured output
+with a fixed schema. Then build an eval: run the 20 emails in evals/inputs/
+against the expected answers in evals/expected.json and print a score per
+field. Tell me the estimated cost per day at 50 requests.
+```
+
+Run the eval and record the score before you change anything; that first number is your baseline.
+Then change the prompt once, rerun, and compare. Read every row that failed, not only the total,
+because a better total can hide a new kind of mistake. Check the cost estimate against the provider's
+current pricing page. If the model sometimes gets a field wrong, the confirm step in the design is
+what keeps that error out of your records.
+
+**Done when.** The feature works on the live site, and your eval prints a baseline score that you
+have recorded, along with the score after one change to the prompt.
+
+## Words used
+
+| Term | Meaning |
+|---|---|
+| Build track | The 11 modules in this part: one small app of your own, built and published over the semester |
+| Live URL | The public web address where anyone with the link can open your published app |
+| Two-account test | Signing in as two different users to confirm that one cannot reach the other's data |
+| Reload test | Entering data, reloading the page (or opening it on another device), and checking the data is still there |
+| Connector | A setting in a coding agent or AI app that adds an outside tool, often through an MCP server |

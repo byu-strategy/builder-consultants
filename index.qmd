@@ -19,23 +19,25 @@ chapters, one per session, and both prepare you for the AI Foundry.
 Tuesdays teach one chapter. Thursdays are case interviews, which apply it. Read the chapter before
 Tuesday. Start with **What consulting is**, before the first Thursday (Jan 7).
 
-| Session | Date | Chapter |
-|:-:|---|---|
-| 1 | Tue Jan 12 | 1. Make problems go away |
-| 2 | Tue Jan 19 | 2. Working with a coding agent |
-| 3 | Tue Jan 26 | 3. What is worth building: strategy and value |
-| 4 | Tue Feb 2 | 4. Diagnose before you define: discovery |
-| 5 | Tue Feb 9 | 5. Structure the problem: issue trees, MECE, hypotheses |
-| 6 | Tue Feb 23 | 6. Own the work: plans, teams, managing up |
-| 7 | Tue Mar 2 | 7. Estimation and business math |
-| 8 | Tue Mar 9 | 8. Analysis with data and a coding agent |
-| 9 | Tue Mar 16 | 9. Synthesis and answer first |
-| 10 | Tue Mar 23 | 10. Design: processes, flows, interfaces, specs |
-| 11 | Tue Mar 30 | 11. Prototype and test |
-| 12 | Tue Apr 6 | 12. How software works, and where AI fits |
-| 13 | Tue Apr 13 | 13. Get it used: trust, adoption, measurement |
+| Wk | Tuesday: this book | Thursday: case interviews | Build track (on your own) |
+|:-:|---|---|---|
+| 1 | | **Jan 7** What consulting is; Case 1 (ungraded baseline) | |
+| 2 | **Jan 12** Ch 1 Make problems go away | Jan 14 Classic: profitability | 1 Build and publish your app |
+| 3 | **Jan 19** Ch 2 Working with a coding agent | Jan 21 Classic: growth | |
+| 4 | **Jan 26** Ch 3 What is worth building | Jan 28 AI-or-not | 2 Direct the agent |
+| 5 | **Feb 2** Ch 4 Diagnose before you define | Feb 4 Discovery | 3 Architecture |
+| 6 | **Feb 9** Ch 5 Structure the problem | Feb 11 Problem definition and issue tree | 4 GitHub |
+| 7 | No class (Feb 16 runs a Monday schedule) | Feb 18 Case run by Bain | 5 User experience |
+| 8 | **Feb 23** Ch 6 Own the work | Feb 25 Scoping | 6 Testing |
+| 9 | **Mar 2** Ch 7 Estimation and business math | Mar 4 Market sizing | 7 Databases |
+| 10 | **Mar 9** Ch 8 Analysis with data | Mar 11 Data case (first case with a coding agent) | 8 Logins and security |
+| 11 | **Mar 16** Ch 9 Synthesis and answer first | Mar 18 Readout | 9 Deployment |
+| 12 | **Mar 23** Ch 10 Design | Mar 25 Build case | 10 APIs and MCP |
+| 13 | **Mar 30** Ch 11 Prototype and test | Apr 1 Stakeholder | 11 AI in your app |
+| 14 | **Apr 6** Ch 12 How software works | Apr 8 Full mock interview | |
+| 15 | **Apr 13** Ch 13 Get it used | | |
 
-Feb 16 runs a Monday schedule, so there is no Tuesday class that week.
+The build track (Part VI) is the same app-building work MSB 341 students do in Monday sessions. Do one module a week on your own, about one to two hours; Tuesday class opens with a short check-in.
 
 Two chapters are specific to this course: **What consulting is** (read first) and **Getting hired in
 consulting** (read before recruiting season). The appendices hold reference material: coding agent
@@ -49,24 +51,25 @@ consulting and product terms, and a guide to consulting firms.
 Wednesdays teach one chapter. Mondays meet jointly with Professor Sampson's section. Read the chapter
 before Wednesday. Start with **What product management is**, before the first class (Wed Jan 6).
 
-| Session | Date | Chapter |
+| Wk | Monday: joint session (build) | Wednesday: this book |
 |:-:|---|---|
-| 1 | Wed Jan 13 | 1. Make problems go away |
-| 2 | Wed Jan 20 | 2. Working with a coding agent |
-| 3 | Wed Jan 27 | 3. What is worth building: strategy and value |
-| 4 | Wed Feb 3 | 4. Diagnose before you define: discovery |
-| 5 | Wed Feb 10 | 5. Structure the problem: issue trees, MECE, hypotheses |
-| 6 | Wed Feb 24 | 6. Own the work: plans, teams, managing up |
-| 7 | Wed Mar 3 | 7. Estimation and business math |
-| 8 | Wed Mar 10 | 8. Analysis with data and a coding agent |
-| 9 | Wed Mar 17 | 9. Synthesis and answer first |
-| 10 | Wed Mar 24 | 10. Design: processes, flows, interfaces, specs |
-| 11 | Wed Mar 31 | 11. Prototype and test |
-| 12 | Wed Apr 7 | 12. How software works, and where AI fits |
-| 13 | Wed Apr 14 | 13. Get it used: trust, adoption, measurement |
+| 1 | | **Jan 6** What product management is |
+| 2 | Jan 11 Build and publish your app | **Jan 13** Ch 1 Make problems go away |
+| 3 | No class (Martin Luther King Jr. Day) | **Jan 20** Build session (Ch 2 is covered on Mondays; read it as reference) |
+| 4 | Jan 25 Directing the agent | **Jan 27** Ch 3 What is worth building |
+| 5 | Feb 1 Architecture | **Feb 3** Ch 4 Diagnose before you define |
+| 6 | Feb 8 GitHub | **Feb 10** Ch 5 Structure the problem |
+| 7 | Feb 16 (Tuesday, on a Monday schedule) User experience | **Feb 17** Build session |
+| 8 | Feb 22 Testing | **Feb 24** Ch 6 Own the work |
+| 9 | Mar 1 Databases | **Mar 3** Ch 7 Estimation and business math |
+| 10 | Mar 8 Logins and security | **Mar 10** Ch 8 Analysis with data |
+| 11 | Mar 15 Deployment | **Mar 17** Ch 9 Synthesis and answer first |
+| 12 | Mar 22 APIs and MCP | **Mar 24** Ch 10 Design |
+| 13 | Mar 29 AI in your app | **Mar 31** Ch 11 Prototype and test |
+| 14 | Apr 5 Demos or review | **Apr 7** Build session (Ch 12 is covered on Mondays; read it as reference) |
+| 15 | Apr 12 Demos | **Apr 14** Ch 13 Get it used |
 
-Two Wednesdays are not in the table: Jan 6 (the first day: the course and **What product management
-is**) and Feb 17 (the week with no Tuesday class; a build session).
+Monday sessions meet jointly with Professor Sampson's section and use his readings, which teach the build mechanics. Part VI of this book (the build track) lists the same modules as a checklist for your own app.
 
 Two chapters are specific to this course: **What product management is** (read first) and **Getting
 hired in product management**. The appendices hold reference material: coding agent setup, shipping

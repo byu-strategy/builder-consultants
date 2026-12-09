@@ -2,8 +2,9 @@
 
 An organization has a problem it cannot make go away on its own. Sales are flat, a new competitor is
 taking share, costs are rising faster than prices, a merger needs two companies to work as one. It
-hires a consulting firm to make that problem go away. That is the whole job, and the rest of this book
-is about doing it well.
+hires a consulting firm to make that problem go away. A consultant is someone hired to understand
+another organization's problem and to deliver what solves it. This book's mantra is **make problems
+go away**, and the rest of the book is about doing that well.
 
 This chapter describes the profession before you start practicing it: who hires a consultant and why,
 what consultants hand their clients, how that is changing, the kinds of firms that do the work, where
@@ -90,11 +91,11 @@ common forms:
 | **At-risk or outcome-based** | Part or all of the fee depends on a measured result, such as cost saved or revenue gained | The firm |
 
 An advisor is paid for advice. An impact partner is paid, at least in part, for results. Firms have
-used results-based fees for decades (Bain built its reputation on measurable results for clients), and
-the share of work priced this way is growing. In November 2025, Michael Birshan, McKinsey's managing
-partner for the UK, Ireland, and Israel, told reporters, "We're doing more performance-based
-arrangements with our clients," and said that about a quarter of the firm's global fees came from
-outcome-based pricing [@thompson2025mckinsey].
+used results-based fees for decades, and the share of work priced this way appears to be growing. In
+November 2025, Michael Birshan, McKinsey's managing partner for the UK, Ireland, and Israel, told
+reporters, "We're doing more performance-based arrangements with our clients." Business Insider,
+paraphrasing him, reported that about a quarter of the firm's global fees come from outcome-based
+pricing [@thompson2025mckinsey].
 
 For you, the consequence is simple. When a fee depends on the outcome, a recommendation that the client
 does not act on earns nothing. The firm has to stay until the problem goes away, which more often means
@@ -112,8 +113,21 @@ someone has to **measure** whether it made the problem go away.
 A consultant who builds a pricing tool for a sales team is running a small product cycle inside an
 engagement: discovery with the sales representatives, a prototype, testing, a launch, and a handoff to
 the person at the client who will own it. The product vocabulary in this book (user, prototype,
-adoption, retention) is the vocabulary of that part of the work. Chapter 1, Make problems go away,
-makes the case that consulting and product management are one job with two kinds of product.
+adoption, retention) is the vocabulary of that part of the work.
+
+The parallel holds closely:
+
+| Consulting | Product management |
+|---|---|
+| A client hires the firm to solve a problem | A user adopts the product to solve a problem |
+| Diagnose before you define the client's problem | Discover the user's real problem before you design |
+| Structure the problem with an issue tree | Structure the opportunity and list the riskiest assumptions |
+| A ghost deck of the expected answer | A draft PRD or prototype of the expected solution |
+| Present to a steering committee | Present to a stakeholder review |
+| The engagement ends when the problem is gone | The product cycle ends when the measure moves |
+
+Chapter 1, Make problems go away, makes the case that consulting and product management are one job
+with two kinds of product, and this book uses both vocabularies throughout.
 
 ## Kinds of firms
 
@@ -291,14 +305,15 @@ covers recruiting.
 
 ## Key ideas
 
-- A client hires a consultant to make a problem go away, usually for expertise, capacity, objectivity,
-  or credibility it lacks.
+- Make problems go away. A client hires a consultant to make a problem go away, usually for
+  expertise, capacity, objectivity, or credibility it lacks.
 - The buyer, the sponsor, and the users are often different people, and the problem is gone only when
   the users act.
 - Deliverables used to be decks, models, reports, and workshops. More of them are now working
   technology the client keeps using: pricing tools, dashboards, websites, and full applications.
-- Firms are moving from advisor to impact partner, with more fees tied to results. McKinsey has said
-  about a quarter of its global fees are now outcome-based.
+- Firms are moving from advisor to impact partner, with more fees tied to results. A McKinsey partner
+  said in 2025 that the firm is doing more performance-based arrangements, and Business Insider
+  reported that about a quarter of its global fees are outcome-based.
 - When a deliverable is a tool, the consultant does product work: users, launch, adoption, and
   measurement.
 - Firms differ in the problems they solve, the hours and travel they ask for, and where their people go

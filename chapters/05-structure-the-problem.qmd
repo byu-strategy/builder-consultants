@@ -1,10 +1,10 @@
 # Structure the problem: issue trees, MECE, hypotheses
 
-Chapter 4, *Diagnose before you define*, ended with a defined problem: one statement of the gap to
-close, agreed with the person who will act on the answer. A defined problem is still too large to
-work on directly. "What should the bakery chain change so morning sales recover?" is not something
-you can look up, analyze in a spreadsheet, or hand to a teammate on Monday morning. Neither is "how
-can club treasurers know who owes, with less time?"
+This chapter helps you make a different problem go away: a defined problem too large to work on.
+Chapter 4, *Diagnose before you define*, ended with one statement of the gap to close, agreed with
+the person who will act on the answer. "What should Hearth Bakery change so morning sales recover?"
+is still not something you can look up, analyze in a spreadsheet, or hand to a teammate on Monday
+morning. Neither is "how can club treasurers know who owes, with less time?"
 
 This chapter covers how to break a defined problem into parts you can answer, how to form an answer
 early so the work has direction, and how to find the part most likely to make that answer wrong.
@@ -14,9 +14,9 @@ assumptions, and finding the riskiest one. In the loop with a coding agent, stru
 Frame into a Draft and a Brief: an agent can work one branch of a well-built tree, and it cannot
 choose the tree for you.
 
-The two examples from Chapter 4 continue here, and their numbers are still illustrative: a regional
-bakery chain with 14 stores whose morning sales have fallen, and a student builder considering a
-dues tracker for club treasurers.
+The two examples from Chapter 4 continue here, and their numbers are still illustrative: Hearth
+Bakery, the 20-store regional chain whose morning sales have fallen, and a student builder
+considering a dues tracker, a page that shows a club treasurer which members have paid their dues.
 
 ## Reason from first principles
 
@@ -24,12 +24,13 @@ dues tracker for club treasurers.
 the answer back up from those facts. The alternative is reasoning by analogy: assuming something
 must be the way it has always been.
 
-Around 2002, Elon Musk priced a rocket by its raw materials (aerospace-grade aluminum, titanium,
-copper, and carbon fiber) and found that they came to about 2% of a typical rocket's price
-[@anderson2012musk]. The other 98% came from how rockets were bought and built: cost-plus government
-contracts that paid suppliers their costs plus a guaranteed profit, layers of subcontractors that
-each added a margin, and rockets that were thrown away after one flight. SpaceX's strategy answered
-each cause: fixed prices, parts built in-house, and reusable rockets.
+Elon Musk has described how, when he started SpaceX in 2002, he priced a rocket by its raw
+materials (aerospace-grade aluminum, titanium, copper, and carbon fiber) and found that they came to
+about 2% of a typical rocket's price [@anderson2012musk]. Much of the rest is commonly traced to how
+rockets were bought and built: cost-plus government contracts that paid suppliers their costs plus
+a guaranteed profit, layers of subcontractors that each added a margin, and rockets that were
+thrown away after one flight. SpaceX's approach addressed each: fixed prices, parts built in-house,
+and reusable rockets.
 
 Reasoning by analogy would have said that rockets are expensive because rockets have always been
 expensive. Breaking the price into parts showed where the cost sat and which parts could change.
@@ -139,12 +140,12 @@ with evidence.
 
 ### A tree that finds where the problem is
 
-The bakery's same-store sales decline, broken down by arithmetic first:
+Hearth's same-store sales decline, broken down by arithmetic first:
 
 ```{mermaid}
 %%| eval: true
 %%| label: fig-bakery-tree
-%%| fig-cap: "A diagnostic issue tree for the bakery chain (illustrative). The first two levels are accounting splits that sum to the total, so the data can show which branch holds the decline. The leaves under the morning branch are conceptual causes to test."
+%%| fig-cap: "A diagnostic issue tree for Hearth Bakery (illustrative). The first two levels are accounting splits that sum to the total, so the data can show which branch holds the decline. The leaves under the morning branch are conceptual causes to test."
 %%| fig-alt: "A tree branching left to right from the question why are same-store sales down. Two branches: number of transactions, and average ticket. Number of transactions splits into morning 7 to 9 a.m., midday, and afternoon. Morning splits into fewer people came in, and people came in and left before buying. People came in and left splits into the line moved too slowly, and what they wanted was sold out."
 %%{init: {'theme':'base','flowchart':{'curve':'basis','wrappingWidth':320,'nodeSpacing':22,'rankSpacing':56},'themeVariables':{'fontFamily':'Inter, Helvetica Neue, Helvetica, Arial, sans-serif','fontSize':'17px','primaryColor':'#F4F6F8','primaryBorderColor':'#D9DEE4','primaryTextColor':'#2C3E50','lineColor':'#8A939C'}}}%%
 flowchart LR
@@ -207,8 +208,8 @@ Issue trees come in three kinds, and a project often uses more than one.
 | **Solution** ("how") | How could we close the gap? | Possible actions | You know the cause and need options |
 | **Hypothesis** | Our answer is X | The reasons that would have to hold for X to be right | You have a candidate answer and need to test it |
 
-The two trees above are diagnostic. A solution tree for the bakery would start from "How could the
-chain restore morning sales?" and split into making each order faster, adding capacity at peak, and
+The two trees above are diagnostic. A solution tree for Hearth would start from "How could Hearth
+restore morning sales?" and split into making each order faster, adding capacity at peak, and
 moving demand out of the peak (preorders, for example). The hypothesis tree is the subject of the
 next section.
 
@@ -256,7 +257,7 @@ Then decide for yourself which of its findings are right.
 let the evidence confirm, sharpen, or replace it.
 
 A **Day-1 hypothesis** is your best answer to the key question, written on the first day of the
-work, with the reasons you think it is right. For the bakery: "The chain should cut the morning menu
+work, with the reasons you think it is right. For Hearth: "The chain should cut the morning menu
 to the twelve items that make up most morning sales and add a prep station at peak, because the
 morning decline comes from customers leaving a slow line, a shorter menu speeds each order, and the
 change pays for itself within a year." For the dues tracker: "Treasurers will use a page that matches
@@ -276,8 +277,8 @@ Stating an answer early does four things:
 
 The risk is confirmation bias: once you have an answer, you notice the evidence for it. Two habits
 guard against it. Write down, at the start, the evidence that would make you drop the hypothesis.
-And keep two or three alternative hypotheses alive until the evidence rules them out. For the
-bakery, the alternatives might be "the competitor took the morning commuters" and "the price
+And keep two or three alternative hypotheses alive until the evidence rules them out. For Hearth,
+the alternatives might be "the competitor took the morning commuters" and "the price
 increase pushed them out." The diagnosis in Chapter 4 weakens both, and neither is ruled out yet.
 
 Product teams use a different name for the same thing. Eric Ries calls the beliefs a startup rests
@@ -300,7 +301,7 @@ conditions. The method:
 4. Mark which are most uncertain, and which would sink the answer if false.
 5. Plan how to test the most critical ones.
 
-For the bakery:
+For Hearth:
 
 | What would have to be true | How sure are we? | If false |
 |---|---|---|
@@ -321,7 +322,7 @@ the evidence left blank. The blanks show what to work on.
 A **ghost deck** is a set of slides with action titles (one sentence each, stating the point) and
 empty or sketched bodies. Read in order, the titles tell the whole recommendation. Chapter 9,
 *Synthesis and answer first*, covers action titles and storylines in full. Here the ghost deck is a
-planning tool. For the bakery, the titles might be:
+planning tool. For Hearth, the titles might be:
 
 1. Morning sales fell about 15% over two years while the rest of the day held steady.
 2. Most of the morning decline is customers leaving the line before they order.
@@ -329,7 +330,7 @@ planning tool. For the bakery, the titles might be:
 4. Cutting the morning menu to twelve items and adding a prep station restores the line's speed.
 5. Regulars will accept the shorter menu.
 6. The change recovers its cost within a year.
-7. A four-store pilot in March tests the change before rollout.
+7. A four-store pilot in March tests the change before rollout to all 20 stores.
 
 Titles 1 and 2 already have evidence behind them. Titles 4, 5, and 6 do not, and those are the
 analyses to plan. A title with no possible evidence behind it is a reason to rethink the answer.
@@ -341,8 +342,8 @@ hour. All three serve the same purpose: they make the answer concrete enough to 
 
 ### Discovery is a build
 
-The loop behind the ghost deck can be described with a construction set, a teaching analogy taken
-from the Product Management book. Lay out the pieces, sort them, choose the model you think they
+The loop behind the ghost deck can be described with a construction set (an analogy for teaching).
+Lay out the pieces, sort them, choose the model you think they
 make, build it one bag at a time, and go get the pieces you find missing.
 
 | Phase | What you do | What you produce | Done when |
@@ -355,7 +356,8 @@ make, build it one bag at a time, and go get the pieces you find missing.
 | 6. Finish the model | Confirm the answer holds and each reason is supported | The answer with its reasons | Someone who reads only the titles would agree |
 | 7. Leave the extra pieces in the box | Cut the facts that do not support a reason | The deck or demo, with backup in an appendix | Every slide supports the answer |
 
-Phases 1 to 5 repeat. A two-week sprint or an engagement week usually runs the loop more than once.
+Phases 1 to 5 repeat. A week of an engagement or a product cycle usually runs the loop more than
+once.
 
 **Where the analogy breaks.** A boxed set comes with a fixed picture and exactly the right pieces.
 Discovery has neither. Your picture in phase 3 is a guess, some pieces are missing until you go and
@@ -365,7 +367,7 @@ different answers, choosing one is a hypothesis, and switching models when the p
 a normal result.
 
 **Use it as a status question.** "Where are we on the build?" has a short answer that works on an
-engagement and in a sprint: the phase and the top missing piece. "Phase 4. Reason 5 is unsure; we
+engagement and on a product team: the phase and the top missing piece. "Phase 4. Reason 5 is unsure; we
 need the pilot store's sales for two more weeks."
 
 ## The four risks
@@ -393,7 +395,7 @@ build it. The same trap exists in consulting: a detailed financial model of a re
 make it feel settled before anyone has checked whether the stores will carry it out.
 
 For a builder consultant, the four risks cover both halves of the job. A recommendation with
-software attached (a pricing tool, a dashboard, a scheduling app for the bakery's prep station)
+software attached (a pricing tool, a dashboard, a scheduling app for Hearth's prep station)
 carries all four risks for the recommendation and all four for the software.
 
 ## The riskiest assumption
@@ -407,7 +409,7 @@ tracker:
 | What would have to be true | Risk | Uncertainty | Fatal if false? |
 |---|---|---|---|
 | Treasurers find matching payments painful enough to switch | Value | High (we've talked to two) | Yes |
-| Treasurers can get their Venmo history into the app | Feasibility | High (Venmo closed its API, the connection other apps use to read its data, to new developers in 2016; account holders can download a statement as a CSV file) | Yes |
+| Treasurers can get their Venmo history into the app | Feasibility | High (Venmo stopped giving new developers access to its API, the connection other apps use to read its data, in February 2016; account holders can download a statement as a CSV file) | Yes |
 | Treasurers can learn it in under five minutes | Usability | Medium | No, fixable |
 | A club will pay $5 a month | Viability | High | Not this semester; a free tool is fine for now |
 
@@ -418,12 +420,12 @@ treasurers do not care, the data question never matters. The feasibility one is 
 hour of reading and a spike) and could rule out the idea in its current form, so check it the same
 week.
 
-For the bakery, the riskiest assumption is "regulars will accept fewer morning options." The cause
+For Hearth, the riskiest assumption is "regulars will accept fewer morning options." The cause
 is fairly well established, and the cost can be estimated from a spreadsheet. Whether regulars stay
 with a shorter menu cannot be known from the client's data. That is why title 7 of the ghost deck is
 a pilot: the recommendation itself includes the test of its riskiest assumption.
 
-Write the result as one line you could paste into a workplan or a sprint plan: "Our riskiest
+Write the result as one line you could paste into a workplan or a product plan: "Our riskiest
 assumption is ___, and this week we will test it by ___." Chapter 11, *Prototype and test*, covers
 how to design the smallest test, and how to scope a minimum viable product (MVP) around it.
 
@@ -442,9 +444,8 @@ Work first on the branches that are high impact, high uncertainty, and checkable
 branch you are already sure of needs a source cited, and little more work. A high-impact, uncertain branch
 you cannot check is a risk to name to the client or the team, and to design around.
 
-Consultants and product managers use different words for the same ranking. Consultants prioritize
-the issues by impact and feasibility; product teams prioritize the backlog by impact and effort.
-Chapter 11 covers feature prioritization methods for a backlog.
+Consultants prioritize the issues by impact and feasibility; product teams prioritize the backlog
+by impact and effort. Chapter 11, *Prototype and test*, covers feature prioritization methods.
 
 ### Exclude what does not decide
 
@@ -460,10 +461,10 @@ answer does not depend on it.
 ### From the tree to the plan
 
 The prioritized tree is the input to the next step. Each high-priority branch becomes a workstream
-or a sprint goal, with an owner, an analysis, and a date. Chapter 6, *Own the work*, covers turning a
+or a product goal, with an owner, an analysis, and a date. Chapter 6, *Own the work*, covers turning a
 tree into a workplan or roadmap. When every branch has an answer, the tree becomes the storyline:
 the answered question goes at the top, the branches become the reasons, and the analysis under each
-branch becomes the evidence. Chapter 9 picks up from there.
+branch becomes the evidence. Chapter 9, *Synthesis and answer first*, picks up from there.
 
 ## Words used in this chapter
 
@@ -493,11 +494,11 @@ branch becomes the evidence. Chapter 9 picks up from there.
    with a structure that is MECE by construction.
    - "Why are users leaving? (a) the app is slow, (b) they're on Android, (c) they found it
      confusing, (d) bugs."
-   - "The client's competitors: the two national chains and the new bakery downtown."
+   - "Hearth's competitors: the two national chains and the new bakery downtown."
    - "Our options: grow revenue, enter a new market, or cut costs."
 
 2. **An issue tree for a company (consulting, with an agent).** Take the company you diagnosed in
-   Chapter 4's practice, or the bakery. Write a Day-1 hypothesis for what the company should do,
+   Chapter 4's practice, or Hearth. Write a Day-1 hypothesis for what the company should do,
    in one sentence with three reasons. Build a hypothesis tree, three levels deep, with the reasons
    as branches. Then use an agent to check it:
 
@@ -520,11 +521,11 @@ branch becomes the evidence. Chapter 9 picks up from there.
 3. **Four risks for a product (product).** For a product you are building or considering, write the
    hypothesis in one sentence, then list five things that would have to be true. Label each with its
    risk (value, usability, feasibility, viability), its uncertainty, and whether it is fatal. Circle
-   the riskiest assumption and write the line: "My riskiest assumption is ___, and this sprint I will
+   the riskiest assumption and write the line: "My riskiest assumption is ___, and this week I will
    test it by ___." Then check: is your riskiest assumption a feasibility risk? If so, are you sure
    value is settled, or is feasibility the one that is easiest to work on?
 
-4. **Where are we on the build? (both).** For your current project or sprint, name your phase (1 to
+4. **Where are we on the build? (both).** For your current project, name your phase (1 to
    7), write the Day-1 answer with three reasons, mark each reason supported, unsure, or
    contradicted, and name the one missing piece that would most change the answer. Give the status
    in two sentences, as you would to a manager or engagement lead.
