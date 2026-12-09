@@ -1,5 +1,11 @@
 # Make problems go away
 
+::: {.content-visible when-profile="consulting"}
+::: {.callout-tip title="Reading for this session"}
+Read [McKinsey Technical Academy: Developing a new generation of leaders who can build](https://www.mckinsey.com/featured-insights/people-in-progress/mckinsey-technical-academy) [@ledbetter2026technical] before class. It describes how one consulting firm now trains new hires to build with AI agents from their first weeks: a two-week bootcamp, a 16-week apprenticeship, and a technical defense. As you read, note which parts of the job it says stay with the consultant and which it hands to the agent.
+:::
+:::
+
 A restaurant owner loses money on food she throws away every night. A sales team spends Friday
 afternoons copying numbers from one spreadsheet into another. A student cannot find a time when all
 four teammates are free. Each of them has a problem, and each would pay something (money, time,

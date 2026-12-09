@@ -22,7 +22,7 @@ Tuesday. Start with **What consulting is**, before the first Thursday (Jan 7).
 | Wk | Tuesday: this book | Thursday: case interviews | Build track (on your own) |
 |:-:|---|---|---|
 | 1 | | **Jan 7** What consulting is; Case 1 (ungraded baseline) | |
-| 2 | **Jan 12** Ch 1 Make problems go away | Jan 14 Classic: profitability | 1 Build and publish your app |
+| 2 | **Jan 12** Ch 1 Make problems go away; reading: McKinsey Technical Academy | Jan 14 Classic: profitability | 1 Build and publish your app |
 | 3 | **Jan 19** Ch 2 Working with a coding agent | Jan 21 Classic: growth | |
 | 4 | **Jan 26** Ch 3 What is worth building | Jan 28 AI-or-not | 2 Direct the agent |
 | 5 | **Feb 2** Ch 4 Diagnose before you define | Feb 4 Discovery | 3 Architecture |
